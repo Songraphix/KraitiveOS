@@ -1,0 +1,1452 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brand Strategy Questionnaire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geom:wght@300..900&family=Caveat:wght@400..700&display=swap" rel="stylesheet">
+<style>@font-face { font-family: "Coolvetica"; src: url("assets/fonts/coolvetica-rg.ttf") format("truetype"); font-weight: 100 900; font-style: normal; }
+
+:root {
+  --ink: #10131C;
+  --navy: #171C2A;
+  --royal: #0F45DA;
+  --blue: #0176FD;
+  --orange: #ED6C25;
+  --sky: #CDE4FF;
+  --cream: #F6F2EA;
+  --paper: #FFFFFF;
+  --rule: #DCD6CA;
+  --muted: #5E6475;
+  --soft: #FAF8F3;
+  --display: "Coolvetica", system-ui, sans-serif;
+  --body: "Geom", system-ui, sans-serif;
+  --style: "Caveat", cursive;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  background: #C9CCD3;
+  font-family: var(--body);
+  color: var(--navy);
+  -webkit-font-smoothing: antialiased;
+  font-synthesis: none;
+  padding: 40px 0;
+}
+.page {
+  width: 794px;
+  height: 1123px;
+  margin: 0 auto 40px;
+  position: relative;
+  overflow: hidden;
+  background: var(--paper);
+  box-shadow: 0 10px 40px rgba(16, 19, 28, .18);
+}
+@media print {
+  body { background: none; padding: 0; }
+  .page { margin: 0; box-shadow: none; page-break-after: always; }
+  @page { size: 794px 1123px; margin: 0; }
+}
+img { display: block; }
+em { font-style: normal; }
+
+/* ---------- shared bits ---------- */
+.lines { display: flex; flex-direction: column; }
+.ln { height: 26px; border-bottom: 1px solid var(--rule); flex: none; }
+.lines.on-dark .ln, .ln.cream { border-color: rgba(246, 242, 234, .28); }
+.eyebrow {
+  font: 600 10px/1 var(--body);
+  letter-spacing: .16em; text-transform: uppercase; color: var(--orange);
+}
+.eyebrow.light { color: var(--sky); }
+.pill {
+  display: inline-block; padding: 6px 14px; border-radius: 999px;
+  font: 600 11px/1 var(--body); letter-spacing: .04em;
+  background: var(--blue); color: #fff;
+}
+.pill.dark { background: var(--navy); }
+.pill.blue { background: var(--blue); }
+.pill.orange { background: var(--orange); }
+.box {
+  width: 14px; height: 14px; border: 1.5px solid var(--navy); border-radius: 4px;
+  flex: none; display: inline-block; background: #fff;
+}
+.chk { display: flex; gap: 8px; align-items: flex-start; font-size: 11px; line-height: 1.35; }
+.chk .box { margin-top: 1px; }
+.chk-label { font-weight: 500; }
+.chk-sub { display: block; color: var(--muted); font-size: 10px; }
+.choice-row { display: flex; gap: 22px; margin: 10px 0 4px; flex-wrap: wrap; }
+.tag {
+  display: inline-block; font: 600 9px/1 var(--body); letter-spacing: .08em; text-transform: uppercase;
+  padding: 4px 8px; border-radius: 4px;
+}
+.tag-blue { background: var(--sky); color: var(--royal); }
+.tag-orange { background: #FBE2D3; color: #B84A12; }
+.ex { font: 500 14px/1.15 var(--style); color: var(--muted); margin-top: 3px; }
+
+/* ---------- content page chrome ---------- */
+.page.content { padding: 0 56px; }
+.p-top {
+  height: 64px; display: flex; align-items: center; gap: 10px;
+  border-bottom: 1px solid #ECE7DD;
+  font: 500 9px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+}
+.p-logo { width: 20px; height: auto; }
+.p-doc { color: var(--navy); font-weight: 600; }
+.p-mod { margin-left: auto; color: var(--blue); }
+.p-body { padding-top: 26px; height: calc(1123px - 64px - 56px); overflow: hidden; }
+.p-bot {
+  position: absolute; left: 56px; right: 56px; bottom: 0; height: 56px;
+  display: flex; align-items: center; gap: 12px;
+  border-top: 1px solid #ECE7DD;
+  font: 500 9px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+}
+.p-num {
+  background: var(--orange); color: #fff; font-weight: 700; padding: 5px 8px; border-radius: 4px; letter-spacing: .04em;
+}
+.p-brand { color: var(--navy); font-weight: 700; letter-spacing: .06em; text-transform: none; font-size: 11px; }
+.p-tag { margin-left: auto; }
+
+/* ---------- section head ---------- */
+.sec-head { display: flex; gap: 18px; align-items: flex-start; margin-bottom: 12px; }
+.sec-code {
+  font: 700 54px/0.9 var(--display); color: var(--blue); letter-spacing: -0.01em; min-width: 76px;
+}
+.sec-titles h2 { font: 700 27px/1.08 var(--display); letter-spacing: -0.007em; color: var(--navy); margin-top: 6px; }
+.sec-sub { font: 600 21px/1.1 var(--style); color: var(--orange); margin-top: 4px; }
+.intro {
+  font-size: 11.5px; line-height: 1.6; color: var(--muted);
+  padding-left: 94px; margin-bottom: 20px; max-width: 680px;
+}
+.intro strong { color: var(--navy); font-weight: 600; }
+.cont-head {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 18px;
+  font: 600 13px/1 var(--display); color: var(--navy);
+}
+.cont-code { background: var(--blue); color: #fff; padding: 5px 8px; border-radius: 4px; font-size: 11px; }
+.cont-tag { font: 500 9px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-left: 4px; }
+
+/* ---------- question block ---------- */
+.q { display: flex; gap: 16px; padding: 14px 0 16px; border-top: 1px solid #ECE7DD; }
+.q:first-of-type { border-top: 0; }
+.qn {
+  font: 700 13px/1 var(--display); color: var(--orange);
+  width: 30px; height: 30px; border: 1.5px solid var(--orange); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; flex: none;
+}
+.qb { flex: 1; min-width: 0; }
+.qb h4 { font: 600 15px/1.25 var(--display); color: var(--navy); margin: 4px 0 4px; }
+.qb h4 em { font: 500 15px/1 var(--style); color: var(--orange); margin-left: 6px; }
+.hint { font-size: 11px; line-height: 1.55; color: var(--muted); margin-bottom: 2px; }
+.hint.wide { margin: 0 0 12px; }
+.field { margin-top: 12px; }
+.f-label {
+  font: 600 10px/1 var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--blue);
+}
+.f-label.orange { color: var(--orange); }
+.f-label.light { color: var(--sky); }
+.f-prompt { font-size: 11px; line-height: 1.5; color: var(--muted); margin-top: 5px; }
+.q-title-plain { display: flex; align-items: center; gap: 12px; font: 600 15px/1.2 var(--display); margin-bottom: 8px; }
+.qn-inline {
+  font: 700 13px/1 var(--display); color: var(--orange);
+  width: 30px; height: 30px; border: 1.5px solid var(--orange); border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+
+/* ---------- coach tip ---------- */
+.tip {
+  display: flex; gap: 14px; margin-top: 14px; padding: 16px 18px;
+  background: #FDF0E7; border-left: 4px solid var(--orange); border-radius: 0 10px 10px 0;
+}
+.tip-icon {
+  width: 34px; height: 34px; border-radius: 50%; background: var(--orange); color: #fff;
+  display: flex; align-items: center; justify-content: center; flex: none;
+}
+.tip-title { font: 700 10px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--orange); margin-bottom: 6px; }
+.tip p { font-size: 11px; line-height: 1.6; color: var(--navy); }
+.tip strong { font-weight: 600; }
+
+/* ---------- glows ---------- */
+.glow { position: absolute; border-radius: 50%; pointer-events: none; }
+
+/* ---------- cover ---------- */
+.page.cover, .page.back, .page.divider { background: var(--ink); color: var(--cream); }
+.cover .c1 { width: 760px; height: 520px; left: -120px; bottom: 120px; background: radial-gradient(closest-side, rgba(237, 108, 37, .85), rgba(237, 108, 37, 0)); transform: rotate(-12deg); }
+.cover .c2 { width: 820px; height: 560px; right: -260px; bottom: 260px; background: radial-gradient(closest-side, rgba(1, 118, 253, .9), rgba(1, 118, 253, 0)); }
+.cover .c3 { width: 500px; height: 360px; left: 200px; bottom: -40px; background: radial-gradient(closest-side, rgba(15, 69, 218, .8), rgba(15, 69, 218, 0)); }
+.cover-grid {
+  position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(246, 242, 234, .16) 1px, transparent 1.2px);
+  background-size: 18px 18px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 30%, #000 75%);
+          mask-image: linear-gradient(to bottom, transparent 30%, #000 75%);
+}
+.cover-top { position: absolute; top: 56px; left: 64px; right: 64px; display: flex; justify-content: space-between; align-items: flex-start; }
+.cover-wordmark { width: 170px; }
+.cover-meta { font: 500 10px/1.6 var(--body); letter-spacing: .14em; text-transform: uppercase; text-align: right; color: rgba(246, 242, 234, .7); }
+.cover-main { position: absolute; top: 210px; left: 64px; right: 64px; }
+.cover-eyebrow { margin-bottom: 26px; }
+.cover-eyebrow .pill { background: transparent; border: 1px solid rgba(246, 242, 234, .4); color: var(--cream); font-weight: 500; letter-spacing: .14em; text-transform: uppercase; font-size: 10px; }
+.cover-title { font: 700 92px/0.94 var(--display); letter-spacing: -0.015em; color: var(--cream); }
+.cover-title span { color: var(--orange); }
+.cover-sub { font: 400 16px/1.5 var(--body); color: rgba(246, 242, 234, .78); margin-top: 26px; max-width: 360px; }
+.cover-bottom { position: absolute; left: 64px; right: 64px; bottom: 120px; display: flex; gap: 24px; }
+.cover-field { flex: 1; }
+.cover-field.short { flex: .6; }
+.cover-field span { font: 500 9px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: rgba(246, 242, 234, .8); }
+.cf-line { height: 30px; border-bottom: 1px solid rgba(246, 242, 234, .5); }
+.cover-foot {
+  position: absolute; left: 64px; right: 64px; bottom: 46px; display: flex; justify-content: space-between; align-items: center;
+  font: 600 13px/1 var(--display); color: var(--cream); letter-spacing: .01em;
+}
+.cover-foot img { width: 34px; }
+
+/* ---------- contents ---------- */
+.toc-head { display: flex; flex-direction: column; margin-bottom: 18px; }
+h2.big { font: 700 56px/1 var(--display); letter-spacing: -0.012em; color: var(--navy); margin: 10px 0 12px; }
+.toc-head .intro { padding-left: 0; margin-bottom: 0; }
+.toc-item { display: flex; gap: 20px; padding: 26px 0; border-top: 1px solid #ECE7DD; align-items: flex-start; }
+.toc-num { font: 700 40px/0.9 var(--display); color: var(--blue); letter-spacing: -0.01em; width: 64px; flex: none; }
+.toc-item:nth-child(even) .toc-num { color: var(--orange); }
+.toc-body { flex: 1; }
+.toc-title { font: 600 18px/1.25 var(--display); color: var(--navy); margin-bottom: 8px; }
+.toc-body ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; }
+.toc-body li { font-size: 11px; color: var(--muted); display: flex; gap: 7px; }
+.toc-body li span { font: 700 10px/1.5 var(--body); color: var(--blue); }
+.toc-page { font: 600 11px/1 var(--body); color: var(--muted); padding-top: 6px; }
+
+/* ---------- welcome ---------- */
+.welcome { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; }
+.w-left h2.big { font-size: 40px; }
+.lead { font-size: 12.5px; line-height: 1.65; color: var(--navy); margin-bottom: 12px; }
+.body { font-size: 11.5px; line-height: 1.65; color: var(--muted); }
+.w-right { position: relative; height: 430px; }
+.w-photo-bg { position: absolute; left: 0; right: 0; bottom: 0; height: 370px; background: var(--blue); border-radius: 18px; overflow: hidden; }
+.w-photo-circle { position: absolute; width: 240px; height: 240px; right: -70px; top: -80px; background: var(--orange); border-radius: 50%; }
+.w-photo { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: 340px; z-index: 1; border-radius: 0 0 18px 18px; }
+.w-badge {
+  position: absolute; left: -16px; bottom: 22px; z-index: 2; background: var(--paper); border-radius: 10px;
+  padding: 10px 14px; box-shadow: 0 8px 24px rgba(16, 19, 28, .18);
+}
+.w-badge strong { display: block; font: 700 13px/1.2 var(--display); }
+.w-badge span { font-size: 9.5px; color: var(--muted); }
+.howto { margin-top: 36px; }
+.howto-title, .details-title { font: 700 11px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--navy); margin-bottom: 12px; }
+.howto-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.step { background: var(--cream); border-radius: 12px; padding: 18px 16px 20px; }
+.step-n { font: 700 20px/1 var(--display); color: var(--blue); margin-bottom: 10px; }
+.step h5 { font: 600 12.5px/1.2 var(--display); margin-bottom: 6px; }
+.step p { font-size: 10px; line-height: 1.5; color: var(--muted); }
+.details { margin-top: 36px; border: 1.5px solid var(--navy); border-radius: 14px; padding: 18px 20px 20px; }
+.details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 26px; }
+.d-field span { font: 600 9px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--blue); display: block; margin-top: 8px; }
+.d-field .ln { height: 30px; }
+
+/* ---------- divider ---------- */
+.divider .g1 { width: 700px; height: 600px; right: -260px; top: -180px; background: radial-gradient(closest-side, rgba(1, 118, 253, .75), rgba(1, 118, 253, 0)); }
+.divider .g2 { width: 520px; height: 420px; left: -200px; bottom: -150px; background: radial-gradient(closest-side, rgba(237, 108, 37, .6), rgba(237, 108, 37, 0)); }
+.d-mark { position: absolute; width: 520px; right: -120px; bottom: 120px; opacity: .07; }
+.d-top {
+  position: absolute; top: 56px; left: 64px; right: 64px; display: flex; justify-content: space-between; align-items: center;
+  font: 500 9px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: rgba(246, 242, 234, .65);
+}
+.d-wordmark { width: 120px; }
+.d-num { position: absolute; left: 56px; top: 150px; font: 700 260px/0.8 var(--display); letter-spacing: -0.02em; color: var(--blue); }
+.d-label { position: absolute; left: 64px; top: 410px; font: 600 11px/1 var(--body); letter-spacing: .18em; text-transform: uppercase; color: var(--orange); }
+.d-title { position: absolute; left: 64px; right: 120px; top: 436px; font: 700 48px/1.02 var(--display); letter-spacing: -0.012em; color: var(--cream); }
+.d-list { position: absolute; left: 64px; right: 64px; bottom: 100px; list-style: none; }
+.d-list li { display: flex; align-items: baseline; gap: 16px; padding: 13px 0; border-top: 1px solid rgba(246, 242, 234, .16); }
+.d-letter { font: 700 13px/1 var(--display); color: var(--orange); width: 18px; }
+.d-name { font: 600 15px/1.2 var(--display); color: var(--cream); }
+.d-sub { margin-left: auto; font-size: 11px; color: rgba(246, 242, 234, .6); }
+.p-num-dark { position: absolute; right: 64px; bottom: 44px; font: 600 10px/1 var(--body); letter-spacing: .12em; color: rgba(246, 242, 234, .5); }
+
+/* ---------- 1A pyramid ---------- */
+.pyr-wrap { display: flex; align-items: center; gap: 26px; margin: 4px 0 6px 94px; }
+.pyramid { width: 330px; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.tier {
+  height: 30px; display: flex; align-items: center; justify-content: center; gap: 8px;
+  font: 600 11px/1 var(--body); color: #fff; border-radius: 4px;
+}
+.tier .tn { font-size: 9px; opacity: .7; }
+.tier.t0 { width: 40%; background: var(--orange); clip-path: polygon(15% 0, 85% 0, 100% 100%, 0 100%); border-radius: 0; }
+.tier.t1 { width: 42%; background: var(--royal); }
+.tier.t2 { width: 54%; background: var(--blue); }
+.tier.t3 { width: 66%; background: #4D9BFE; }
+.tier.t4 { width: 82%; background: var(--sky); color: var(--royal); }
+.tier.t5 { width: 100%; background: var(--navy); }
+.pyr-note { flex: 1; font-size: 10.5px; line-height: 1.5; color: var(--muted); }
+.pyr-note strong { display: block; font: 600 13px/1.2 var(--display); color: var(--navy); margin-bottom: 4px; }
+.arrow-up { width: 30px; height: 30px; border-radius: 50%; background: var(--cream); color: var(--orange); display: flex; align-items: center; justify-content: center; font-weight: 700; margin-bottom: 8px; }
+
+/* ---------- 1B bench table ---------- */
+.key { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+.key > div { background: var(--soft); border: 1px solid #ECE7DD; border-radius: 10px; padding: 12px; font-size: 10.5px; line-height: 1.55; color: var(--muted); }
+.key strong { color: var(--navy); font-weight: 600; }
+.key .tag { margin-right: 4px; }
+table { width: 100%; border-collapse: separate; border-spacing: 0; }
+.bench th, .simple th, .journey th, .kpis th {
+  text-align: left; vertical-align: top; background: var(--navy); color: var(--cream);
+  font: 600 11px/1.2 var(--body); padding: 10px 10px;
+}
+.bench th span, .journey th span { display: block; font: 400 9px/1.35 var(--body); color: rgba(246, 242, 234, .7); margin-top: 4px; }
+.bench th:first-child, .simple th:first-child, .journey th:first-child, .kpis th:first-child { border-radius: 8px 0 0 0; }
+.bench th:last-child, .simple th:last-child, .journey th:last-child, .kpis th:last-child { border-radius: 0 8px 0 0; }
+.bench td { height: 118px; border-bottom: 1px solid var(--rule); border-right: 1px solid #ECE7DD; vertical-align: top; padding: 10px; }
+.bench td:last-child { border-right: 0; }
+.bench tr:nth-child(even) td { background: var(--soft); }
+.bench td.comp { width: 140px; }
+.bench td.comp .ln { margin-top: 6px; }
+.bench th:first-child { width: 140px; }
+
+/* ---------- 1C venn + zones ---------- */
+.venn-wrap { display: flex; gap: 22px; align-items: center; margin: 0 0 6px; }
+.venn { width: 320px; height: 252px; flex: none; }
+.vt { font: 600 11px var(--body); fill: var(--navy); }
+.vz { font: 700 11px var(--body); letter-spacing: .1em; fill: var(--muted); }
+.vz.win { fill: var(--royal); }
+.vz.risk { fill: var(--orange); }
+.venn-legend { display: flex; flex-direction: column; gap: 12px; }
+.vl { display: flex; gap: 10px; align-items: flex-start; }
+.vl .dot { width: 12px; height: 12px; border-radius: 50%; margin-top: 2px; flex: none; }
+.vl strong { font: 600 12px/1.2 var(--display); }
+.vl p { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+.zones { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 18px; }
+.zone { border-radius: 12px; padding: 14px 16px 10px; }
+.zone p { font-size: 11px; line-height: 1.55; color: var(--navy); margin: 6px 0 2px; }
+.z-tag { display: inline-block; font: 700 10px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; padding: 5px 9px; border-radius: 4px; color: #fff; }
+.z-win { background: #E8F2FF; border: 1.5px solid var(--blue); }
+.z-win .z-tag { background: var(--blue); }
+.z-risk { background: #FDF0E7; border: 1.5px solid var(--orange); }
+.z-risk .z-tag { background: var(--orange); }
+.z-lose { background: var(--soft); border: 1.5px dashed #B9B2A4; }
+.z-lose .z-tag { background: var(--muted); }
+.statement { background: var(--navy); color: var(--cream); border-radius: 14px; padding: 20px 22px 22px; }
+.st-head h3 { font: 700 19px/1.2 var(--display); margin: 6px 0 4px; }
+.st-head p { font-size: 10.5px; color: rgba(246, 242, 234, .7); margin-bottom: 10px; }
+.st-body { font: 500 15px/1 var(--display); line-height: 50px; }
+.bl { display: inline-flex; flex-direction: column; vertical-align: top; margin: 0 4px; line-height: 1; padding-top: 14px; }
+.bl em { font: 400 8.5px/1 var(--body); color: var(--sky); margin-top: 5px; letter-spacing: .02em; }
+.blank { display: block; border-bottom: 1.5px solid var(--orange); height: 16px; }
+.blank.w2 { width: 130px; } .blank.w3 { width: 170px; } .blank.w4 { width: 250px; } .blank.w5 { width: 330px; }
+
+/* ---------- 1D interview ---------- */
+.icards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.icard { background: var(--soft); border: 1px solid #ECE7DD; border-radius: 12px; padding: 12px 14px 8px; position: relative; }
+.ic-n { position: absolute; right: 14px; top: 12px; font: 700 18px/1 var(--display); color: var(--sky); }
+.icard h5 { font: 600 13px/1.2 var(--display); color: var(--navy); }
+.icard p { font-size: 10px; line-height: 1.45; color: var(--muted); margin: 4px 30px 2px 0; min-height: 29px; }
+.archs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+.arch { border: 1px solid #E3DDD0; border-radius: 10px; padding: 12px; position: relative; }
+.arch .box { position: absolute; right: 12px; top: 12px; }
+.a-name { font: 700 15px/1.1 var(--display); color: var(--royal); }
+.a-traits { font-size: 10px; color: var(--navy); margin-top: 4px; }
+.a-ex { font: 500 13px/1.15 var(--style); color: var(--muted); margin-top: 4px; }
+
+/* ---------- 2A manifesto ---------- */
+.manifesto { border-left: 3px solid var(--orange); padding-left: 22px; margin-left: 94px; }
+.m-row { padding: 6px 0 10px; }
+.m-prompt { font: 700 19px/1.1 var(--display); color: var(--navy); letter-spacing: -0.003em; display: flex; align-items: baseline; gap: 10px; }
+.m-prompt span { font: 500 9px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--orange); }
+
+/* ---------- 2B poster ---------- */
+.poster { display: flex; flex-direction: column; align-items: center; margin-top: 10px; }
+.poster-board { width: 100%; height: 150px; border: 2px solid var(--navy); border-radius: 6px; background: var(--cream); box-shadow: 6px 6px 0 var(--orange); }
+.poster-stick { width: 12px; height: 34px; background: var(--navy); }
+
+/* ---------- 2C piles ---------- */
+.piles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pile { border-radius: 14px; padding: 16px 16px 10px; }
+.p-head { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 8px; }
+.p-n { font: 700 12px/1 var(--display); width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex: none; }
+.p-head h4 { font: 700 20px/1 var(--display); letter-spacing: -0.007em; }
+.p-head span { font-size: 10px; line-height: 1.4; display: block; margin-top: 4px; }
+.pile > p { font-size: 11px; line-height: 1.5; font-weight: 500; }
+.p-abs { background: var(--blue); color: #fff; }
+.p-abs .p-n { background: #fff; color: var(--blue); }
+.p-abs .ln, .p-never .ln { border-color: rgba(255, 255, 255, .35); }
+.p-maybe { background: var(--sky); color: var(--royal); }
+.p-maybe .p-n { background: var(--royal); color: #fff; }
+.p-maybe .ln { border-color: rgba(15, 69, 218, .25); }
+.p-no { background: var(--cream); color: var(--navy); }
+.p-no .p-n { background: var(--navy); color: var(--cream); }
+.p-never { background: var(--orange); color: #fff; }
+.p-never .p-n { background: #fff; color: var(--orange); }
+
+/* ---------- 2D rules ---------- */
+.rules { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+.rule { display: flex; gap: 12px; background: var(--soft); border: 1px solid #ECE7DD; border-radius: 12px; padding: 14px; }
+.r-n { font: 700 18px/1 var(--display); color: var(--blue); }
+.r-body h4 { font: 600 13px/1.2 var(--display); }
+.r-body p { font-size: 10px; color: var(--muted); margin-top: 3px; }
+.ln.short { height: 20px; }
+.simple td, .kpis td { border-bottom: 1px solid var(--rule); border-right: 1px solid #ECE7DD; height: 56px; vertical-align: top; padding: 10px; }
+.simple td:last-child, .kpis td:last-child { border-right: 0; }
+.simple .idx { width: 40px; font: 700 12px/1 var(--display); color: var(--orange); text-align: center; }
+.simple td.idx { padding-top: 14px; }
+
+/* ---------- 2E vibe ---------- */
+.vcards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.vcard { background: var(--soft); border: 1px solid #ECE7DD; border-radius: 12px; padding: 14px 16px 10px; position: relative; }
+.v-n { font: 700 11px/1 var(--body); color: var(--orange); margin-bottom: 8px; }
+.vcard h5 { font: 700 15px/1.2 var(--display); }
+.vcard > p { font-size: 10.5px; line-height: 1.45; color: var(--navy); margin-top: 4px; }
+.vcard .ex { min-height: 26px; }
+.tod-opts { display: grid; grid-template-columns: 1fr; gap: 6px; margin-top: 10px; }
+.tod-o { display: grid; grid-template-columns: 18px 70px 1fr; align-items: center; gap: 6px; padding: 7px 10px; border-radius: 8px; font-size: 10px; }
+.tod-o strong { font: 600 12px/1 var(--display); }
+.tod-o .box { width: 13px; height: 13px; }
+.morning { background: #FFF6D9; }
+.afternoon { background: #FCE3D2; }
+.night { background: var(--navy); color: var(--cream); }
+.night .box { border-color: var(--cream); background: transparent; }
+
+/* ---------- 3A groups + matrix ---------- */
+.groups { display: flex; flex-direction: column; gap: 14px; }
+.group { border: 1px solid #E3DDD0; border-radius: 14px; padding: 16px 18px 12px; }
+.g-head { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+.g-n { font: 700 10px/1 var(--body); letter-spacing: .1em; text-transform: uppercase; background: var(--navy); color: var(--cream); padding: 5px 8px; border-radius: 4px; }
+.g-head h4 { font: 700 17px/1.2 var(--display); }
+.g-tag { margin-left: auto; font: 600 10px/1 var(--body); color: var(--orange); letter-spacing: .06em; text-transform: uppercase; }
+.group p { font-size: 11px; line-height: 1.55; color: var(--muted); }
+.matrix { display: grid; grid-template-columns: 36px 1fr; grid-template-rows: 1fr 30px; gap: 8px; height: 760px; }
+.axis-y { position: relative; display: flex; align-items: center; justify-content: center; border-right: 2px solid var(--navy); }
+.axis-y span { transform: rotate(-90deg); font: 700 11px/1 var(--body); letter-spacing: .16em; text-transform: uppercase; }
+.axis-y em, .axis-x em { font: 500 9px/1 var(--body); color: var(--muted); letter-spacing: .1em; text-transform: uppercase; position: absolute; }
+.axis-y em { top: 4px; left: 0; } .axis-y em.lo { top: auto; bottom: 4px; }
+.axis-x { grid-column: 2; position: relative; border-top: 2px solid var(--navy); display: flex; align-items: center; justify-content: center; }
+.axis-x span { font: 700 11px/1 var(--body); letter-spacing: .16em; text-transform: uppercase; }
+.axis-x em:first-child { left: 0; } .axis-x em:last-child { right: 0; }
+.mx-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 10px; }
+.mx { border-radius: 12px; padding: 14px 14px 8px; }
+.mx-head h5 { font: 700 16px/1.1 var(--display); }
+.mx-head span { font: 500 9px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; display: block; margin-top: 5px; opacity: .8; }
+.mx p { font-size: 10.5px; line-height: 1.5; margin: 8px 0 2px; }
+.m-champ { background: var(--blue); color: #fff; } .m-champ .ln { border-color: rgba(255,255,255,.35); }
+.m-fac { background: var(--navy); color: var(--cream); } .m-fac .ln { border-color: rgba(246,242,234,.25); }
+.m-con { background: var(--sky); color: var(--royal); } .m-con .ln { border-color: rgba(15,69,218,.22); }
+.m-fol { background: var(--cream); color: var(--navy); }
+
+/* ---------- 3B stimuli ---------- */
+.stim { display: grid; grid-template-columns: 90px 1fr 1fr; gap: 10px; }
+.stim-col-h { display: flex; align-items: flex-end; }
+.stim-row-h { border-radius: 12px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 10px; }
+.stim-row-h span { font: 700 18px/1 var(--display); writing-mode: vertical-rl; transform: rotate(180deg); }
+.stim-row-h em { font-size: 9px; margin-top: 8px; writing-mode: vertical-rl; transform: rotate(180deg); opacity: .8; }
+.stim-row-h.before { background: var(--cream); color: var(--navy); }
+.stim-row-h.after { background: var(--orange); color: #fff; }
+.stim-cell { border: 1px solid #E3DDD0; border-radius: 12px; padding: 14px 14px 10px; }
+.stim-cell p { font: 500 12px/1.45 var(--display); color: var(--navy); }
+.goal { font-size: 9.5px; color: var(--blue); font-weight: 500; margin-top: 6px; }
+
+/* ---------- 3C persona ---------- */
+.persona { display: grid; grid-template-columns: 220px 120px 1fr; grid-template-areas: "photo id id" "photo demo demo" "needs needs pain"; gap: 12px; }
+.pc-photo { grid-area: photo; } .pc-id { grid-area: id; } .pc-demo { grid-area: demo; }
+.pc-needs { grid-area: needs; } .pc-pain { grid-area: pain; }
+.pc-ph {
+  height: 100%; min-height: 250px; border: 1.5px dashed #B9B2A4; border-radius: 14px; background: var(--soft);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px; padding: 18px; color: var(--muted);
+}
+.pc-ph span { font: 600 12px/1 var(--display); color: var(--navy); }
+.pc-ph em { font-size: 9.5px; line-height: 1.4; }
+.pc-id { border: 1px solid #E3DDD0; border-radius: 14px; padding: 14px 16px; }
+.pc-quote { margin-top: 12px; background: var(--navy); color: var(--cream); border-radius: 12px; padding: 12px 14px; display: flex; gap: 10px; }
+.qmark { font: 700 46px/0.8 var(--display); color: var(--orange); }
+.pc-quote p { font-size: 10.5px; color: rgba(246, 242, 234, .75); margin-top: 4px; }
+.pc-demo { border: 1px solid #E3DDD0; border-radius: 14px; padding: 14px 16px; }
+.demo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; margin-top: 4px; }
+.demo-grid span { font-size: 9.5px; color: var(--muted); display: block; margin-top: 6px; }
+.demo-grid .ln { height: 20px; }
+.demo-grid .full { grid-column: span 2; }
+.pc-needs, .pc-pain { border-radius: 14px; padding: 14px 16px 8px; }
+.pc-needs { background: #E8F2FF; }
+.pc-pain { background: #FDF0E7; }
+
+/* ---------- 3D journey ---------- */
+.scenario { display: flex; align-items: center; gap: 12px; background: var(--cream); border-radius: 10px; padding: 12px 14px; margin-bottom: 12px; }
+.scenario span { font: 700 10px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--orange); flex: none; }
+.scenario p { font-size: 10.5px; color: var(--muted); flex: none; }
+.scenario .ln { flex: 1; height: 18px; }
+.journey td { height: 82px; border-bottom: 1px solid var(--rule); border-right: 1px solid #ECE7DD; vertical-align: top; padding: 8px; }
+.journey td:last-child { border-right: 0; }
+.journey tr:nth-child(even) td { background: var(--soft); }
+.journey td.jm { width: 110px; }
+.jm-n { display: inline-flex; width: 22px; height: 22px; border-radius: 50%; background: var(--blue); color: #fff; font: 700 11px/1 var(--body); align-items: center; justify-content: center; }
+.jm .ln { height: 20px; }
+.journey td.feel { width: 74px; }
+.faces { display: flex; flex-direction: column; gap: 4px; align-items: center; }
+.faces span { width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font: 700 11px/1 var(--body); border: 1.5px solid; }
+.f-pos { color: var(--blue); } .f-neu { color: var(--muted); } .f-neg { color: var(--orange); }
+
+/* ---------- 4A storyboard ---------- */
+.roles { display: flex; gap: 20px; margin: -6px 0 14px 94px; }
+.role { font-size: 11px; display: flex; align-items: center; gap: 8px; }
+.r-dot { width: 10px; height: 10px; border-radius: 50%; }
+.r-dot.blue { background: var(--blue); } .r-dot.orange { background: var(--orange); }
+.scenes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.scene { border: 1px solid #E3DDD0; border-radius: 14px; padding: 14px 16px 10px; background: #fff; }
+.sc-top { margin-bottom: 8px; }
+.sc-n { font: 700 10px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; background: var(--blue); color: #fff; padding: 5px 8px; border-radius: 4px; }
+.scene h4 { font: 700 17px/1.15 var(--display); letter-spacing: -0.003em; }
+.scene p { font-size: 10.5px; line-height: 1.5; color: var(--muted); margin-top: 5px; min-height: 48px; }
+.scene.s-hl { border: 2px solid var(--orange); background: #FFFAF6; }
+.scene.s-hl .sc-n { background: var(--orange); }
+
+/* ---------- 4B blueprint ---------- */
+.blueprint { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; position: relative; }
+.bp { border-radius: 16px; padding: 18px 18px 14px; min-height: 360px; }
+.bp-n { font: 700 12px/1 var(--display); color: var(--orange); margin-bottom: 10px; }
+.bp h4 { font: 700 19px/1.15 var(--display); letter-spacing: -0.003em; }
+.bp > p { font-size: 11px; line-height: 1.5; margin-top: 6px; }
+.bp1 { background: var(--navy); color: var(--cream); } .bp1 .ln { border-color: rgba(246,242,234,.25); } .bp1 .ex { color: var(--sky); }
+.bp2 { background: var(--sky); color: var(--royal); }
+.bp3 { background: var(--cream); color: var(--navy); }
+.bp4 { background: var(--blue); color: #fff; } .bp4 .ex { color: rgba(255,255,255,.75); }
+.bp1, .bp2 { padding-bottom: 50px; } .bp3, .bp4 { padding-top: 50px; }
+.slots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+.slots.three { grid-template-columns: 1fr; }
+.slot { height: 46px; border-radius: 10px; border: 1.5px dashed currentColor; opacity: .55; }
+.bp-core {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2;
+  width: 120px; height: 120px; border-radius: 50%; background: var(--orange); border: 6px solid #fff;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: #fff;
+  font: 700 11px/1.1 var(--body); text-align: center; letter-spacing: .04em; text-transform: uppercase;
+}
+.bp-core img { width: 30px; }
+
+/* ---------- 5A touchpoints + wow ---------- */
+.tps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+.tp { background: var(--soft); border: 1px solid #ECE7DD; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+.tp h5 { font: 700 13px/1.2 var(--display); color: var(--royal); margin-bottom: 2px; }
+.tp .ln { height: 14px; }
+.wow { background: var(--navy); color: var(--cream); border-radius: 18px; padding: 24px 24px 18px; position: relative; overflow: hidden; margin-bottom: 8px; }
+.wow-glow { position: absolute; width: 300px; height: 300px; right: -120px; top: -140px; background: radial-gradient(closest-side, rgba(237,108,37,.7), rgba(237,108,37,0)); }
+.wow-head { display: flex; align-items: center; gap: 16px; margin-bottom: 10px; position: relative; z-index: 1; }
+.wow-burst { font: 700 26px/1 var(--style); background: var(--orange); color: #fff; padding: 14px 12px; border-radius: 50%; transform: rotate(-10deg); }
+.wow-head h3 { font: 700 24px/1.1 var(--display); margin-top: 4px; }
+.wow > p { font-size: 12px; line-height: 1.55; color: rgba(246, 242, 234, .85); }
+.wow-ex { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0 6px; }
+.wow-ex div { background: rgba(246, 242, 234, .08); border: 1px solid rgba(246, 242, 234, .15); border-radius: 10px; padding: 10px 12px; }
+.wow-ex strong { display: block; font: 600 12px/1.2 var(--display); color: var(--sky); }
+.wow-ex span { font-size: 10px; color: rgba(246, 242, 234, .75); }
+
+/* ---------- 5B channels ---------- */
+.channels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px 12px; margin: 10px 0 6px; }
+.drawbox { position: relative; height: 270px; border: 1.5px dashed #B9B2A4; border-radius: 14px; margin-top: 10px;
+  background: var(--soft); }
+.drawbox span { position: absolute; left: 14px; top: 12px; font: 500 9px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.node { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--blue); color: #fff; font: 700 12px/1 var(--display); padding: 22px 18px; border-radius: 50%; }
+.numbered { padding-left: 18px; margin-top: 6px; font: 700 12px/1 var(--display); color: var(--orange); }
+.numbered li { padding-left: 6px; }
+.numbered li .ln { height: 28px; }
+
+/* ---------- 5C picnic ---------- */
+.sandwich { background: var(--cream); border-radius: 16px; padding: 18px 20px 12px; }
+.sw-label h4, .tapas-head h4 { font: 700 19px/1.15 var(--display); margin: 10px 0 4px; }
+.sw-label p, .tapas-head p { font-size: 11px; line-height: 1.5; color: var(--muted); }
+.flow-arrow { display: flex; justify-content: center; margin: 12px 0; position: relative; }
+.flow-arrow span { background: var(--navy); color: var(--cream); font: 500 9px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; padding: 8px 14px; border-radius: 999px; }
+.flow-line { position: absolute; left: 50%; top: -12px; bottom: -12px; border-left: 2px dashed var(--navy); z-index: -1; }
+.tapas-head { margin-bottom: 10px; }
+.tapas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tapa { border: 1px solid #E3DDD0; border-radius: 12px; padding: 12px 14px 8px; }
+.tapa-n { font: 700 11px/1 var(--body); color: var(--blue); }
+.tapa h5 { font: 700 14px/1.2 var(--display); margin-top: 6px; }
+.tapa p { font-size: 10px; line-height: 1.45; color: var(--muted); margin-top: 3px; min-height: 29px; }
+
+/* ---------- 5D timeline ---------- */
+.timeline { position: relative; padding-left: 34px; display: flex; flex-direction: column; gap: 12px; }
+.tl-line { position: absolute; left: 9px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--blue), var(--orange)); }
+.phase { position: relative; display: grid; grid-template-columns: 82px 1fr; gap: 12px; }
+.ph-dot { position: absolute; left: -31px; top: 6px; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 4px solid var(--blue); }
+.ph3 .ph-dot { border-color: var(--orange); }
+.ph-when { font: 700 13px/1.2 var(--display); color: var(--blue); padding-top: 4px; }
+.ph3 .ph-when { color: var(--orange); }
+.ph-card { border: 1px solid #E3DDD0; border-radius: 12px; padding: 12px 14px 8px; }
+.ph0 .ph-card { background: var(--navy); color: var(--cream); border: 0; }
+.ph0 .ln { border-color: rgba(246,242,234,.25); }
+.ph0 .box { background: transparent; border-color: var(--cream); }
+.ph0 .chk { margin-top: 5px; }
+.ph-card h4 { font: 700 16px/1.1 var(--display); display: inline; }
+.ph-sub { display: inline; margin-left: 8px; font: 500 10px/1 var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--orange); }
+.ph-card > p { font-size: 10.5px; line-height: 1.5; margin-top: 4px; }
+.ph0 .ph-card > p { color: rgba(246,242,234,.8); }
+
+/* ---------- 5E kpis ---------- */
+.kpis td { height: 150px; }
+.kpis tr:nth-child(even) td { background: var(--soft); }
+.kpis td.kpi-type { width: 210px; }
+.k-n { font: 700 11px/1 var(--body); color: var(--orange); display: block; margin-bottom: 6px; }
+.kpi-type strong { font: 700 15px/1.2 var(--display); color: var(--navy); display: block; }
+.kpi-type p { font-size: 10px; line-height: 1.45; color: var(--navy); margin-top: 4px; }
+.kpi-type em { display: block; font: 500 13px/1.2 var(--style); color: var(--muted); margin-top: 6px; }
+
+/* ---------- back cover ---------- */
+.back .c1 { width: 760px; height: 520px; left: -200px; bottom: -120px; background: radial-gradient(closest-side, rgba(237, 108, 37, .75), rgba(237, 108, 37, 0)); }
+.back .c2 { width: 820px; height: 560px; right: -300px; top: -160px; background: radial-gradient(closest-side, rgba(1, 118, 253, .8), rgba(1, 118, 253, 0)); }
+.back-inner { position: absolute; left: 64px; right: 64px; top: 300px; }
+.back-logo { width: 90px; margin-bottom: 40px; }
+.back h2 { font: 700 54px/1 var(--display); letter-spacing: -0.013em; color: var(--cream); max-width: 520px; }
+.back p { font-size: 14px; line-height: 1.65; color: rgba(246, 242, 234, .8); max-width: 460px; margin-top: 22px; }
+.back-sign { margin-top: 70px; width: 300px; }
+.back-sign span { font: 500 9px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: rgba(246, 242, 234, .7); display: block; margin-top: 8px; }
+.back-foot img { width: 130px; }
+
+/* single-page render mode: index.html?solo#p5 */
+html.solo body { padding: 0; background: none; }
+html.solo .page { display: none; margin: 0; box-shadow: none; }
+html.solo .page:target { display: block; }
+</style>
+<script>if (location.search.includes("solo")) document.documentElement.classList.add("solo");</script>
+</head>
+<body>
+<section class="page cover" id="p1" data-page="1">
+    <div class="glow c1"></div><div class="glow c2"></div><div class="glow c3"></div>
+        <div class="cover-top">
+      <img src="assets/wordmark-cream.png" class="cover-wordmark" alt="KraitiveSon">
+      <div class="cover-meta">Client Workbook<br>Modules 01 to 05</div>
+    </div>
+    <div class="cover-main">
+      <div class="cover-eyebrow"><span class="pill">The KraitiveSon Method</span></div>
+      <h1 class="cover-title">Brand<br>Strategy<br><span>Questionnaire</span></h1>
+      <p class="cover-sub">The questions behind a brand people understand, trust and choose.</p>
+    </div>
+    <div class="cover-bottom">
+      <div class="cover-field"><span>Prepared for</span><div class="cf-line"></div></div>
+      <div class="cover-field"><span>Brand</span><div class="cf-line"></div></div>
+      <div class="cover-field short"><span>Date</span><div class="cf-line"></div></div>
+    </div>
+    <div class="cover-foot"><span>Strategy. Design. Growth.</span><img src="assets/logo.png" alt=""></div>
+    </section><section class="page content" id="p2" data-page="2"><div class="p-top"><img src="assets/logo.png" class="p-logo" alt=""><span class="p-doc">Brand Strategy Questionnaire</span><span class="p-mod">Introduction</span></div><div class="p-body">
+    <div class="toc-head">
+      <div class="eyebrow">Inside this document</div>
+      <h2 class="big">Table of<br>Contents</h2>
+      <p class="intro">Five modules. Twenty sections. One clear brand at the end of it.</p>
+    </div>
+    <div class="toc">
+    <div class="toc-item">
+      <div class="toc-num">01</div>
+      <div class="toc-body"><div class="toc-title">Brand Foundation: Who You Are and Where You Win</div><ul><li><span>A</span>The Brand Core Pyramid</li><li><span>B</span>The Market Scan</li><li><span>C</span>The Position Finder</li><li><span>D</span>Your Brand as a Person</li></ul></div>
+      <div class="toc-page">p.04</div>
+    </div>
+    <div class="toc-item">
+      <div class="toc-num">02</div>
+      <div class="toc-body"><div class="toc-title">Voice & Content: How Your Brand Speaks</div><ul><li><span>A</span>What We Stand For</li><li><span>B</span>Content Roots</li><li><span>C</span>The Voice Sort</li><li><span>D</span>Writing Rules</li><li><span>E</span>Look & Feel</li></ul></div>
+      <div class="toc-page">p.12</div>
+    </div>
+    <div class="toc-item">
+      <div class="toc-num">03</div>
+      <div class="toc-body"><div class="toc-title">Audience & Experience: Who You Serve</div><ul><li><span>A</span>The People Map</li><li><span>B</span>The Audience Pulse</li><li><span>C</span>Your Ideal Client</li><li><span>D</span>The Client Journey</li></ul></div>
+      <div class="toc-page">p.19</div>
+    </div>
+    <div class="toc-item">
+      <div class="toc-num">04</div>
+      <div class="toc-body"><div class="toc-title">Story & Synthesis: The Brand in One Picture</div><ul><li><span>A</span>The Transformation Story</li><li><span>B</span>Brand on a Page</li></ul></div>
+      <div class="toc-page">p.25</div>
+    </div>
+    <div class="toc-item">
+      <div class="toc-num">05</div>
+      <div class="toc-body"><div class="toc-title">Digital & Growth: Where Your Brand Shows Up</div><ul><li><span>A</span>Touchpoints & Your Signature Moment</li><li><span>B</span>The Channel Map</li><li><span>C</span>Big Pot, Many Plates</li><li><span>D</span>The Rollout Roadmap</li><li><span>E</span>Measuring What Matters</li></ul></div>
+      <div class="toc-page">p.29</div>
+    </div></div>
+    </div><div class="p-bot"><span class="p-num">02</span><span class="p-brand">KraitiveSon</span><span class="p-tag">Strategy. Design. Growth.</span></div></section><section class="page content" id="p3" data-page="3"><div class="p-top"><img src="assets/logo.png" class="p-logo" alt=""><span class="p-doc">Brand Strategy Questionnaire</span><span class="p-mod">Introduction</span></div><div class="p-body">
+    <div class="welcome">
+      <div class="w-left">
+        <div class="eyebrow">Before you begin</div>
+        <h2 class="big">This is where your brand gets clear.</h2>
+        <p class="lead">Branding can feel abstract. This workbook breaks it into plain questions about what you believe, who you serve, how you sound and where you show up. Your answers become the raw material for your brand strategy.</p>
+        <p class="body">Take your time. The best answers are honest, specific and in your own words. Polish comes later.</p>
+      </div>
+      <div class="w-right">
+        <div class="w-photo-bg"><div class="w-photo-circle"></div></div>
+        <img src="assets/joseph.png" class="w-photo" alt="Joseph Digba">
+        <div class="w-badge"><strong>Joseph Digba</strong><span>Authority Brand Strategist, KraitiveSon</span></div>
+      </div>
+    </div>
+    <div class="howto">
+      <div class="howto-title">How to use this document</div>
+      <div class="howto-grid">
+        <div class="step"><div class="step-n">01</div><h5>Work in order</h5><p>Each module builds on the one before it. The foundation shapes everything above it.</p></div>
+        <div class="step"><div class="step-n">02</div><h5>Speak as the brand</h5><p>Where a section asks, answer as the brand itself, not as the founder or owner.</p></div>
+        <div class="step"><div class="step-n">03</div><h5>Be specific</h5><p>Real examples, real customers, real words. Vague answers lead to a vague brand.</p></div>
+        <div class="step"><div class="step-n">04</div><h5>Flag the gaps</h5><p>Unsure about something? Mark it with a ? and we will work through it together.</p></div>
+      </div>
+    </div>
+    <div class="details">
+      <div class="details-title">Your details</div>
+      <div class="details-grid">
+        <div class="d-field"><span>Brand name</span><div class="ln"></div></div>
+        <div class="d-field"><span>Your name</span><div class="ln"></div></div>
+        <div class="d-field"><span>Role</span><div class="ln"></div></div>
+        <div class="d-field"><span>Email / Phone</span><div class="ln"></div></div>
+        <div class="d-field"><span>Website / Socials</span><div class="ln"></div></div>
+        <div class="d-field"><span>Date completed</span><div class="ln"></div></div>
+      </div>
+    </div>
+    </div><div class="p-bot"><span class="p-num">03</span><span class="p-brand">KraitiveSon</span><span class="p-tag">Strategy. Design. Growth.</span></div></section><section class="page divider" id="p4" data-page="4">
+        <div class="glow g1"></div><div class="glow g2"></div>
+        <img class="d-mark" src="assets/mark-outline-cream.png" alt="">
+        <div class="d-top"><img src="assets/wordmark-cream.png" class="d-wordmark" alt="KraitiveSon"><span>Brand Strategy Questionnaire</span></div>
+        <div class="d-num">01</div>
+        <div class="d-label">Module 01</div>
+        <h1 class="d-title">Brand Foundation: Who You Are and Where You Win</h1>
+        <ul class="d-list"><li><span class="d-letter">A</span><span class="d-name">The Brand Core Pyramid</span><span class="d-sub">The Foundation</span></li><li><span class="d-letter">B</span><span class="d-name">The Market Scan</span><span class="d-sub">The Landscape</span></li><li><span class="d-letter">C</span><span class="d-name">The Position Finder</span><span class="d-sub">Your Sweet Spot</span></li><li><span class="d-letter">D</span><span class="d-name">Your Brand as a Person</span><span class="d-sub">The Character</span></li></ul>
+        <div class="p-num-dark">04</div></section><section class="page content" id="p5" data-page="5"><div class="p-top"><img src="assets/logo.png" class="p-logo" alt=""><span class="p-doc">Brand Strategy Questionnaire</span><span class="p-mod">Module 01 · Brand Foundation</span></div><div class="p-body">
+    <header class="sec-head">
+      <div class="sec-code">1A</div>
+      <div class="sec-titles">
+        <div class="eyebrow">Module 01 · Section A</div>
+        <h2>The Brand Core Pyramid</h2>
+        <div class="sec-sub">The Foundation</div>
+      </div>
+    </header><p class="intro">Six layers, built from the ground up. Each layer rests on the one below it, so finish one before you move to the next.</p>
+    <div class="pyr-wrap">
+      <div class="pyramid"><div class="tier t0"><span class="tn">06</span><span class="tl">Signature Idea</span></div><div class="tier t1"><span class="tn">05</span><span class="tl">Brand Promise</span></div><div class="tier t2"><span class="tn">04</span><span class="tl">Personality</span></div><div class="tier t3"><span class="tn">03</span><span class="tl">Culture</span></div><div class="tier t4"><span class="tn">02</span><span class="tl">Beliefs & Values</span></div><div class="tier t5"><span class="tn">01</span><span class="tl">Mission</span></div></div>
+      <div class="pyr-note"><div class="arrow-up">↑</div><strong>Start at the bottom.</strong><span>Get the Mission right first. Everything above it depends on it.</span></div>
+    </div>
+    <div class="q">
+      <div class="qn">01</div>
+      <div class="qb"><h4>The Mission <em>Why the brand exists</em></h4><div class="field"><div class="f-label">From the brand's side</div><p class="f-prompt">What change does your brand want to see in your field or community? Think beyond money.</p><div class="lines "><div class="ln"></div><div class="ln"></div></div></div><div class="field"><div class="f-label">From your audience's side</div><p class="f-prompt">Why does that change matter to the people you serve? Say it the way they would. (e.g. “When I understand my value, I can charge what I'm worth.”)</p><div class="lines "><div class="ln"></div><div class="ln"></div></div></div><div class="field"><div class="f-label">One clear mission</div><p class="f-prompt">Bring both sides together in one sentence.</p><div class="lines "><div class="ln"></div><div class="ln"></div></div></div></div>
+    </div></div><div class="p-bot"><span class="p-num">05</span><span class="p-brand">KraitiveSon</span><span class="p-tag">Strategy. Design. Growth.</span></div></section><section class="page content" id="p6" data-page="6"><div class="p-top"><img src="assets/logo.png" class="p-logo" alt=""><span class="p-doc">Brand Strategy Questionnaire</span><span class="p-mod">Module 01 · Brand Foundation</span></div><div class="p-body"><div class="cont-head"><span class="cont-code">1A</span>The Brand Core Pyramid<span class="cont-tag">continued</span></div>
+    <div class="q">
+      <div class="qn">02</div>
+      <div class="qb"><h4>Beliefs & Values</h4><p class="hint">Which 2 or 3 principles guide every decision, even when they cost you something? (e.g. Honesty, Excellence, Respect, Generosity)</p><div class="lines "><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>
+    </div>
+    <div class="q">
+      <div class="qn">03</div>
+      <div class="qb"><h4>The Culture <em>Values you can see</em></h4><p class="hint">Where can someone actually see those values in how you work? (e.g. if you value clarity, your proposals are one page and free of jargon)</p><div class="lines "><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>
+    </div>
+    <div class="q">
+      <div class="qn">04</div>
+      <div class="qb"><h4>The Personality</h4><p class="hint">If your brand walked into a room, how would people describe it? Pick 3 or 4 human words.</p><div class="lines "><div class="ln"></div><div class="ln"></div></div></div>
+    </div>
+    <div class="q">
+      <div class="qn">05</div>
+      <div class="qb"><h4>The Brand Promise <em>What people can count on</em></h4><p class="hint">What do people get from you every single time? Keep it short enough to remember.</p><div class="lines "><div class="ln"></div><div class="ln"></div></div></div>
+    </div>
+    <div class="q">
+      <div class="qn">06</div>
+      <div class="qb"><h4>The Signature Idea <em>What people remember</em></h4><p class="hint">When someone hears your brand name, what is the one thought you want in their head?</p><div class="lines "><div class="ln"></div><div class="ln"></div></div></div>
+    </div>
+    <aside class="tip">
+      <div class="tip-icon"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div><div class="tip-title">Strategist's Tip</div><p>The Mission carries the whole pyramid. If you can only explain it from your own side, it will sound like a slogan. Write both sides first, then join them: <strong>“We want [change] because it helps [people] to [result].”</strong></p></div>
+    </aside></div><div class="p-bot"><span class="p-num">06</span><span class="p-brand">KraitiveSon</span><span class="p-tag">Strategy. Design. Growth.</span></div></section><section class="page content" id="p7" data-page="7"><div class="p-top"><img src="assets/logo.png" class="p-logo" alt=""><span class="p-doc">Brand Strategy Questionnaire</span><span class="p-mod">Module 01 · Brand Foundation</span></div><div class="p-body">
+    <header class="sec-head">
+      <div class="sec-code">1B</div>
+      <div class="sec-titles">
+        <div class="eyebrow">Module 01 · Section B</div>
+        <h2>The Market Scan</h2>
+        <div class="sec-sub">The Landscape</div>
+      </div>
+    </header><p class="intro">Before you can stand out, you need to know who else is in the room and what they are known for.</p>
+    <div class="key">
+      <div><span class="tag tag-blue">Direct</span> <strong>Your closest alternatives</strong>: people or brands offering a similar service to the same audience. List up to 3.</div>
+      <div><span class="tag tag-orange">Indirect</span> <strong>Other options</strong>: what your audience might choose instead of you, or brands you admire from another field.</div>
+    </div>
+    <table class="bench" data-stretch>
+      <thead><tr>
+        <th>Alternative</th>
+        <th>What they do<span>The practical result they deliver</span></th>
+        <th>How they make people feel<span>The emotion they leave behind</span></th>
+        <th>What they own<span>The message or look they repeat most</span></th>
+      </tr></thead>
+      <tbody><tr><td class="comp"><span class="tag tag-blue">Direct 1</span><div class="ln"></div></td><td></td><td></td><td></td></tr><tr><td class="comp"><span class="tag tag-blue">Direct 2</span><div class="ln"></div></td><td></td><td></td><td></td></tr><tr><td class="comp"><span class="tag tag-blue">Direct 3</span><div class="ln"></div></td><td></td><td></td><td></td></tr><tr><td class="comp"><span class="tag tag-orange">Indirect 1</span><div class="ln"></div></td><td></td><td></td><td></td></tr><tr><td class="comp"><span class="tag tag-orange">Indirect 2</span><div class="ln"></div></td><td></td><td></td><td></td></tr></tbody>
+    </table></div><div class="p-bot"><span class="p-num">07</span><span class="p-brand">KraitiveSon</span><span class="p-tag">Strategy. Design. Growth.</span></div></section><section class="page content" id="p8" data-page="8"><div class="p-top"><img src="assets/logo.png" class="p-logo" alt=""><span class="p-doc">Brand Strategy Questionnaire</span><span class="p-mod">Module 01 · Brand Foundation</span></div><div class="p-body">
+    <header class="sec-head">
+      <div class="sec-code">1C</div>
+      <div class="sec-titles">
+        <div class="eyebrow">Module 01 · Section C</div>
+        <h2>The Position Finder</h2>
+        <div class="sec-sub">Your Sweet Spot</div>
+      </div>
+    </header><p class="intro">Three circles, one question: where does what people want meet what you do best, without a crowd already standing there?</p>
+    <div class="venn-wrap">
+      <svg class="venn" viewBox="0 0 420 330">
+        <circle cx="150" cy="120" r="105" fill="#0176FD" fill-opacity=".16" stroke="#0176FD" stroke-width="2"/>
+        <circle cx="270" cy="120" r="105" fill="#0F45DA" fill-opacity=".10" stroke="#0F45DA" stroke-width="2"/>
+        <circle cx="210" cy="215" r="105" fill="#ED6C25" fill-opacity=".14" stroke="#ED6C25" stroke-width="2"/>
+        <text x="210" y="98" class="vz win" text-anchor="middle">SWEET SPOT</text>
+        <text x="148" y="200" class="vz" text-anchor="middle">THEIR TURF</text>
+        <text x="272" y="200" class="vz" text-anchor="middle">WASTED</text>
+        <text x="210" y="165" class="vz risk" text-anchor="middle">CONTESTED</text>
+      </svg>
+      <div class="venn-legend">
+        <div class="vl"><span class="dot" style="background:#0176FD"></span><div><strong>What people want</strong><p>The practical and emotional needs of your audience.</p></div></div>
+        <div class="vl"><span class="dot" style="background:#0F45DA"></span><div><strong>What you do best</strong><p>Your strengths, knowledge and way of working.</p></div></div>
+        <div class="vl"><span class="dot" style="background:#ED6C25"></span><div><strong>What others do best</strong><p>Where the alternatives are clearly strong.</p></div></div>
+      </div>
+    </div>
+    <div class="q">
+      <div class="qn">01</div>
+      <div class="qb"><h4>What people want</h4><p class="hint">What are your audience looking for, practically and emotionally, that they struggle to find?</p><div class="lines "><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>
+    </div>
+    <div class="q">
+      <div class="qn">02</div>
+      <div class="qb"><h4>What you do best</h4><p class="hint">What do you do better or differently from anyone else? Think about skills, knowledge and the way you work.</p><div class="lines "><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>
+    </div>
+    <div class="q">
+      <div class="qn">03</div>
+      <div class="qb"><h4>What others do best</h4><p class="hint">Where are the alternatives clearly strong? Be honest. It saves you from a fight you can't win.</p><div class="lines "><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>
+    </div></div><div class="p-bot"><span class="p-num">08</span><span class="p-brand">KraitiveSon</span><span class="p-tag">Strategy. Design. Growth.</span></div></section><section class="page content" id="p9" data-page="9"><div class="p-top"><img src="assets/logo.png" class="p-logo" alt=""><span class="p-doc">Brand Strategy Questionnaire</span><span class="p-mod">Module 01 · Brand Foundation</span></div><div class="p-body"><div class="cont-head"><span class="cont-code">1C</span>The Position Finder<span class="cont-tag">continued</span></div><div class="q-title-plain"><span class="qn-inline">04</span>Read the overlaps</div>
+    <div class="zones">
+      <div class="zone z-win"><div class="z-tag">Your Sweet Spot</div><p>What do people want that <strong>you do best</strong> and <strong>others don't offer</strong>? This is where your brand should live.</p><div class="lines "><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>
+      <div class="zone z-risk"><div class="z-tag">Contested Ground</div><p>Where do you and others both meet the same need? What would make you the clear choice here?</p><div class="lines "><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>
+      <div class="zone z-lose"><div class="z-tag">Their Turf</div><p>What do people want that others already do better? Note it and move on. Don't build your brand here.</p><div class="lines "><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>
+    </div>
+    <div class="statement">
+      <div class="st-head"><div class="eyebrow light">Strategist's Tip</div><h3>Put your position in one sentence</h3><p>Fill the gaps using what you found above.</p></div>
+      <p class="st-body">For <span class="bl"><span class="blank w2"></span><em>who you serve</em></span> who <span class="bl"><span class="blank w3"></span><em>what they need</em></span>, <span class="bl"><span class="blank w2"></span><em>your brand</em></span> is the <span class="bl"><span class="blank w2"></span><em>what you are</em></span> that <span class="bl"><span class="blank w4"></span><em>the main result you deliver</em></span>. Unlike <span class="bl"><span class="blank w3"></span><em>the usual alternative</em></span>, we <span class="bl"><span class="blank w5"></span><em>what makes you different and believable</em></span>.</p>
+    </div></div><div class="p-bot"><span class="p-num">09</span><span class="p-brand">KraitiveSon</span><span class="p-tag">Strategy. Design. Growth.</span></div></section><section class="page content" id="p10" data-page="10"><div class="p-top"><img src="assets/logo.png" class="p-logo" alt=""><span class="p-doc">Brand Strategy Questionnaire</span><span class="p-mod">Module 01 · Brand Foundation</span></div><div class="p-body">
+    <header class="sec-head">
+      <div class="sec-code">1D</div>
+      <div class="sec-titles">
+        <div class="eyebrow">Module 01 · Section D</div>
+        <h2>Your Brand as a Person</h2>
+        <div class="sec-sub">The Character</div>
+      </div>
+    </header><p class="intro">Brands that feel human are easier to trust. <strong>Answer as if you were the brand itself, not as the founder.</strong></p><div class="icards"><div class="icard"><div class="ic-n">01</div><h5>The Room</h5><p>When your brand walks into a room, what changes? How do people react?</p><div class="lines "><div class="ln"></div><div class="ln"></div></div></div><div class="icard"><div class="ic-n">02</div><h5>The Outfit</h5><p>Your brand is going to an important client meeting. What is it wearing, and why?</p><div class="lines "><div class="ln"></div><div class="ln"></div></div></div><div class="icard"><div class="ic-n">03</div><h5>The Voice Note</h5><p>Your brand sends a new client a 30-second voice note. How does it sound?</p><div class="lines "><div class="ln"></div><div class="ln"></div></div></div><div class="icard"><div class="ic-n">04</div><h5>The Bookshelf</h5><p>Which books, thinkers or teachers shaped how your brand sees its field?</p><div class="lines "><div class="ln"></div><div class="ln"></div></div></div><div class="icard"><div class="ic-n">05</div><h5>The Debate</h5><p>What topic would your brand happily argue about? Which side does it take?</p><div class="lines "><div class="ln"></div><div class="ln"></div></div></div><div class="icard"><div class="ic-n">06</div><h5>The Red Line</h5><p>What would your brand never do, even if the money was good?</p><div class="lines "><div class="ln"></div><div class="ln"></div></div></div><div class="icard"><div class="ic-n">07</div><h5>The Free Saturday</h5><p>How does your brand spend a day with nothing on the calendar?</p><div class="lines "><div class="ln"></div><div class="ln"></div></div></div><div class="icard"><div class="ic-n">08</div><h5>The Role Model</h5><p>Which public figure, living or historical, would your brand look up to?</p><div class="lines "><div class="ln"></div><div class="ln"></div></div></div><div class="icard"><div class="ic-n">09</div><h5>The Compliment</h5><p>What do you want people to say about your brand after it leaves the room?</p><div class="lines "><div class="ln"></div><div class="ln"></div></div></div><div class="icard"><div class="ic-n">10</div><h5>The Pet Peeve</h5><p>What small thing in your industry drives your brand up the wall?</p><div class="lines "><div class="ln"></div><div class="ln"></div></div></div></div></div><div class="p-bot"><span class="p-num">10</span><span class="p-brand">KraitiveSon</span><span class="p-tag">Strategy. Design. Growth.</span></div></section><section class="page content" id="p11" data-page="11"><div class="p-top"><img src="assets/logo.png" class="p-logo" alt=""><span class="p-doc">Brand Strategy Questionnaire</span><span class="p-mod">Module 01 · Brand Foundation</span></div><div class="p-body"><div class="cont-head"><span class="cont-code">1D</span>Your Brand as a Person<span class="cont-tag">continued</span></div>
+    <div class="q">
+      <div class="qn">11</div>
+      <div class="qb"><h4>The Pace</h4><p class="hint">Does your brand move fast and bold, or slow and considered?</p><div class="choice-row"><label class="chk"><span class="box"></span><span><span class="chk-label">Fast and bold</span><span class='chk-sub'>Quick to act, energetic</span></span></label><label class="chk"><span class="box"></span><span><span class="chk-label">Slow and considered</span><span class='chk-sub'>Careful, deliberate</span></span></label></div></div>
+    </div>
+    <div class="q">
+      <div class="qn">12</div>
+      <div class="qb"><h4>The Brand Archetype</h4><p class="hint">Which of these 12 characters sounds most like your brand? Tick one main archetype and, if you need to, one supporting one.</p><div class="archs"><div class="arch"><span class="box"></span><div class="a-name">Sage</div><div class="a-traits">Wise, trusted, clear</div><div class="a-ex">The expert who makes hard ideas simple</div></div><div class="arch"><span class="box"></span><div class="a-name">Creator</div><div class="a-traits">Imaginative, original</div><div class="a-ex">The maker who builds what didn't exist</div></div><div class="arch"><span class="box"></span><div class="a-name">Hero</div><div class="a-traits">Brave, determined</div><div class="a-ex">The coach who pushes you to win</div></div><div class="arch"><span class="box"></span><div class="a-name">Rebel</div><div class="a-traits">Bold, disruptive</div><div class="a-ex">The voice that questions how things are done</div></div><div class="arch"><span class="box"></span><div class="a-name">Explorer</div><div class="a-traits">Curious, independent</div><div class="a-ex">The guide who finds new paths</div></div><div class="arch"><span class="box"></span><div class="a-name">Magician</div><div class="a-traits">Visionary, transformative</div><div class="a-ex">The strategist who makes change feel possible</div></div><div class="arch"><span class="box"></span><div class="a-name">Ruler</div><div class="a-traits">Confident, in control</div><div class="a-ex">The leader who sets the standard</div></div><div class="arch"><span class="box"></span><div class="a-name">Caregiver</div><div class="a-traits">Generous, protective</div><div class="a-ex">The mentor who looks after people</div></div><div class="arch"><span class="box"></span><div class="a-name">Everyperson</div><div class="a-traits">Down to earth, relatable</div><div class="a-ex">The expert who talks like a friend</div></div><div class="arch"><span class="box"></span><div class="a-name">Lover</div><div class="a-traits">Warm, passionate</div><div class="a-ex">The brand that makes people feel seen</div></div><div class="arch"><span class="box"></span><div class="a-name">Jester</div><div class="a-traits">Playful, witty</div><div class="a-ex">The teacher who makes learning fun</div></div><div class="arch"><span class="box"></span><div class="a-name">Innocent</div><div class="a-traits">Optimistic, honest</div><div class="a-ex">The voice that keeps things hopeful and simple</div></div></div></div>
+    </div>
+    <div class="q">
+      <div class="qn">13</div>
+      <div class="qb"><h4>Why this archetype?</h4><p class="hint">What does your brand do, say or believe that shows it?</p><div class="lines "><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>
+    </div></div><div class="p-bot"><span class="p-num">11</span><span class="p-brand">KraitiveSon</span><span class="p-tag">Strategy. Design. Growth.</span></div></section><section class="page divider" id="p12" data-page="12">
+        <div class="glow g1"></div><div class="glow g2"></div>
+        <img class="d-mark" src="assets/mark-outline-cream.png" alt="">
+        <div class="d-top"><img src="assets/wordmark-cream.png" class="d-wordmark" alt="KraitiveSon"><span>Brand Strategy Questionnaire</span></div>
+        <div class="d-num">02</div>
+        <div class="d-label">Module 02</div>
+        <h1 class="d-title">Voice & Content: How Your Brand Speaks</h1>
+        <ul class="d-list"><li><span class="d-letter">A</span><span class="d-name">What We Stand For</span><span class="d-sub">The Manifesto</span></li><li><span class="d-letter">B</span><span class="d-name">Content Roots</span><span class="d-sub">What You Talk About</span></li><li><span class="d-letter">C</span><span class="d-name">The Voice Sort</span><span class="d-sub">How You Sound</span></li><li><span class="d-letter">D</span><span class="d-name">Writing Rules</span><span class="d-sub">The Details</span></li><li><span class="d-letter">E</span><span class="d-name">Look & Feel</span><span class="d-sub">The Mood</span></li></ul>
+        <div class="p-num-dark">12</div></section><section class="page content" id="p13" data-page="13"><div class="p-top"><img src="assets/logo.png" class="p-logo" alt=""><span class="p-doc">Brand Strategy Questionnaire</span><span class="p-mod">Module 02 · Voice & Content</span></div><div class="p-body">
+    <header class="sec-head">
+      <div class="sec-code">2A</div>
+      <div class="sec-titles">
+        <div class="eyebrow">Module 02 · Section A</div>
+        <h2>What We Stand For</h2>
+        <div class="sec-sub">The Manifesto</div>
+      </div>
+    </header><p class="intro">A manifesto is your brand's beliefs said out loud. It keeps your content, your team and your partners pointing the same way. Finish each line in the brand's own voice.</p><div class="manifesto"><div class="m-row"><div class="m-prompt">We are…<span>Who we are</span></div><div class="lines "><div class="ln"></div><div class="ln"></div></div></div><div class="m-row"><div class="m-prompt">We wake up to…<span>What drives us each day</span></div><div class="lines "><div class="ln"></div><div class="ln"></div></div></div><div class="m-row"><div class="m-prompt">We hold on to…<span>What we value</span></div><div class="lines "><div class="ln"></div><div class="ln"></div></div></div><div class="m-row"><div class="m-prompt">We exist to…<span>Our purpose</span></div><div class="lines "><div class="ln"></div><div class="ln"></div></div></div><div class="m-row"><div class="m-prompt">We pay attention to…<span>Where we focus</span></div><div class="lines "><div class="ln"></div><div class="ln"></div></div></div><div class="m-row"><div class="m-prompt">We refuse to…<span>What we push against</span></div><div class="lines "><div class="ln"></div><div class="ln"></div></div></div><div class="m-row"><div class="m-prompt">We know that…<span>What we have learned</span></div><div class="lines "><div class="ln"></div><div class="ln"></div></div></div><div class="m-row"><div class="m-prompt">So we will always…<span>Our commitment</span></div><div class="lines "><div class="ln"></div><div class="ln"></div></div></div></div></div><div class="p-bot"><span class="p-num">13</span><span class="p-brand">KraitiveSon</span><span class="p-tag">Strategy. Design. Growth.</span></div></section><section class="page content" id="p14" data-page="14"><div class="p-top"><img src="assets/logo.png" class="p-logo" alt=""><span class="p-doc">Brand Strategy Questionnaire</span><span class="p-mod">Module 02 · Voice & Content</span></div><div class="p-body">
+    <header class="sec-head">
+      <div class="sec-code">2B</div>
+      <div class="sec-titles">
+        <div class="eyebrow">Module 02 · Section B</div>
+        <h2>Content Roots</h2>
+        <div class="sec-sub">What You Talk About</div>
+      </div>
+    </header><p class="intro">Good content grows from a few deep roots. These six questions find yours, so you never stare at a blank calendar again.</p>
+    <div class="q">
+      <div class="qn">01</div>
+      <div class="qb"><h4>The Problems You Solve</h4><p class="hint">What gets in your audience's way on a normal day? List the frustrations they would tell a friend about.</p><div class="lines "><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>
+    </div>
+    <div class="q">
+      <div class="qn">02</div>
+      <div class="qb"><h4>What You Know</h4><p class="hint">Which topics could you teach for hours? Where do you see things others in your field miss?</p><div class="lines "><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>
+    </div>
+    <div class="q">
+      <div class="qn">03</div>
+      <div class="qb"><h4>What People Ask</h4><p class="hint">What questions do people ask you again and again? What would they type into Google, YouTube or ChatGPT?</p><div class="lines "><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>
+    </div></div><div class="p-bot"><span class="p-num">14</span><span class="p-brand">KraitiveSon</span><span class="p-tag">Strategy. Design. Growth.</span></div></section><section class="page content" id="p15" data-page="15"><div class="p-top"><img src="assets/logo.png" class="p-logo" alt=""><span class="p-doc">Brand Strategy Questionnaire</span><span class="p-mod">Module 02 · Voice & Content</span></div><div class="p-body"><div class="cont-head"><span class="cont-code">2B</span>Content Roots<span class="cont-tag">continued</span></div>
+    <div class="q">
+      <div class="qn">04</div>
+      <div class="qb"><h4>Your Words</h4><p class="hint">Which words, phrases or ideas belong to your brand? How do you explain them?</p><div class="lines "><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>
+    </div>
+    <div class="q">
+      <div class="qn">05</div>
+      <div class="qb"><h4>Your Stand</h4><p class="hint">If your brand held up a sign at a rally, what would it say? Keep it to one bold line.</p><div class="poster"><div class="poster-board"></div><div class="poster-stick"></div></div></div>
+    </div>
+    <div class="q">
+      <div class="qn">06</div>
+      <div class="qb"><h4>Moments That Matter</h4><p class="hint">Which dates, seasons or events matter to your audience? (e.g. back to school, Independence Day, year-end planning, industry conferences) How do they link to what you do?</p><div class="lines "><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>
+    </div></div><div class="p-bot"><span class="p-num">15</span><span class="p-brand">KraitiveSon</span><span class="p-tag">Strategy. Design. Growth.</span></div></section><section class="page content" id="p16" data-page="16"><div class="p-top"><img src="assets/logo.png" class="p-logo" alt=""><span class="p-doc">Brand Strategy Questionnaire</span><span class="p-mod">Module 02 · Voice & Content</span></div><div class="p-body">
+    <header class="sec-head">
+      <div class="sec-code">2C</div>
+      <div class="sec-titles">
+        <div class="eyebrow">Module 02 · Section C</div>
+        <h2>The Voice Sort</h2>
+        <div class="sec-sub">How You Sound</div>
+      </div>
+    </header><p class="intro">Collect real examples of posts, captions and phrases, then sort them into four piles. The piles become the edges of your brand voice.</p>
+    <div class="piles">
+      <div class="pile p-abs"><div class="p-head"><span class="p-n">01</span><div><h4>That's Us</h4><span>We would say this without thinking twice.</span></div></div><p>Which words, phrases and topics sound exactly like your brand?</p><div class="lines "><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>
+      <div class="pile p-maybe"><div class="p-head"><span class="p-n">02</span><div><h4>Sometimes</h4><span>Fine for the right moment.</span></div></div><p>What works now and then, but shouldn't become your everyday tone?</p><div class="lines "><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>
+      <div class="pile p-no"><div class="p-head"><span class="p-n">03</span><div><h4>Not Quite Us</h4><span>Nothing wrong with it. It just isn't our style.</span></div></div><p>What sounds good, but belongs to a different kind of brand?</p><div class="lines "><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>
+      <div class="pile p-never"><div class="p-head"><span class="p-n">04</span><div><h4>Never Us</h4><span>We will not sound like this.</span></div></div><p>Which clichés, buzzwords or tones should your brand avoid completely?</p><div class="lines "><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>
+    </div>
+    <aside class="tip">
+      <div class="tip-icon"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div><div class="tip-title">Strategist's Tip</div><p>Go with your first reaction. If a phrase like “leveraging synergies for holistic growth” makes you wince, it belongs in <strong>Never Us</strong>. A good voice sounds like a real person you would want to listen to.</p></div>
+    </aside></div><div class="p-bot"><span class="p-num">16</span><span class="p-brand">KraitiveSon</span><span class="p-tag">Strategy. Design. Growth.</span></div></section><section class="page content" id="p17" data-page="17"><div class="p-top"><img src="assets/logo.png" class="p-logo" alt=""><span class="p-doc">Brand Strategy Questionnaire</span><span class="p-mod">Module 02 · Voice & Content</span></div><div class="p-body">
+    <header class="sec-head">
+      <div class="sec-code">2D</div>
+      <div class="sec-titles">
+        <div class="eyebrow">Module 02 · Section D</div>
+        <h2>Writing Rules</h2>
+        <div class="sec-sub">The Details</div>
+      </div>
+    </header><p class="intro">Small choices, made once, keep every post, proposal and slide consistent.</p>
+    <div class="rules">
+      <div class="rule"><div class="r-n">01</div><div class="r-body"><h4>Spelling</h4><p>Which English do we write in?</p><div class="choice-row"><label class="chk"><span class="box"></span><span><span class="chk-label">UK English</span></span></label><label class="chk"><span class="box"></span><span><span class="chk-label">US English</span></span></label><label class="chk"><span class="box"></span><span><span class="chk-label">Local mix</span></span></label></div><div class="ln short"></div></div></div>
+      <div class="rule"><div class="r-n">02</div><div class="r-body"><h4>Local language</h4><p>Do we use Twi, Pidgin or other local phrases?</p><div class="choice-row"><label class="chk"><span class="box"></span><span><span class="chk-label">Often</span></span></label><label class="chk"><span class="box"></span><span><span class="chk-label">Sometimes</span></span></label><label class="chk"><span class="box"></span><span><span class="chk-label">Never</span></span></label></div></div></div>
+      <div class="rule"><div class="r-n">03</div><div class="r-body"><h4>Emojis and exclamation marks</h4><p>How freely do we use them?</p><div class="choice-row"><label class="chk"><span class="box"></span><span><span class="chk-label">Freely</span><span class='chk-sub'>Friendly and casual</span></span></label><label class="chk"><span class="box"></span><span><span class="chk-label">Rarely</span><span class='chk-sub'>Calm and confident</span></span></label></div></div></div>
+      <div class="rule"><div class="r-n">04</div><div class="r-body"><h4>Headings</h4><p>How do we write titles and headings?</p><div class="choice-row"><label class="chk"><span class="box"></span><span><span class="chk-label">Title Case</span></span></label><label class="chk"><span class="box"></span><span><span class="chk-label">Sentence case</span></span></label><label class="chk"><span class="box"></span><span><span class="chk-label">all lowercase</span></span></label></div></div></div>
+    </div>
+    <div class="q-title-plain"><span class="qn-inline">05</span>Your word list</div>
+    <p class="hint wide">List 3 to 5 words in your field that people often spell or use wrongly, and decide how your brand writes them.</p>
+    <table class="simple" data-stretch>
+      <thead><tr><th class="idx">#</th><th>Word</th><th>How people get it wrong</th><th>How we write and use it</th></tr></thead>
+      <tbody><tr><td class="idx">1</td><td></td><td></td><td></td></tr><tr><td class="idx">2</td><td></td><td></td><td></td></tr><tr><td class="idx">3</td><td></td><td></td><td></td></tr><tr><td class="idx">4</td><td></td><td></td><td></td></tr><tr><td class="idx">5</td><td></td><td></td><td></td></tr></tbody>
+    </table></div><div class="p-bot"><span class="p-num">17</span><span class="p-brand">KraitiveSon</span><span class="p-tag">Strategy. Design. Growth.</span></div></section><section class="page content" id="p18" data-page="18"><div class="p-top"><img src="assets/logo.png" class="p-logo" alt=""><span class="p-doc">Brand Strategy Questionnaire</span><span class="p-mod">Module 02 · Voice & Content</span></div><div class="p-body">
+    <header class="sec-head">
+      <div class="sec-code">2E</div>
+      <div class="sec-titles">
+        <div class="eyebrow">Module 02 · Section E</div>
+        <h2>Look & Feel</h2>
+        <div class="sec-sub">The Mood</div>
+      </div>
+    </header><p class="intro">Your brand speaks through images, colour and texture as much as words. These prompts set the mood before any design work starts.</p><div class="vcards"><div class="vcard"><div class="v-n">01</div><h5>The Era</h5><p>Which time period does your look borrow from?</p><p class="ex">e.g. 1970s highlife album covers, Afrofuturism, clean modern minimal</p><div class="lines "><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div><div class="vcard"><div class="v-n">02</div><h5>The Place</h5><p>Which real place feels like your brand?</p><p class="ex">e.g. a lively market stall, a quiet garden in Aburi, a bright co-working space</p><div class="lines "><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div><div class="vcard"><div class="v-n">03</div><h5>The Texture</h5><p>Which materials would your brand be made of?</p><p class="ex">e.g. woven kente, raw wood, smooth glass, matte paper</p><div class="lines "><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div><div class="vcard"><div class="v-n">04</div><h5>The Sound</h5><p>If your brand had a soundtrack, what would it be?</p><p class="ex">e.g. highlife guitar, soft piano, Afrobeats energy, silence</p><div class="lines "><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div><div class="vcard"><div class="v-n">05</div><h5>The Photo Style</h5><p>How should your photos and videos look?</p><p class="ex">e.g. warm and grainy, bright natural daylight, bold high contrast</p><div class="lines "><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>
+      <div class="vcard tod"><div class="v-n">06</div><h5>Time of Day</h5><p>When does your brand feel most like itself?</p>
+        <div class="tod-opts">
+          <div class="tod-o morning"><span class="box"></span><strong>Morning</strong><span>Fresh, bright, full of energy</span></div>
+          <div class="tod-o afternoon"><span class="box"></span><strong>Afternoon</strong><span>Warm, social, golden light</span></div>
+          <div class="tod-o night"><span class="box"></span><strong>Night</strong><span>Calm, deep, a little moody</span></div>
+        </div>
+      </div>
+    </div></div><div class="p-bot"><span class="p-num">18</span><span class="p-brand">KraitiveSon</span><span class="p-tag">Strategy. Design. Growth.</span></div></section><section class="page divider" id="p19" data-page="19">
+        <div class="glow g1"></div><div class="glow g2"></div>
+        <img class="d-mark" src="assets/mark-outline-cream.png" alt="">
+        <div class="d-top"><img src="assets/wordmark-cream.png" class="d-wordmark" alt="KraitiveSon"><span>Brand Strategy Questionnaire</span></div>
+        <div class="d-num">03</div>
+        <div class="d-label">Module 03</div>
+        <h1 class="d-title">Audience & Experience: Who You Serve</h1>
+        <ul class="d-list"><li><span class="d-letter">A</span><span class="d-name">The People Map</span><span class="d-sub">Who Matters</span></li><li><span class="d-letter">B</span><span class="d-name">The Audience Pulse</span><span class="d-sub">Before and After</span></li><li><span class="d-letter">C</span><span class="d-name">Your Ideal Client</span><span class="d-sub">One Real Person</span></li><li><span class="d-letter">D</span><span class="d-name">The Client Journey</span><span class="d-sub">Step by Step</span></li></ul>
+        <div class="p-num-dark">19</div></section><section class="page content" id="p20" data-page="20"><div class="p-top"><img src="assets/logo.png" class="p-logo" alt=""><span class="p-doc">Brand Strategy Questionnaire</span><span class="p-mod">Module 03 · Audience & Experience</span></div><div class="p-body">
+    <header class="sec-head">
+      <div class="sec-code">3A</div>
+      <div class="sec-titles">
+        <div class="eyebrow">Module 03 · Section A</div>
+        <h2>The People Map</h2>
+        <div class="sec-sub">Who Matters</div>
+      </div>
+    </header><p class="intro">A brand lives in a network of people, not just buyers. List everyone who shapes whether your brand grows.</p>
+    <div class="groups">
+      <div class="group"><div class="g-head"><span class="g-n">Group 1</span><h4>Who hires you</h4><span class="g-tag">Clients</span></div><p>Who pays for your work or decides to choose you? Think clients, students, buyers and the people who sign off on the decision.</p><div class="lines "><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>
+      <div class="group"><div class="g-head"><span class="g-n">Group 2</span><h4>Who builds with you</h4><span class="g-tag">Partners</span></div><p>Who helps you deliver or grow? Think collaborators, team members, suppliers, platforms and event hosts.</p><div class="lines "><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>
+      <div class="group"><div class="g-head"><span class="g-n">Group 3</span><h4>Who vouches for you</h4><span class="g-tag">Advocates</span></div><p>Whose word makes others trust you? Think past clients, peers, media, community leaders and online voices.</p><div class="lines "><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>
+    </div></div><div class="p-bot"><span class="p-num">20</span><span class="p-brand">KraitiveSon</span><span class="p-tag">Strategy. Design. Growth.</span></div></section><section class="page content" id="p21" data-page="21"><div class="p-top"><img src="assets/logo.png" class="p-logo" alt=""><span class="p-doc">Brand Strategy Questionnaire</span><span class="p-mod">Module 03 · Audience & Experience</span></div><div class="p-body"><div class="cont-head"><span class="cont-code">3A</span>The People Map<span class="cont-tag">continued</span></div><div class="q-title-plain"><span class="qn-inline">04</span>The Priority Grid</div>
+    <p class="hint wide">Place each person or group from your map in a box, based on how much influence they have and how much they care about your brand. Then answer the question in each box.</p>
+    <div class="matrix" data-stretch>
+      <div class="axis-y"><span>Influence</span><em>High</em><em class="lo">Low</em></div>
+      <div class="mx-grid">
+        <div class="mx m-fac"><div class="mx-head"><h5>Keep Satisfied</h5><span>High influence · Low interest</span></div><p>What do they need from you to stay supportive?</p><div class="lines "><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>
+        <div class="mx m-champ"><div class="mx-head"><h5>Key Players</h5><span>High influence · High interest</span></div><p>How will you involve them early and keep them close?</p><div class="lines "><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>
+        <div class="mx m-fol"><div class="mx-head"><h5>Keep Informed</h5><span>Low influence · Low interest</span></div><p>What simple updates will keep them aware of you?</p><div class="lines "><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>
+        <div class="mx m-con"><div class="mx-head"><h5>Keep Engaged</h5><span>Low influence · High interest</span></div><p>How can you give their enthusiasm somewhere to go?</p><div class="lines "><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>
+      </div>
+      <div class="axis-x"><em>Low</em><span>Interest</span><em>High</em></div>
+    </div></div><div class="p-bot"><span class="p-num">21</span><span class="p-brand">KraitiveSon</span><span class="p-tag">Strategy. Design. Growth.</span></div></section><section class="page content" id="p22" data-page="22"><div class="p-top"><img src="assets/logo.png" class="p-logo" alt=""><span class="p-doc">Brand Strategy Questionnaire</span><span class="p-mod">Module 03 · Audience & Experience</span></div><div class="p-body">
+    <header class="sec-head">
+      <div class="sec-code">3B</div>
+      <div class="sec-titles">
+        <div class="eyebrow">Module 03 · Section B</div>
+        <h2>The Audience Pulse</h2>
+        <div class="sec-sub">Before and After</div>
+      </div>
+    </header><p class="intro">Ask real people from your <strong>Who hires you</strong> group. Their words matter more than our guesses. Capture what they feel and need before they choose someone like you, and after.</p>
+    <div class="stim">
+      <div class="stim-col-h"></div>
+      <div class="stim-col-h"><span class="pill dark">Feelings</span></div>
+      <div class="stim-col-h"><span class="pill blue">Results</span></div>
+      <div class="stim-row-h before"><span>Before</span><em>choosing someone</em></div>
+      <div class="stim-cell"><p>What would make you feel confident and safe about hiring someone for this?</p><div class="goal">Listen for: worries, doubts, hopes</div><div class="lines "><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>
+      <div class="stim-cell"><p>What do you need to walk away with? What would make it worth the money?</p><div class="goal">Listen for: outcomes, deadlines, must-haves</div><div class="lines "><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>
+      <div class="stim-row-h after"><span>After</span><em>working together</em></div>
+      <div class="stim-cell"><p>How did you feel after working with us (or someone like us)? What stayed with you?</p><div class="goal">Listen for: the feeling they would share</div><div class="lines "><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>
+      <div class="stim-cell"><p>What could have made the experience easier, faster or better?</p><div class="goal">Listen for: gaps you can fix</div><div class="lines "><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>
+    </div></div><div class="p-bot"><span class="p-num">22</span><span class="p-brand">KraitiveSon</span><span class="p-tag">Strategy. Design. Growth.</span></div></section><section class="page content" id="p23" data-page="23"><div class="p-top"><img src="assets/logo.png" class="p-logo" alt=""><span class="p-doc">Brand Strategy Questionnaire</span><span class="p-mod">Module 03 · Audience & Experience</span></div><div class="p-body">
+    <header class="sec-head">
+      <div class="sec-code">3C</div>
+      <div class="sec-titles">
+        <div class="eyebrow">Module 03 · Section C</div>
+        <h2>Your Ideal Client</h2>
+        <div class="sec-sub">One Real Person</div>
+      </div>
+    </header><p class="intro">Turn your audience into one person you can picture. It is easier to speak to someone than to everyone.</p>
+    <div class="persona">
+      <div class="pc-photo"><div class="pc-ph"><svg viewBox="0 0 24 24" width="34" height="34"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Picture them</span><em>Add a photo, a sketch or a few words about how they look and where they spend their day</em></div></div>
+      <div class="pc-id">
+        <div class="f-label">01 · Name and nickname</div><p class="f-prompt">Give them a name and a short description (e.g. “Ama, the busy consultant ready to be known”)</p><div class="lines "><div class="ln"></div><div class="ln"></div></div>
+        <div class="pc-quote"><span class="qmark">“</span><div><div class="f-label light">02 · In their words</div><p>One sentence they might say that sums up what they need.</p><div class="lines on-dark"><div class="ln"></div><div class="ln"></div></div></div></div>
+      </div>
+      <div class="pc-demo">
+        <div class="f-label">03 · Their life</div>
+        <div class="demo-grid">
+          <div><span>Age</span><div class="ln"></div></div><div><span>Work</span><div class="ln"></div></div>
+          <div><span>Family</span><div class="ln"></div></div><div><span>Location</span><div class="ln"></div></div>
+          <div class="full"><span>A normal day</span><div class="ln"></div><div class="ln"></div></div>
+        </div>
+      </div>
+      <div class="pc-needs"><div class="f-label">04 · What they need</div><p class="f-prompt">What are they trying to achieve? How would your work make that easier or faster?</p><div class="lines "><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>
+      <div class="pc-pain"><div class="f-label orange">05 · What holds them back</div><p class="f-prompt">What frustrates them? What makes them slow to trust someone like you?</p><div class="lines "><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>
+    </div></div><div class="p-bot"><span class="p-num">23</span><span class="p-brand">KraitiveSon</span><span class="p-tag">Strategy. Design. Growth.</span></div></section><section class="page content" id="p24" data-page="24"><div class="p-top"><img src="assets/logo.png" class="p-logo" alt=""><span class="p-doc">Brand Strategy Questionnaire</span><span class="p-mod">Module 03 · Audience & Experience</span></div><div class="p-body">
+    <header class="sec-head">
+      <div class="sec-code">3D</div>
+      <div class="sec-titles">
+        <div class="eyebrow">Module 03 · Section D</div>
+        <h2>The Client Journey</h2>
+        <div class="sec-sub">Step by Step</div>
+      </div>
+    </header><p class="intro">Follow your ideal client through one real situation, from first need to after the work is done.</p><div class="scenario"><span>The situation</span><p>What is your client trying to get done?</p><div class="ln"></div></div>
+    <p class="hint wide">Break it into 4 to 6 moments in order (e.g. noticing the problem, searching, first call, working together, results, telling others). Fill in each row and circle how they feel.</p>
+    <table class="journey" data-stretch>
+      <thead><tr><th>Moment</th><th>Doing<span>What they do, online and offline</span></th><th>Feeling<span>Circle one</span></th><th>Thinking<span>What's on their mind</span></th><th>Where they meet you<span>Channels and places</span></th></tr></thead>
+      <tbody><tr><td class="jm"><span class="jm-n">1</span><div class="ln"></div></td><td></td>
+    <td class="feel"><div class="faces"><span class="f-pos">+</span><span class="f-neu">0</span><span class="f-neg">−</span></div></td><td></td><td></td></tr><tr><td class="jm"><span class="jm-n">2</span><div class="ln"></div></td><td></td>
+    <td class="feel"><div class="faces"><span class="f-pos">+</span><span class="f-neu">0</span><span class="f-neg">−</span></div></td><td></td><td></td></tr><tr><td class="jm"><span class="jm-n">3</span><div class="ln"></div></td><td></td>
+    <td class="feel"><div class="faces"><span class="f-pos">+</span><span class="f-neu">0</span><span class="f-neg">−</span></div></td><td></td><td></td></tr><tr><td class="jm"><span class="jm-n">4</span><div class="ln"></div></td><td></td>
+    <td class="feel"><div class="faces"><span class="f-pos">+</span><span class="f-neu">0</span><span class="f-neg">−</span></div></td><td></td><td></td></tr><tr><td class="jm"><span class="jm-n">5</span><div class="ln"></div></td><td></td>
+    <td class="feel"><div class="faces"><span class="f-pos">+</span><span class="f-neu">0</span><span class="f-neg">−</span></div></td><td></td><td></td></tr><tr><td class="jm"><span class="jm-n">6</span><div class="ln"></div></td><td></td>
+    <td class="feel"><div class="faces"><span class="f-pos">+</span><span class="f-neu">0</span><span class="f-neg">−</span></div></td><td></td><td></td></tr></tbody>
+    </table>
+    <aside class="tip">
+      <div class="tip-icon"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div><div class="tip-title">Strategist's Tip</div><p>Pay close attention to the moments you circled minus. Each low point is a chance to step in with the right message, tool or gesture at the right time.</p></div>
+    </aside></div><div class="p-bot"><span class="p-num">24</span><span class="p-brand">KraitiveSon</span><span class="p-tag">Strategy. Design. Growth.</span></div></section><section class="page divider" id="p25" data-page="25">
+        <div class="glow g1"></div><div class="glow g2"></div>
+        <img class="d-mark" src="assets/mark-outline-cream.png" alt="">
+        <div class="d-top"><img src="assets/wordmark-cream.png" class="d-wordmark" alt="KraitiveSon"><span>Brand Strategy Questionnaire</span></div>
+        <div class="d-num">04</div>
+        <div class="d-label">Module 04</div>
+        <h1 class="d-title">Story & Synthesis: The Brand in One Picture</h1>
+        <ul class="d-list"><li><span class="d-letter">A</span><span class="d-name">The Transformation Story</span><span class="d-sub">Your Client as the Hero</span></li><li><span class="d-letter">B</span><span class="d-name">Brand on a Page</span><span class="d-sub">Everything in One View</span></li></ul>
+        <div class="p-num-dark">25</div></section><section class="page content" id="p26" data-page="26"><div class="p-top"><img src="assets/logo.png" class="p-logo" alt=""><span class="p-doc">Brand Strategy Questionnaire</span><span class="p-mod">Module 04 · Story & Synthesis</span></div><div class="p-body">
+    <header class="sec-head">
+      <div class="sec-code">4A</div>
+      <div class="sec-titles">
+        <div class="eyebrow">Module 04 · Section A</div>
+        <h2>The Transformation Story</h2>
+        <div class="sec-sub">Your Client as the Hero</div>
+      </div>
+    </header><p class="intro">Every strong brand story is about the client's change, not the brand's greatness. Your client is the hero. Your brand is the guide who helps them get there.</p><div class="roles"><div class="role"><span class="r-dot blue"></span><strong>Hero</strong> = your client</div><div class="role"><span class="r-dot orange"></span><strong>Guide</strong> = your brand</div></div><div class="scenes"><div class="scene"><div class="sc-top"><span class="sc-n">Scene 1</span></div><h4>Meet them…</h4><p>Who is your client at the start? Describe their world in a few lines.</p><div class="lines "><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div><div class="scene"><div class="sc-top"><span class="sc-n">Scene 2</span></div><h4>Every day, they…</h4><p>What does a normal day or week look like for them?</p><div class="lines "><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div><div class="scene"><div class="sc-top"><span class="sc-n">Scene 3</span></div><h4>But there's a problem…</h4><p>What keeps getting in their way? What does it cost them?</p><div class="lines "><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div><div class="scene"><div class="sc-top"><span class="sc-n">Scene 4</span></div><h4>They tried…</h4><p>What did they try before? Why didn't it work?</p><div class="lines "><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div></div></div><div class="p-bot"><span class="p-num">26</span><span class="p-brand">KraitiveSon</span><span class="p-tag">Strategy. Design. Growth.</span></div></section><section class="page content" id="p27" data-page="27"><div class="p-top"><img src="assets/logo.png" class="p-logo" alt=""><span class="p-doc">Brand Strategy Questionnaire</span><span class="p-mod">Module 04 · Story & Synthesis</span></div><div class="p-body"><div class="cont-head"><span class="cont-code">4A</span>The Transformation Story<span class="cont-tag">continued</span></div><div class="scenes"><div class="scene"><div class="sc-top"><span class="sc-n">Scene 5</span></div><h4>What they really want is…</h4><p>What do they hope for, deep down, for their work or life?</p><div class="lines "><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div><div class="scene s-hl"><div class="sc-top"><span class="sc-n">Scene 6</span></div><h4>Then they find you…</h4><p>How do they meet your brand? What do you offer them at that moment?</p><div class="lines "><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div><div class="scene"><div class="sc-top"><span class="sc-n">Scene 7</span></div><h4>Your way is different because…</h4><p>What do you do that the other options didn't? Why does it work?</p><div class="lines "><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div><div class="scene"><div class="sc-top"><span class="sc-n">Scene 8</span></div><h4>Now they…</h4><p>What has changed for them? How do they feel, and what can they do now?</p><div class="lines "><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div></div>
+    <aside class="tip">
+      <div class="tip-icon"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div><div class="tip-title">Strategist's Tip</div><p>Watch Scene 6. If it starts to sound like “then they found our award-winning team,” the brand has stolen the spotlight. Turn it back to the client: <strong>“Then they found [Brand], and for the first time they could explain their value in one clear sentence.”</strong></p></div>
+    </aside></div><div class="p-bot"><span class="p-num">27</span><span class="p-brand">KraitiveSon</span><span class="p-tag">Strategy. Design. Growth.</span></div></section><section class="page content" id="p28" data-page="28"><div class="p-top"><img src="assets/logo.png" class="p-logo" alt=""><span class="p-doc">Brand Strategy Questionnaire</span><span class="p-mod">Module 04 · Story & Synthesis</span></div><div class="p-body">
+    <header class="sec-head">
+      <div class="sec-code">4B</div>
+      <div class="sec-titles">
+        <div class="eyebrow">Module 04 · Section B</div>
+        <h2>Brand on a Page</h2>
+        <div class="sec-sub">Everything in One View</div>
+      </div>
+    </header><p class="intro">Pull your answers together into one page you could pin on a wall. If it fits here, the strategy is clear.</p>
+    <div class="blueprint">
+      <div class="bp bp1"><div class="bp-n">01</div><h4>The Core Truth</h4><p>The one belief your brand is built on.</p><p class="ex">e.g. “Every expert deserves to be known for what they know.”</p><div class="lines "><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>
+      <div class="bp bp2"><div class="bp-n">02</div><h4>Picture Words</h4><p>3 or 4 words a designer could draw. They guide the look and the way you work.</p><p class="ex">e.g. Bridge, Spark, Roots, Ladder</p><div class="slots"><div class='slot'></div><div class='slot'></div><div class='slot'></div><div class='slot'></div></div></div>
+      <div class="bp-core"><img src="assets/logo-cream.png" alt=""><span>Brand<br>on a Page</span></div>
+      <div class="bp bp3"><div class="bp-n">03</div><h4>The Personality</h4><p>4 human words that describe the brand.</p><p class="ex">e.g. Warm, Sharp, Grounded, Bold</p><div class="slots"><div class='slot'></div><div class='slot'></div><div class='slot'></div><div class='slot'></div></div></div>
+      <div class="bp bp4"><div class="bp-n">04</div><h4>The Values</h4><p>3 values that guide what the brand does and says.</p><p class="ex">e.g. Clarity, Respect, Growth</p><div class="slots three"><div class='slot'></div><div class='slot'></div><div class='slot'></div></div></div>
+    </div></div><div class="p-bot"><span class="p-num">28</span><span class="p-brand">KraitiveSon</span><span class="p-tag">Strategy. Design. Growth.</span></div></section><section class="page divider" id="p29" data-page="29">
+        <div class="glow g1"></div><div class="glow g2"></div>
+        <img class="d-mark" src="assets/mark-outline-cream.png" alt="">
+        <div class="d-top"><img src="assets/wordmark-cream.png" class="d-wordmark" alt="KraitiveSon"><span>Brand Strategy Questionnaire</span></div>
+        <div class="d-num">05</div>
+        <div class="d-label">Module 05</div>
+        <h1 class="d-title">Digital & Growth: Where Your Brand Shows Up</h1>
+        <ul class="d-list"><li><span class="d-letter">A</span><span class="d-name">Touchpoints & Your Signature Moment</span><span class="d-sub">Every Point of Contact</span></li><li><span class="d-letter">B</span><span class="d-name">The Channel Map</span><span class="d-sub">Where You Connect</span></li><li><span class="d-letter">C</span><span class="d-name">Big Pot, Many Plates</span><span class="d-sub">Make Once, Share Often</span></li><li><span class="d-letter">D</span><span class="d-name">The Rollout Roadmap</span><span class="d-sub">Launch to Leadership</span></li><li><span class="d-letter">E</span><span class="d-name">Measuring What Matters</span><span class="d-sub">Is It Working?</span></li></ul>
+        <div class="p-num-dark">29</div></section><section class="page content" id="p30" data-page="30"><div class="p-top"><img src="assets/logo.png" class="p-logo" alt=""><span class="p-doc">Brand Strategy Questionnaire</span><span class="p-mod">Module 05 · Digital & Growth</span></div><div class="p-body">
+    <header class="sec-head">
+      <div class="sec-code">5A</div>
+      <div class="sec-titles">
+        <div class="eyebrow">Module 05 · Section A</div>
+        <h2>Touchpoints & Your Signature Moment</h2>
+        <div class="sec-sub">Every Point of Contact</div>
+      </div>
+    </header><p class="intro">A touchpoint is any moment someone meets your brand. Each one either builds trust or chips away at it.</p>
+    <div class="q">
+      <div class="qn">01</div>
+      <div class="qb"><h4>Your Touchpoints</h4><p class="hint">Tick every touchpoint your brand has or needs. Add any that are missing.</p><div class="tps"><div class="tp"><h5>Printed</h5><label class="chk"><span class="box"></span><span><span class="chk-label">Business cards</span></span></label><label class="chk"><span class="box"></span><span><span class="chk-label">Proposals</span></span></label><label class="chk"><span class="box"></span><span><span class="chk-label">Workbooks</span></span></label><label class="chk"><span class="box"></span><span><span class="chk-label">Packaging</span></span></label><label class="chk"><span class="box"></span><span><span class="chk-label">Event banners</span></span></label><label class="chk"><span class="box"></span><span><span class="chk-label">Other</span></span></label><div class="ln"></div></div><div class="tp"><h5>Digital</h5><label class="chk"><span class="box"></span><span><span class="chk-label">Website</span></span></label><label class="chk"><span class="box"></span><span><span class="chk-label">Email signature</span></span></label><label class="chk"><span class="box"></span><span><span class="chk-label">Slide decks</span></span></label><label class="chk"><span class="box"></span><span><span class="chk-label">PDF guides</span></span></label><label class="chk"><span class="box"></span><span><span class="chk-label">Newsletter</span></span></label><label class="chk"><span class="box"></span><span><span class="chk-label">Social profiles</span></span></label><label class="chk"><span class="box"></span><span><span class="chk-label">Other</span></span></label><div class="ln"></div></div><div class="tp"><h5>Personal</h5><label class="chk"><span class="box"></span><span><span class="chk-label">Calls</span></span></label><label class="chk"><span class="box"></span><span><span class="chk-label">Voice notes</span></span></label><label class="chk"><span class="box"></span><span><span class="chk-label">Presentations</span></span></label><label class="chk"><span class="box"></span><span><span class="chk-label">Client meetings</span></span></label><label class="chk"><span class="box"></span><span><span class="chk-label">WhatsApp chats</span></span></label><label class="chk"><span class="box"></span><span><span class="chk-label">Other</span></span></label><div class="ln"></div></div><div class="tp"><h5>Spaces</h5><label class="chk"><span class="box"></span><span><span class="chk-label">Office or studio</span></span></label><label class="chk"><span class="box"></span><span><span class="chk-label">Workshop venue</span></span></label><label class="chk"><span class="box"></span><span><span class="chk-label">Online meeting room</span></span></label><label class="chk"><span class="box"></span><span><span class="chk-label">Background music</span></span></label><label class="chk"><span class="box"></span><span><span class="chk-label">Other</span></span></label><div class="ln"></div></div><div class="tp"><h5>Keepsakes</h5><label class="chk"><span class="box"></span><span><span class="chk-label">Stickers</span></span></label><label class="chk"><span class="box"></span><span><span class="chk-label">T-shirts</span></span></label><label class="chk"><span class="box"></span><span><span class="chk-label">Notebooks</span></span></label><label class="chk"><span class="box"></span><span><span class="chk-label">Thank-you gifts</span></span></label><label class="chk"><span class="box"></span><span><span class="chk-label">Other</span></span></label><div class="ln"></div></div></div></div>
+    </div>
+    <div class="q">
+      <div class="qn">02</div>
+      <div class="qb"><h4>Where They Meet You</h4><p class="hint">Look back at your Client Journey. Which of these touchpoints show up at the moments that matter most?</p><div class="lines "><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>
+    </div></div><div class="p-bot"><span class="p-num">30</span><span class="p-brand">KraitiveSon</span><span class="p-tag">Strategy. Design. Growth.</span></div></section><section class="page content" id="p31" data-page="31"><div class="p-top"><img src="assets/logo.png" class="p-logo" alt=""><span class="p-doc">Brand Strategy Questionnaire</span><span class="p-mod">Module 05 · Digital & Growth</span></div><div class="p-body"><div class="cont-head"><span class="cont-code">5A</span>Touchpoints & Your Signature Moment<span class="cont-tag">continued</span></div>
+    <div class="wow">
+      <div class="wow-glow"></div>
+      <div class="wow-head"><span class="wow-burst">WOW!</span><div><div class="eyebrow light">Question 03</div><h3>Your Signature Moment</h3></div></div>
+      <p>Which one touchpoint will you go the extra mile on, so people remember it and talk about it?</p>
+      <div class="wow-ex">
+        <div><strong>On signing</strong><span>A personal voice note from you the same day</span></div>
+        <div><strong>On delivery</strong><span>The strategy printed and framed as a poster</span></div>
+        <div><strong>After the work</strong><span>A 30-day check-in with one fresh idea</span></div>
+      </div>
+      <div class="lines on-dark"><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+    </div>
+    <div class="q">
+      <div class="qn">04</div>
+      <div class="qb"><h4>How will it work?</h4><p class="hint">Walk through the moment step by step. What will the client see, hear, receive or feel?</p><div class="lines "><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>
+    </div></div><div class="p-bot"><span class="p-num">31</span><span class="p-brand">KraitiveSon</span><span class="p-tag">Strategy. Design. Growth.</span></div></section><section class="page content" id="p32" data-page="32"><div class="p-top"><img src="assets/logo.png" class="p-logo" alt=""><span class="p-doc">Brand Strategy Questionnaire</span><span class="p-mod">Module 05 · Digital & Growth</span></div><div class="p-body">
+    <header class="sec-head">
+      <div class="sec-code">5B</div>
+      <div class="sec-titles">
+        <div class="eyebrow">Module 05 · Section B</div>
+        <h2>The Channel Map</h2>
+        <div class="sec-sub">Where You Connect</div>
+      </div>
+    </header><p class="intro">Go where your people already are. This map shows who you reach, through which channels, and where the gaps are.</p>
+    <div class="q">
+      <div class="qn">01</div>
+      <div class="qb"><h4>Your Channels</h4><p class="hint">Based on where your Key Players and Advocates spend time, which channels should your brand focus on?</p><div class="channels"><label class="chk"><span class="box"></span><span><span class="chk-label">LinkedIn</span></span></label><label class="chk"><span class="box"></span><span><span class="chk-label">Instagram</span></span></label><label class="chk"><span class="box"></span><span><span class="chk-label">Email newsletter</span></span></label><label class="chk"><span class="box"></span><span><span class="chk-label">Podcast</span></span></label><label class="chk"><span class="box"></span><span><span class="chk-label">YouTube</span></span></label><label class="chk"><span class="box"></span><span><span class="chk-label">TikTok</span></span></label><label class="chk"><span class="box"></span><span><span class="chk-label">X (Twitter)</span></span></label><label class="chk"><span class="box"></span><span><span class="chk-label">Website / Blog</span></span></label><label class="chk"><span class="box"></span><span><span class="chk-label">WhatsApp</span></span></label><label class="chk"><span class="box"></span><span><span class="chk-label">Facebook</span></span></label><label class="chk"><span class="box"></span><span><span class="chk-label">Other</span></span></label></div><div class="ln"></div></div>
+    </div>
+    <div class="q">
+      <div class="qn">02</div>
+      <div class="qb"><h4>Draw the Connections</h4><p class="hint">Put your brand in the middle. Draw lines to the people on your map and label each line with the channel that connects you.</p><div class="drawbox" data-stretch><span>Sketch your map here</span><div class="node n1">Brand</div></div></div>
+    </div>
+    <div class="q">
+      <div class="qn">03</div>
+      <div class="qb"><h4>What the Map Tells You</h4><p class="hint">Step back and look. What are the 3 or 4 big takeaways? (e.g. “Our clients are on LinkedIn and WhatsApp, not TikTok, so we start there.”)</p><ol class="numbered"><li><div class='ln'></div></li><li><div class='ln'></div></li><li><div class='ln'></div></li><li><div class='ln'></div></li></ol></div>
+    </div></div><div class="p-bot"><span class="p-num">32</span><span class="p-brand">KraitiveSon</span><span class="p-tag">Strategy. Design. Growth.</span></div></section><section class="page content" id="p33" data-page="33"><div class="p-top"><img src="assets/logo.png" class="p-logo" alt=""><span class="p-doc">Brand Strategy Questionnaire</span><span class="p-mod">Module 05 · Digital & Growth</span></div><div class="p-body">
+    <header class="sec-head">
+      <div class="sec-code">5C</div>
+      <div class="sec-titles">
+        <div class="eyebrow">Module 05 · Section C</div>
+        <h2>Big Pot, Many Plates</h2>
+        <div class="sec-sub">Make Once, Share Often</div>
+      </div>
+    </header><p class="intro">Cook one big pot of content, then serve it on many plates. You save time and every channel stays fed.</p>
+    <div class="sandwich">
+      <div class="sw-label"><span class="pill orange">The Big Pot</span><h4>Your main piece of content</h4><p>What is the one deep, valuable piece you will make once or twice a month? (e.g. a long article, a workshop recording, a podcast episode, a live session)</p></div>
+      <div class="lines "><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+    </div>
+    <div class="flow-arrow"><div class="flow-line"></div><span>serve it as</span></div>
+    <div class="tapas-head"><span class="pill blue">The Plates</span><h4>Smaller pieces from the same pot</h4><p>How will you turn the Big Pot into smaller pieces for each channel?</p></div>
+    <div class="tapas"><div class="tapa"><div class="tapa-n">01</div><h5>Clip It</h5><p>Cut a 20-minute talk into 5 short videos.</p><div class="lines "><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div><div class="tapa"><div class="tapa-n">02</div><h5>Carousel It</h5><p>Turn 5 key points from an article into a swipeable post.</p><div class="lines "><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div><div class="tapa"><div class="tapa-n">03</div><h5>Voice Note It</h5><p>Share one big idea as a WhatsApp status or broadcast.</p><div class="lines "><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div><div class="tapa"><div class="tapa-n">04</div><h5>Thread It</h5><p>Turn a long piece into a LinkedIn or X thread.</p><div class="lines "><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div></div></div><div class="p-bot"><span class="p-num">33</span><span class="p-brand">KraitiveSon</span><span class="p-tag">Strategy. Design. Growth.</span></div></section><section class="page content" id="p34" data-page="34"><div class="p-top"><img src="assets/logo.png" class="p-logo" alt=""><span class="p-doc">Brand Strategy Questionnaire</span><span class="p-mod">Module 05 · Digital & Growth</span></div><div class="p-body">
+    <header class="sec-head">
+      <div class="sec-code">5D</div>
+      <div class="sec-titles">
+        <div class="eyebrow">Module 05 · Section D</div>
+        <h2>The Rollout Roadmap</h2>
+        <div class="sec-sub">Launch to Leadership</div>
+      </div>
+    </header><p class="intro">Put your plan on a calendar. Dates turn good intentions into real progress, and help you budget time and money.</p><div class="timeline"><div class="tl-line"></div><div class="phase ph0"><div class="ph-dot"></div><div class="ph-when">Weeks 1–4</div><div class="ph-card"><h4>Launch</h4><div class="ph-sub">Get the basics right</div><p>What must be ready before you go public?</p><label class="chk"><span class="box"></span><span><span class="chk-label">Visual identity (logo, colours, brand on a page)</span></span></label><label class="chk"><span class="box"></span><span><span class="chk-label">Everyday tools (cards, email signature, slide template)</span></span></label><label class="chk"><span class="box"></span><span><span class="chk-label">Home base (website or link page, 2 main social profiles)</span></span></label><div class="lines "><div class="ln"></div></div></div></div><div class="phase ph1"><div class="ph-dot"></div><div class="ph-when">Months 1–3</div><div class="ph-card"><h4>Build</h4><div class="ph-sub">Show up consistently</div><p>What will you start doing every week after launch?</p><p class="ex">e.g. weekly posts, a newsletter, a simple lead magnet, a media kit</p><div class="lines "><div class="ln"></div><div class="ln"></div></div></div></div><div class="phase ph2"><div class="ph-dot"></div><div class="ph-when">Months 3–6</div><div class="ph-card"><h4>Grow</h4><div class="ph-sub">Go deeper</div><p>What bigger pieces will you add next?</p><p class="ex">e.g. video series, a workshop, a podcast, partnerships</p><div class="lines "><div class="ln"></div><div class="ln"></div></div></div></div><div class="phase ph3"><div class="ph-dot"></div><div class="ph-when">Months 6+</div><div class="ph-card"><h4>Lead</h4><div class="ph-sub">Own your space</div><p>What will make you the go-to name in your field?</p><p class="ex">e.g. speaking, a book or course, community events, awards</p><div class="lines "><div class="ln"></div><div class="ln"></div></div></div></div></div></div><div class="p-bot"><span class="p-num">34</span><span class="p-brand">KraitiveSon</span><span class="p-tag">Strategy. Design. Growth.</span></div></section><section class="page content" id="p35" data-page="35"><div class="p-top"><img src="assets/logo.png" class="p-logo" alt=""><span class="p-doc">Brand Strategy Questionnaire</span><span class="p-mod">Module 05 · Digital & Growth</span></div><div class="p-body">
+    <header class="sec-head">
+      <div class="sec-code">5E</div>
+      <div class="sec-titles">
+        <div class="eyebrow">Module 05 · Section E</div>
+        <h2>Measuring What Matters</h2>
+        <div class="sec-sub">Is It Working?</div>
+      </div>
+    </header><p class="intro">A strategy isn't finished until you know how you will measure it. Pick a few numbers that link your brand to real results.</p><table class="kpis" data-stretch>
+      <thead><tr><th>Area</th><th>What we'll measure</th><th>Target</th><th>How and how often</th></tr></thead>
+      <tbody><tr><td class="kpi-type"><span class="k-n">01</span><strong>Perception</strong><p>Are people starting to see you the way you want?</p><em>e.g. client feedback, how people introduce you, survey answers</em></td><td></td><td></td><td></td></tr><tr><td class="kpi-type"><span class="k-n">02</span><strong>Revenue</strong><p>What business results are you aiming for?</p><em>e.g. new clients, average project value, repeat clients</em></td><td></td><td></td><td></td></tr><tr><td class="kpi-type"><span class="k-n">03</span><strong>Leads</strong><p>Are more of the right people reaching out?</p><em>e.g. enquiries, newsletter sign-ups, guide downloads</em></td><td></td><td></td><td></td></tr><tr><td class="kpi-type"><span class="k-n">04</span><strong>Content</strong><p>Is your content reaching and helping people?</p><em>e.g. saves, shares, comments, profile visits</em></td><td></td><td></td><td></td></tr><tr><td class="kpi-type"><span class="k-n">05</span><strong>Community</strong><p>Are people showing up in person or live?</p><em>e.g. event attendance, referrals, invitations to speak</em></td><td></td><td></td><td></td></tr></tbody>
+    </table></div><div class="p-bot"><span class="p-num">35</span><span class="p-brand">KraitiveSon</span><span class="p-tag">Strategy. Design. Growth.</span></div></section><section class="page back" id="p36" data-page="36">
+    <div class="glow c1"></div><div class="glow c2"></div>
+    <div class="back-inner">
+      <img src="assets/logo.png" class="back-logo" alt="KraitiveSon">
+      <h2>You've done the hard part.</h2>
+      <p>Honest answers make a clear brand. Send your completed workbook back to Joseph, and we'll turn it into a strategy you can use.</p>
+      <div class="back-sign">
+        <div class="ln cream"></div>
+        <span>Completed by</span>
+      </div>
+    </div>
+    <div class="cover-foot back-foot"><img src="assets/wordmark-cream.png" alt="KraitiveSon"><span>Strategy. Design. Growth.</span></div>
+    </section>
+<script>// Grows answer space so every content page is filled to the bottom margin.
+(async () => {
+  await document.fonts.ready;
+  await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+  const slackOf = body => {
+    const kids = [...body.children];
+    if (!kids.length) return 0;
+    const bottom = Math.max(...kids.map(k => k.getBoundingClientRect().bottom));
+    return body.getBoundingClientRect().bottom - bottom - 8;
+  };
+  for (const body of document.querySelectorAll('.page.content .p-body')) {
+    // 1. tables and fixed panels stretch to fill
+    const stretch = body.querySelector('[data-stretch]');
+    if (stretch) {
+      const s = slackOf(body);
+      if (s > 0) stretch.style.height = (stretch.getBoundingClientRect().height + s) + 'px';
+      continue;
+    }
+    // 2. otherwise add ruled lines, one balanced pass at a time
+    const groups = [...body.querySelectorAll('.lines:not(.fixed)')];
+    if (!groups.length) continue;
+    for (let pass = 0; pass < 20 && slackOf(body) >= 26; pass++) {
+      const added = [];
+      for (const g of groups) {
+        const ln = document.createElement('div');
+        ln.className = 'ln';
+        g.appendChild(ln);
+        added.push(ln);
+      }
+      while (slackOf(body) < 0 && added.length) added.pop().remove();
+      if (added.length < groups.length) break;
+    }
+  }
+  document.documentElement.classList.add('filled');
+  if (location.search.includes('export') && window.__figmaExport) window.__figmaExport();
+})();
+</script>
+<script>// Serializes each rendered page into a compact tree for rebuilding in Figma.
+// Runs only with ?export, after fill.js has finished. Output: <script id="figma-data">.
+window.__figmaExport = () => {
+  const R = v => Math.round(v * 10) / 10;
+  const px = v => parseFloat(v) || 0;
+  const hex = c => {
+    const m = c && c.match(/rgba?\(([^)]+)\)/);
+    if (!m) return null;
+    const [r, g, b, a = 1] = m[1].split(',').map(Number);
+    if (+a === 0) return null;
+    const h = [r, g, b].map(n => Math.round(n).toString(16).padStart(2, '0')).join('');
+    return +a < 1 ? h + Math.round(a * 255).toString(16).padStart(2, '0') : h;
+  };
+  const fam = f => (f.includes('Coolvetica') ? 'C' : f.includes('Caveat') ? 'K' : 'S');
+  const runStyle = cs => [fam(cs.fontFamily) + Math.round(px(cs.fontWeight) / 100), R(px(cs.fontSize)), hex(cs.color) || '000000',
+    cs.letterSpacing === 'normal' ? 0 : R(px(cs.letterSpacing)), cs.textTransform === 'uppercase' ? 1 : 0];
+  const lineHeight = cs => (cs.lineHeight === 'normal' ? 0 : R(px(cs.lineHeight)));
+
+  const isVisual = (el, cs) => {
+    if (el.tagName === 'IMG' || el.tagName === 'svg') return true;
+    if (hex(cs.backgroundColor)) return true;
+    if (cs.backgroundImage !== 'none') return true;
+    if (cs.boxShadow !== 'none' && !el.classList.contains('page')) return true;
+    return ['Top', 'Right', 'Bottom', 'Left'].some(s => px(cs['border' + s + 'Width']) > 0 && cs['border' + s + 'Style'] !== 'none');
+  };
+  const isInlineOnly = el => [...el.childNodes].every(n => {
+    if (n.nodeType === 3) return true;
+    if (n.nodeType !== 1) return true;
+    if (n.tagName === 'BR') return true;
+    const cs = getComputedStyle(n);
+    return cs.display === 'inline' && !isVisual(n, cs) && isInlineOnly(n);
+  });
+  const hasText = el => /\S/.test(el.textContent);
+
+  // Collect styled runs with CSS whitespace collapsing.
+  const collectRuns = el => {
+    const raw = [];
+    const walk = node => {
+      for (const n of node.childNodes) {
+        if (n.nodeType === 3) raw.push([n.textContent, runStyle(getComputedStyle(n.parentElement))]);
+        else if (n.nodeType === 1 && n.tagName === 'BR') raw.push(['\n', null]);
+        else if (n.nodeType === 1) walk(n);
+      }
+    };
+    walk(el);
+    const runs = [];
+    let lastSpace = true;
+    for (const [txt, st] of raw) {
+      let out = '';
+      if (txt === '\n' && st === null) {
+        if (runs.length && runs[runs.length - 1][0].endsWith(' ')) runs[runs.length - 1][0] = runs[runs.length - 1][0].slice(0, -1);
+        if (runs.length) runs[runs.length - 1][0] += '\n';
+        lastSpace = true;
+        continue;
+      }
+      for (const ch of txt) {
+        if (/\s/.test(ch)) { if (!lastSpace) { out += ' '; lastSpace = true; } }
+        else { out += ch; lastSpace = false; }
+      }
+      if (!out) continue;
+      const prev = runs[runs.length - 1];
+      if (prev && JSON.stringify(prev[1]) === JSON.stringify(st)) prev[0] += out;
+      else runs.push([out, st]);
+    }
+    while (runs.length && /\s$/.test(runs[runs.length - 1][0])) {
+      runs[runs.length - 1][0] = runs[runs.length - 1][0].replace(/\s+$/, '');
+      if (!runs[runs.length - 1][0]) runs.pop();
+    }
+    return runs.map(([t, s]) => [t, ...s]);
+  };
+
+  const lineRects = range => {
+    const rs = [...range.getClientRects()].filter(r => r.width > 0.5 && r.height > 0.5);
+    const tops = [];
+    for (const r of rs) if (!tops.some(t => Math.abs(t - r.top) < 4)) tops.push(r.top);
+    return { rs, lines: tops.length };
+  };
+
+  const rotationOf = (el, cs) => {
+    let a = 0;
+    const m = cs.transform.match(/matrix\(([^)]+)\)/);
+    if (m) { const [ca, sb] = m[1].split(',').map(Number); a = Math.atan2(sb, ca) * 180 / Math.PI; }
+    if (cs.writingMode.startsWith('vertical')) a += 90;
+    a = ((a % 360) + 360) % 360;
+    return a > 180 ? a - 360 : a; // CSS clockwise degrees
+  };
+
+  const textNode = (el, origin) => {
+    const cs = getComputedStyle(el);
+    const runs = collectRuns(el);
+    if (!runs.length) return null;
+    const lh = lineHeight(cs);
+    const rot = rotationOf(el, cs);
+    if (Math.abs(rot) > 45) {
+      const b = el.getBoundingClientRect();
+      return { t: 'x', rot: R(-rot), cx: R(b.left + b.width / 2 - origin.x), cy: R(b.top + b.height / 2 - origin.y), lh, runs, one: 1 };
+    }
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const { rs, lines } = lineRects(range);
+    if (!rs.length) return null;
+    const l = Math.min(...rs.map(r => r.left)), r = Math.max(...rs.map(r => r.right));
+    const first = rs.reduce((a, b) => (b.top < a.top ? b : a));
+    const y = lh ? first.top - (lh - first.height) / 2 : first.top;
+    const al = { center: 'C', right: 'R', end: 'R' }[cs.textAlign] || 'L';
+    if (lines <= 1 && !runs.some(x => x[0].includes('\n'))) {
+      return { t: 'x', one: 1, l: R(l - origin.x), r: R(r - origin.x), y: R(y - origin.y), al, lh, runs };
+    }
+    const b = el.getBoundingClientRect();
+    const cl = b.left + px(cs.paddingLeft) + px(cs.borderLeftWidth);
+    const cw = b.width - px(cs.paddingLeft) - px(cs.paddingRight) - px(cs.borderLeftWidth) - px(cs.borderRightWidth);
+    return { t: 'x', x: R(cl - origin.x), y: R(y - origin.y), w: R(cw + 1), al, lh, runs };
+  };
+
+  // Single-line fragments for loose text inside mixed containers.
+  const fragments = (tn, origin, out) => {
+    const cs = getComputedStyle(tn.parentElement);
+    const st = runStyle(cs), lh = lineHeight(cs);
+    const range = document.createRange();
+    const lines = [];
+    const text = tn.textContent;
+    for (let i = 0; i < text.length; i++) {
+      range.setStart(tn, i); range.setEnd(tn, i + 1);
+      const rr = range.getClientRects()[0];
+      if (!rr) continue;
+      let line = lines.find(L => Math.abs(L.top - rr.top) < 4);
+      if (!line) { line = { top: rr.top, h: rr.height, l: rr.left, r: rr.right, s: '' }; lines.push(line); }
+      line.s += text[i]; line.l = Math.min(line.l, rr.left); line.r = Math.max(line.r, rr.right);
+    }
+    for (const L of lines) {
+      const s = L.s.replace(/\s+/g, ' ').trim();
+      if (!s) continue;
+      const y = lh ? L.top - (lh - L.h) / 2 : L.top;
+      out.push({ t: 'x', one: 1, l: R(L.l - origin.x), r: R(L.r - origin.x), y: R(y - origin.y), al: 'L', lh, runs: [[s, ...st]] });
+    }
+  };
+  const inlineFragments = (el, origin, out) => {
+    for (const n of el.childNodes) {
+      if (n.nodeType === 3 && /\S/.test(n.textContent)) fragments(n, origin, out);
+      else if (n.nodeType === 1) inlineFragments(n, origin, out);
+    }
+  };
+
+  const radius = (cs, w, h) => ['TopLeft', 'TopRight', 'BottomRight', 'BottomLeft'].map(c => {
+    const v = cs['border' + c + 'Radius'];
+    const n = v.endsWith('%') ? (px(v) / 100) * Math.min(w, h) : px(v);
+    return R(Math.min(n, Math.min(w, h) / 2));
+  });
+
+  const frameOf = (el, cs, b, origin) => {
+    const f = { t: 'f', n: el.classList[0] || el.tagName.toLowerCase(), x: R(b.left - origin.x), y: R(b.top - origin.y), w: R(b.width), h: R(b.height), k: [] };
+    const bg = hex(cs.backgroundColor);
+    if (bg) f.bg = bg;
+    if (cs.backgroundImage.startsWith('linear-gradient')) { const c = cs.backgroundImage.match(/rgba?\([^)]+\)/); if (c) f.bg = hex(c[0]); }
+    const rad = radius(cs, b.width, b.height);
+    if (rad.some(Boolean)) f.r = rad.every(v => v === rad[0]) ? rad[0] : rad;
+    const sides = ['Top', 'Right', 'Bottom', 'Left'];
+    const wts = sides.map(s => (cs['border' + s + 'Style'] !== 'none' ? R(px(cs['border' + s + 'Width'])) : 0));
+    if (wts.some(Boolean)) {
+      const si = wts.findIndex(Boolean);
+      f.s = { c: hex(cs['border' + sides[si] + 'Color']) || '000000', w: wts.every(v => v === wts[0]) ? wts[0] : wts };
+      if (cs['border' + sides[si] + 'Style'] === 'dashed') f.s.d = 1;
+    }
+    if (cs.boxShadow !== 'none' && !el.classList.contains('page')) {
+      const m = cs.boxShadow.match(/(rgba?\([^)]+\))\s+(-?[\d.]+)px\s+(-?[\d.]+)px\s+([\d.]+)px(?:\s+(-?[\d.]+)px)?/);
+      if (m) f.sh = [hex(m[1]) || '00000030', +m[2], +m[3], +m[4], +(m[5] || 0)];
+    }
+    if (+cs.opacity < 1) f.o = +cs.opacity;
+    if (cs.overflow === 'hidden' || cs.overflowX === 'hidden') f.clip = 1;
+    if (cs.clipPath.startsWith('polygon')) {
+      const pts = cs.clipPath.slice(8, -1).split(',').map(p => p.trim().split(/\s+/).map((v, i) => R(v.endsWith('%') ? px(v) / 100 * (i ? b.height : b.width) : px(v))));
+      f.k.push({ t: 'p', pts, c: f.bg });
+      delete f.bg; delete f.r;
+    }
+    return f;
+  };
+
+  const walk = (el, origin, out) => {
+    const cs = getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden') return;
+    const b = el.getBoundingClientRect();
+    const z = cs.position !== 'static' && cs.zIndex !== 'auto' ? +cs.zIndex : 0;
+
+    if (el.tagName === 'IMG') {
+      out.push({ t: 'i', z, src: el.getAttribute('src').split('/').pop(), x: R(b.left - origin.x), y: R(b.top - origin.y), w: R(b.width), h: R(b.height), r: radius(cs, b.width, b.height), o: +cs.opacity < 1 ? +cs.opacity : undefined });
+      return;
+    }
+    if (el.tagName === 'svg') {
+      const clone = el.cloneNode(true);
+      clone.setAttribute('width', R(b.width)); clone.setAttribute('height', R(b.height));
+      clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      clone.querySelectorAll('text').forEach(t => t.remove());
+      const col = cs.color.match(/\d+/g).slice(0, 3).map(Number);
+      const svg = clone.outerHTML.replace(/currentColor/g, 'rgb(' + col.join(',') + ')');
+      out.push({ t: 'v', z, x: R(b.left - origin.x), y: R(b.top - origin.y), w: R(b.width), h: R(b.height), svg });
+      for (const t of el.querySelectorAll('text')) {
+        const tb = t.getBoundingClientRect(), ts = getComputedStyle(t);
+        out.push({ t: 'x', one: 1, l: R(tb.left - origin.x), r: R(tb.right - origin.x), y: R(tb.top - origin.y), al: 'L', lh: 0,
+          runs: [[t.textContent, fam(ts.fontFamily) + Math.round(px(ts.fontWeight) / 100), R(px(ts.fontSize)), hex(ts.fill) || '000000', R(px(ts.letterSpacing) || 0), 0]] });
+      }
+      return;
+    }
+    if (cs.backgroundImage.startsWith('radial-gradient')) {
+      const c = cs.backgroundImage.match(/rgba?\([^)]+\)/);
+      out.push({ t: 'g', z, x: R(b.left - origin.x), y: R(b.top - origin.y), w: R(b.width), h: R(b.height), c: hex(c[0]) });
+      return;
+    }
+
+    let target = out, here = origin;
+    if (isVisual(el, cs)) {
+      const f = frameOf(el, cs, b, origin);
+      f.z = z;
+      out.push(f);
+      target = f.k; here = { x: b.left, y: b.top };
+    }
+    if (hasText(el) && isInlineOnly(el)) {
+      const tnode = textNode(el, here);
+      if (tnode) target.push(tnode);
+      return;
+    }
+    for (const n of el.childNodes) {
+      if (n.nodeType === 3 && /\S/.test(n.textContent)) fragments(n, here, target);
+      else if (n.nodeType === 1) {
+        const ccs = getComputedStyle(n);
+        if (ccs.display === 'inline' && !isVisual(n, ccs) && n.tagName !== 'BR') inlineFragments(n, here, target);
+        else walk(n, here, target);
+      }
+    }
+  };
+
+  const sortZ = list => {
+    list.forEach((n, i) => (n._i = i));
+    list.sort((a, b) => (a.z || 0) - (b.z || 0) || a._i - b._i);
+    list.forEach(n => { delete n._i; delete n.z; if (n.k) sortZ(n.k); });
+  };
+
+  const pages = [...document.querySelectorAll('.page')].map(pg => {
+    const b = pg.getBoundingClientRect();
+    const cs = getComputedStyle(pg);
+    const root = { t: 'f', n: 'page', x: 0, y: 0, w: R(b.width), h: R(b.height), bg: hex(cs.backgroundColor), clip: 1, k: [] };
+    for (const c of pg.children) walk(c, { x: b.left, y: b.top }, root.k);
+    sortZ(root.k);
+    return { id: pg.id, kind: pg.classList[1], root };
+  });
+  const s = document.createElement('script');
+  s.type = 'application/json'; s.id = 'figma-data';
+  s.textContent = JSON.stringify(pages);
+  document.body.appendChild(s);
+};
+</script>
+</body>
+</html>

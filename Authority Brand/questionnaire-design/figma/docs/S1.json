@@ -1,0 +1,19 @@
+{"code":"S1","title":"Offer Sheet","module":"Work with KraitiveSon","figmaPage":"01 Sell","row":0,"pages":[
+{"name":"Offer Sheet","blocks":[
+ {"t":"sec","code":"S1","eyebrow":"Work with KraitiveSon","title":"Clear brands get chosen.","sub":"Here's how we can work together","intro":"I help experts build a clear brand around what they know, share it with the right people and turn it into offers people value."},
+ {"t":"table","cols":["Offer","Best for","What you get","Time|","Investment|"],"widths":[1.25,1.3,2,0.6,0.75],"rows":[
+  ["Brand Clarity Session","Experts stuck on one big brand question","Short pre-work, a 90-minute session, written next steps","[time]","[price]"],
+  ["Expert Brand Strategy","Experts ready to define their brand properly","Audience, value, position, key messages, voice and content direction","[weeks]","[price]"],
+  ["Knowledge to Offer Sprint","Experts who want to package what they know","Topic, audience and result defined, offer outline, next steps","[weeks]","[price]"],
+  ["Authority Brand Playbook","Experts who want brand and offer as one system","Strategy, messages, content plan, offer direction, visual guidance, practical guide","[weeks]","[price]"],
+  ["Brand Growth Support","Clients applying their plan over time","Regular check-ins, content feedback, offer improvements, priorities","Monthly","[price]"]]},
+ {"t":"eyebrow","text":"How we work together"},
+ {"t":"cards","cols":5,"numbered":true,"items":[
+  {"title":"Ask","text":"A short call to see if we're a good fit."},
+  {"title":"Decide","text":"A one-page proposal and agreement."},
+  {"title":"Start","text":"Welcome note, questionnaire and schedule."},
+  {"title":"Work together","text":"Sessions, research and regular updates."},
+  {"title":"Finish","text":"Your strategy, examples and an action plan."}]},
+ {"t":"field","label":"What is not included","ph":"Design production, video, website building and course production are not part of these offers unless stated in your proposal. Where needed, I can recommend a trusted partner."},
+ {"t":"tip","label":"Next step","text":"Book a short call. We'll talk about your knowledge, your audience and your goals, and I'll tell you honestly which offer fits, if any."}
+]}]}

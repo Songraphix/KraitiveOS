@@ -1,0 +1,204 @@
+{
+  "fileKey": "FxrNAs42NOB9CZ3r6TCSaB",
+  "fileName": "Visual Branding",
+  "fonts": {
+    "headline": "Familjen Grotesk",
+    "body": "Geom",
+    "accent": "Caveat"
+  },
+  "formats": {
+    "slide": [
+      1920,
+      1080
+    ],
+    "a4": [
+      794,
+      1123
+    ]
+  },
+  "collections": {
+    "VB Colors": [
+      "color/ink",
+      "color/navy",
+      "color/royal",
+      "color/blue",
+      "color/orange",
+      "color/sky",
+      "color/cream",
+      "color/paper",
+      "color/grey",
+      "color/rule",
+      "color/muted"
+    ],
+    "VB Spacing": [
+      "space/xs",
+      "space/sm",
+      "space/md",
+      "space/lg",
+      "space/xl",
+      "space/page-a4"
+    ]
+  },
+  "textStyles": [
+    "VB/Display",
+    "VB/Heading 1",
+    "VB/Heading 2",
+    "VB/Heading 3",
+    "VB/Body Large",
+    "VB/Body",
+    "VB/Body Strong",
+    "VB/Small",
+    "VB/Label",
+    "VB/Accent"
+  ],
+  "pages": {
+    "00 Start Here": "0:1",
+    "VB Component Library": "3:31",
+    "01 Win": "3:32",
+    "02 Discover": "3:33",
+    "03 Strategy": "3:34",
+    "04 Creative Direction": "3:35",
+    "05 Design": "3:36",
+    "06 Deliver": "3:37",
+    "07 Showcase": "3:38"
+  },
+  "components": {
+    "Slide Footer": "4:12",
+    "A4 Footer": "4:23",
+    "KraitiveSon Wordmark": "4:28",
+    "Title Block": "4:29",
+    "Question Block": "4:32",
+    "Line Item": "4:41",
+    "Slider": "4:102",
+    "Keyword Circle": "4:103",
+    "Colour Swatch": "4:105",
+    "Image Placeholder": "4:110",
+    "Checklist Item": "4:112",
+    "Pill": "4:119",
+    "Timeline Bar": "4:120",
+    "Table Row": "4:130",
+    "File Format Icon": "4:131",
+    "Slide / Cover": "6:38",
+    "Slide / Divider": "6:59",
+    "Slide / Statement": "6:74",
+    "Slide / Text": "6:75",
+    "Slide / Media": "6:85",
+    "Slide / Thank You": "6:98",
+    "A4 Header": "6:106",
+    "Foundations sheet (doc)": "6:111"
+  },
+  "templates": {
+    "VB01": {
+      "page": "01 Win",
+      "section": "8:345",
+      "items": 2
+    },
+    "VB02": {
+      "page": "02 Discover",
+      "section": "9:741",
+      "items": 19
+    },
+    "VB03": {
+      "page": "01 Win",
+      "section": "8:400",
+      "items": 1
+    },
+    "VB04": {
+      "page": "01 Win",
+      "section": "7:430",
+      "items": 20
+    },
+    "VB05": {
+      "page": "01 Win",
+      "section": "8:519",
+      "items": 5
+    },
+    "VB06": {
+      "page": "01 Win",
+      "section": "8:579",
+      "items": 1
+    },
+    "VB07": {
+      "page": "02 Discover",
+      "section": "10:724",
+      "items": 7
+    },
+    "VB08": {
+      "page": "02 Discover",
+      "section": "10:857",
+      "items": 2
+    },
+    "VB09": {
+      "page": "03 Strategy",
+      "section": "12:622",
+      "items": 4
+    },
+    "VB10": {
+      "page": "03 Strategy",
+      "section": "11:391",
+      "items": 31
+    },
+    "VB11": {
+      "page": "04 Creative Direction",
+      "section": "13:182",
+      "items": 6
+    },
+    "VB12": {
+      "page": "04 Creative Direction",
+      "section": "13:243",
+      "items": 1
+    },
+    "VB13": {
+      "page": "05 Design",
+      "section": "14:266",
+      "items": 19
+    },
+    "VB14": {
+      "page": "05 Design",
+      "section": "15:612",
+      "items": 27
+    },
+    "VB15": {
+      "page": "06 Deliver",
+      "section": "16:576",
+      "items": 56
+    },
+    "VB16": {
+      "page": "06 Deliver",
+      "section": "18:727",
+      "items": 1
+    },
+    "VB17": {
+      "page": "06 Deliver",
+      "section": "18:833",
+      "items": 1
+    },
+    "VB18": {
+      "page": "06 Deliver",
+      "section": "18:936",
+      "items": 2
+    },
+    "VB19": {
+      "page": "07 Showcase",
+      "section": "19:161",
+      "items": 9
+    },
+    "VB20": {
+      "page": "07 Showcase",
+      "section": "19:218",
+      "items": 2
+    }
+  },
+  "completedSteps": [
+    "foundations",
+    "library-atoms",
+    "library-layouts",
+    "templates-VB01-VB20",
+    "start-here"
+  ],
+  "startHere": "19:219",
+  "knownIssues": [
+    "Paint opacity passed through setBoundVariableForPaint is dropped; set node.opacity instead",
+    "Wordmark is text until the real KraitiveSon logo file is placed in the KraitiveSon Wordmark component"
+  ]
+}

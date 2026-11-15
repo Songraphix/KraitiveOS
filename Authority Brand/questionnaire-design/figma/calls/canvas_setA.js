@@ -1,0 +1,88 @@
+const CANVASES=[{"code":"C2","name":"Personality & Archetype","sub":"The Character","pos":[1,0],"instruction":"Step 1: circle every word that sounds like the brand, then star your top 4. Step 2: tick one main archetype and one supporting one. Step 3: write how the personality shows up.","items":[{"t":"box","at":[0,0,4,12],"label":"Step 1 · Personality words","prompt":"Circle every word that fits. Star your top 4. Add your own.","chips":["Bold","Warm","Calm","Curious","Direct","Playful","Wise","Generous","Daring","Practical","Elegant","Down to earth","Energetic","Thoughtful","Confident","Humble","Rebellious","Caring","Sharp","Patient","Optimistic","Honest","Creative","Disciplined","Witty","Grounded","Ambitious","Inclusive","Precise","Inventive","Steady","Fearless","Kind","Proud","Modern","Rooted","Spirited","Trustworthy","Visionary","Relaxed","Loyal","Bright","____________","____________"]},{"t":"box","at":[4,0,5,12],"label":"Step 2 · The 12 archetypes","prompt":"Tick one main archetype and, if you need one, a supporting one.","cardCols":3,"cards":[["Sage","Wise, trusted, clear"],["Creator","Imaginative, original"],["Hero","Brave, determined"],["Rebel","Bold, disruptive"],["Explorer","Curious, independent"],["Magician","Visionary, transformative"],["Ruler","Confident, in control"],["Caregiver","Generous, protective"],["Everyperson","Down to earth, relatable"],["Lover","Warm, passionate"],["Jester","Playful, witty"],["Innocent","Optimistic, honest"]]},{"t":"box","at":[9,0,3,3],"label":"Top 4 words","notes":[2,2]},{"t":"box","at":[9,3,3,2],"label":"Main archetype","lines":1},{"t":"box","at":[9,5,3,2],"label":"Supporting archetype","lines":1},{"t":"box","at":[9,7,3,2.6],"label":"If the brand were a person","prompt":"Which public figure or character type?","lines":1},{"t":"box","at":[9,9.6,3,2.4],"label":"How it shows up","prompt":"One thing the brand always does because of its personality.","fill":"Navy"}]},{"code":"C3","name":"Values, Vision & Manifesto","sub":"What You Stand For","pos":[1,1],"instruction":"Name 3 values and what each one means in practice. Describe the change you want to see. Then write your manifesto in the brand's own voice.","items":[{"t":"box","at":[0,0,4,4],"label":"Value 1","prompt":"What it means · what we do because of it · what we won't do","lines":3,"num":"01"},{"t":"box","at":[0,4,4,4],"label":"Value 2","prompt":"What it means · what we do because of it · what we won't do","lines":3,"num":"02"},{"t":"box","at":[0,8,4,4],"label":"Value 3","prompt":"What it means · what we do because of it · what we won't do","lines":3,"num":"03"},{"t":"box","at":[4,0,4,6],"label":"The change we want to see","prompt":"What will be different in your field or community because your brand exists?","lines":5,"fill":"Blue"},{"t":"box","at":[4,6,4,6],"label":"In 5 years, people will say…","prompt":"What do you want clients, peers and your community to say about you?","ex":"e.g. “She's the one who made pricing make sense for creatives.”","lines":4},{"t":"box","at":[8,0,4,12],"label":"What We Stand For","prompt":"Finish each line in the brand's voice.","rows":["We are…","We wake up to…","We hold on to…","We exist to…","We pay attention to…","We refuse to…","We know that…","So we will always…"]}]},{"code":"C6","name":"Empathy Map","sub":"Inside Their Head","pos":[1,2],"instruction":"Put your Ideal Client in the middle. Fill each box with real things they hear, see, say and do. Use their own words from interviews where you can.","items":[{"t":"box","at":[3,0,6,2],"label":"Their goal","prompt":"What are they trying to get done right now?","fill":"Navy"},{"t":"box","at":[0,2,4,3.5],"label":"They hear","prompt":"What do friends, family and colleagues tell them?","notes":[3,1]},{"t":"box","at":[0,5.5,4,3.5],"label":"They say","prompt":"What do they say out loud about this problem?","notes":[3,1]},{"t":"box","at":[8,2,4,3.5],"label":"They see","prompt":"What do they notice in their field, feed and community?","notes":[3,1]},{"t":"box","at":[8,5.5,4,3.5],"label":"They do","prompt":"Which habits and actions fill their week?","notes":[3,1]},{"t":"box","at":[4,2.3,4,6.4],"label":"Your Ideal Client","prompt":"Name, nickname and a quick sketch.","fill":"Sky","sketch":true},{"t":"box","at":[0,9,6,3],"label":"Worries","prompt":"Fears, doubts and frustrations.","lc":"Orange","notes":[4,1],"slotColor":"Orange"},{"t":"box","at":[6,9,6,3],"label":"Hopes","prompt":"Dreams, wins and what success looks like.","notes":[4,1]}]},{"code":"C7","name":"Client Journey Map","sub":"Step by Step","pos":[1,3],"instruction":"Follow your Ideal Client through one real situation. For each moment, note what they do, think and feel, where they meet you, and what you could do better.","items":[{"t":"box","at":[0,0,12,1.4],"label":"The situation","prompt":"What is your client trying to get done? (e.g. finding a coach to help them raise their prices)"},{"t":"table","at":[0,1.6,12,10.4],"cols":["","1 · Noticing the problem","2 · Searching","3 · First contact","4 · Working together","5 · Results","6 · Telling others"],"widths":[1.3,1,1,1,1,1,1],"rowLabels":["Doing","Thinking","Feeling","Where they meet you","Our opportunity"],"cellText":[null,null,"+   0   −",null,null]}]},{"code":"C9","name":"Positioning Statement","sub":"Say It in One Breath","pos":[1,4],"instruction":"List your benefits, pick the ones only you deliver, back them with proof, then write your position. Test it before you use it.","items":[{"t":"box","at":[0,0,4,6],"label":"Practical benefits","prompt":"What people get from working with you.","notes":[2,3]},{"t":"box","at":[0,6,4,6],"label":"Emotional benefits","prompt":"How people feel after working with you.","lc":"Orange","notes":[2,3],"slotColor":"Orange"},{"t":"box","at":[4,0,4,4],"label":"Top 3 differences","prompt":"Which benefits do you deliver that the alternatives don't?","fill":"Blue","lines":3},{"t":"box","at":[4,4,4,8],"label":"Reasons to believe","prompt":"Proof for each difference: results, method, experience, client words.","rows":["1","2","3"]},{"t":"box","at":[8,0,4,7],"label":"Your position","fill":"Navy","big":"For ________ who ________, ________ is the ________ that ________. Unlike ________, we ________."},{"t":"box","at":[8,7,4,5],"label":"Test it","checks":["It's true today","It's different from the alternatives","Your audience cares about it","You can prove it","You can say it in one breath"]}]},{"code":"C10","name":"Voice Sort & Writing Rules","sub":"How You Sound","pos":[2,0],"instruction":"Collect real posts, captions and phrases. Sort each one into a pile. Then set the voice words and the writing rules your team will follow.","items":[{"t":"box","at":[0,0,2,12],"label":"That's Us","prompt":"We'd say this without thinking twice.","fill":"Blue","notes":[1,5]},{"t":"box","at":[2,0,2,12],"label":"Sometimes","prompt":"Fine for the right moment.","fill":"Sky","notes":[1,5]},{"t":"box","at":[4,0,2,12],"label":"Not Quite Us","prompt":"Nothing wrong with it. Just not our style.","notes":[1,5]},{"t":"box","at":[6,0,2,12],"label":"Never Us","prompt":"We will not sound like this.","fill":"Orange","notes":[1,5]},{"t":"box","at":[8,0,4,3],"label":"Voice in 3 words","notes":[3,1]},{"t":"box","at":[8,3,4,4.4],"label":"This, not that","prompt":"Pair each voice word with what it shouldn't tip into.","ex":"e.g. Confident, not arrogant","rows":["________, not ________","________, not ________","________, not ________"]},{"t":"box","at":[8,7.4,4,4.6],"label":"Writing rules","checks":["UK English / US English","Local phrases: often / sometimes / never","Emojis: freely / rarely","Headings: Title Case / Sentence case","Numbers and money: GH₵ / USD"]}]}];
+// KraitiveSon canvas engine: builds A3 landscape canvases from grid specs on the "04 Canvases" page.
+// Prepend `const CANVASES = [...]` (see canvases/*.json). Grid: 12 columns x 12 rows inside the content area.
+const IMG = { logoCream: "ac8ab658ac84a9b8caaf3b8eb5828a12895b76ff" };
+const FONTS = [["Familjen Grotesk", "Bold"], ["Geom", "Regular"], ["Geom", "Medium"], ["Geom", "SemiBold"], ["Geom", "Bold"], ["Caveat", "Regular"], ["Caveat", "Bold"]];
+await Promise.all(FONTS.map(([family, style]) => figma.loadFontAsync({ family, style })));
+const lib = figma.root.children.find(p => p.name === "KS Component Library"); await lib.loadAsync();
+const K = n => lib.findOne(c => c.type === "COMPONENT" && c.name === n);
+const LIB = { header: K("Page / Header"), footer: K("Page / Footer") };
+const cols = await figma.variables.getLocalVariableCollectionsAsync();
+const fcol = cols.find(c => c.name === "KraitiveSon Fonts"), ccol = cols.find(c => c.name === "KraitiveSon Colors");
+const FV = Object.fromEntries((await figma.variables.getLocalVariablesAsync("STRING")).filter(v => v.variableCollectionId === fcol.id).map(v => [v.name, v]));
+const CV = Object.fromEntries((await figma.variables.getLocalVariablesAsync("COLOR")).filter(v => v.variableCollectionId === ccol.id).map(v => [v.name, v]));
+const HEX = { Ink: "10131C", Navy: "171C2A", Royal: "0F45DA", Blue: "0176FD", Orange: "ED6C25", Sky: "CDE4FF", Cream: "F6F2EA", Paper: "FFFFFF", Rule: "DCD6CA", Line: "ECE7DD", Muted: "5E6475", Soft: "FAF8F3", "Tip Fill": "FDF0E7" };
+const DARK = ["Ink", "Navy", "Royal", "Blue", "Orange"];
+const rgb = h => ({ r: parseInt(h.slice(0, 2), 16) / 255, g: parseInt(h.slice(2, 4), 16) / 255, b: parseInt(h.slice(4, 6), 16) / 255 });
+const paint = (n, o = 1) => figma.variables.setBoundVariableForPaint({ type: "SOLID", color: rgb(HEX[n]), opacity: o }, "color", CV[n]);
+function setProps(inst, obj) { const p = {}; for (const k of Object.keys(inst.componentProperties)) { const b = k.split("#")[0]; if (obj[b] !== undefined) p[k] = obj[b]; } inst.setProperties(p); }
+function txt(p, s, role, size, color, x, y, o = {}) {
+  const t = figma.createText();
+  t.fontName = { family: role === "H" ? "Familjen Grotesk" : role === "A" ? "Caveat" : "Geom", style: role === "H" ? "Bold" : role === "A" ? (o.style || "Bold") : (o.style || "Regular") };
+  t.characters = s; t.fontSize = size; t.fills = [paint(color, o.op || 1)];
+  if (o.upper) t.textCase = "UPPER"; if (o.ls) t.letterSpacing = { unit: "PIXELS", value: o.ls }; if (o.lh) t.lineHeight = { unit: "PIXELS", value: o.lh }; if (o.align) t.textAlignHorizontal = o.align;
+  if (s.length) { if (role === "H") { t.setRangeBoundVariable(0, s.length, "fontFamily", FV["Headline font"]); t.setRangeBoundVariable(0, s.length, "fontStyle", FV["Headline style"]); } else t.setRangeBoundVariable(0, s.length, "fontFamily", role === "A" ? FV["Accent font"] : FV["Body font"]); }
+  t.name = s.replace(/\s+/g, " ").slice(0, 32) || "text"; p.appendChild(t); t.x = x; t.y = y;
+  if (o.w) { t.resize(o.w, t.height); t.textAutoResize = "HEIGHT"; }
+  return t;
+}
+function rect(p, name, x, y, w, h, fill, o = {}) {
+  const r = figma.createFrame(); r.name = name; r.resize(Math.max(w, 1), Math.max(h, 1)); r.x = x; r.y = y; r.fills = fill ? [paint(fill, o.op || 1)] : []; r.cornerRadius = o.r ?? 12; r.clipsContent = false;
+  if (o.stroke) { r.strokes = [paint(o.stroke, o.sop || 1)]; r.strokeWeight = o.sw || 1; if (o.dash) r.dashPattern = [5, 4]; }
+  p.appendChild(r); return r;
+}
+const X0 = 56, Y0 = 162, CW = (1079 - 11 * 10) / 12, RH = (608 - 11 * 8) / 12;
+const G = ([c, r, w, h]) => ({ x: X0 + c * (CW + 10), y: Y0 + r * (RH + 8), w: w * CW + (w - 1) * 10, h: h * RH + (h - 1) * 8 });
+
+function box(cv, it) {
+  const g = G(it.at), fill = it.fill || "Soft", dark = DARK.includes(fill);
+  const b = rect(cv, it.label, g.x, g.y, g.w, g.h, fill, { stroke: dark ? null : "Line" });
+  const lc = it.lc || (dark ? "Sky" : "Blue"), tc = dark ? "Cream" : "Muted", inner = g.w - 28;
+  let y = 12;
+  if (it.num) { txt(b, it.num, "H", 18, dark ? "Paper" : "Blue", 14, y); y += 26; }
+  const l = txt(b, it.label, "B", 9.5, lc, 14, y, { style: "SemiBold", upper: true, ls: 1.2, w: inner }); y += l.height + 4;
+  if (it.prompt) { const p = txt(b, it.prompt, "B", 10, tc, 14, y, { lh: 14, w: inner, op: dark ? 0.85 : 1 }); y += p.height + 8; } else y += 4;
+  if (it.ex) { const e = txt(b, it.ex, "A", 13, dark ? "Sky" : "Muted", 14, y, { style: "Regular", w: inner }); y += e.height + 6; }
+  const bottom = g.h - 12, avail = bottom - y;
+  const lineCol = dark ? "Cream" : "Rule";
+  if (it.big) { txt(b, it.big, "B", 12.5, dark ? "Cream" : "Navy", 14, y + 4, { lh: 28, w: inner }); }
+  if (it.notes) { const [nc, nr] = it.notes, gap = 8, w = (inner - (nc - 1) * gap) / nc, h = (avail - (nr - 1) * gap) / nr; for (let r = 0; r < nr; r++) for (let c = 0; c < nc; c++) rect(b, it.slot || "note", 14 + c * (w + gap), y + r * (h + gap), w, h, null, { stroke: dark ? "Cream" : (it.slotColor || "Rule"), sop: dark ? 0.5 : 1, dash: true, r: 6 }); }
+  if (it.lines) { const step = Math.min(30, avail / it.lines); for (let k = 1; k <= it.lines; k++) rect(b, "line", 14, y + k * step - 2, inner, 1, lineCol, { r: 0, op: dark ? 0.35 : 1 }); }
+  if (it.rows) { const step = avail / it.rows.length; it.rows.forEach((lab, k) => { const yy = y + k * step; txt(b, lab, "H", 11, dark ? "Paper" : "Navy", 14, yy + 2); rect(b, "line", 14, yy + step - 6, inner, 1, lineCol, { r: 0, op: dark ? 0.35 : 1 }); }); }
+  if (it.chips) { let cx = 14, cy = y; for (const w of it.chips) { const t = txt(b, w, "B", 10, dark ? "Cream" : "Navy", 0, 0, { style: "Medium" }); const pw = t.width + 18; if (cx + pw > g.w - 14) { cx = 14; cy += 28; } const pill = rect(b, "chip", cx, cy, pw, 22, null, { stroke: dark ? "Cream" : "Rule", r: 11 }); pill.appendChild(t); t.x = 9; t.y = 4; cx += pw + 6; } }
+  if (it.checks) { const step = Math.min(30, avail / it.checks.length); it.checks.forEach((c, k) => { const yy = y + k * step; rect(b, "box", 14, yy + 1, 13, 13, "Paper", { stroke: "Navy", sw: 1.5, r: 3 }); txt(b, c, "B", 10.5, dark ? "Cream" : "Navy", 34, yy, { style: "Medium", w: inner - 20 }); }); }
+  if (it.cards) { const nc = it.cardCols || 3, nr = Math.ceil(it.cards.length / nc), gap = 8, w = (inner - (nc - 1) * gap) / nc, h = (avail - (nr - 1) * gap) / nr;
+    it.cards.forEach(([n, d], k) => { const c = k % nc, r = Math.floor(k / nc); const cd = rect(b, n, 14 + c * (w + gap), y + r * (h + gap), w, h, "Paper", { stroke: "Line", r: 8 }); txt(cd, n, "H", 12, "Royal", 10, 8); txt(cd, d, "B", 9, "Muted", 10, 26, { lh: 12, w: w - 34 }); rect(cd, "box", w - 22, 9, 12, 12, "Paper", { stroke: "Navy", sw: 1.5, r: 3 }); }); }
+  if (it.sketch) { const sh = avail * 0.62; rect(b, "sketch", 14, y, inner, sh, "Paper", { stroke: "Rule", dash: true, r: 8 }); for (let k = 1; k <= 2; k++) rect(b, "line", 14, y + sh + k * ((avail - sh) / 2) - 2, inner, 1, lineCol, { r: 0 }); }
+  return b;
+}
+function table(cv, it) {
+  const g = G(it.at); const t = rect(cv, it.label || "table", g.x, g.y, g.w, g.h, "Paper", { stroke: "Line", r: 10 }); t.clipsContent = true;
+  const ws = it.widths || it.cols.map(() => 1), tot = ws.reduce((a, c) => a + c, 0), hh = 34, n = it.rows || (it.rowLabels || []).length, rh = (g.h - hh) / n;
+  rect(t, "head", 0, 0, g.w, hh, "Navy", { r: 0 }); let x = 0;
+  it.cols.forEach((c, k) => { const w = g.w * ws[k] / tot; txt(t, c, "B", 9.5, "Paper", x + 10, 10, { style: "SemiBold", w: w - 16 }); if (k) rect(t, "div", x, hh, 1, g.h - hh, "Line", { r: 0 }); x += w; });
+  for (let r = 0; r < n; r++) { const y = hh + r * rh; if (r) rect(t, "row line", 0, y, g.w, 1, "Line", { r: 0 }); if (r % 2) rect(t, "band", 0, y + 1, g.w, rh - 1, "Soft", { r: 0 });
+    const lab = (it.rowLabels || [])[r]; if (lab) txt(t, lab, "B", 10.5, "Navy", 10, y + 9, { style: "SemiBold", w: g.w * ws[0] / tot - 16 });
+    if (it.cellText && it.cellText[r]) { let xx = g.w * ws[0] / tot; for (let k = 1; k < it.cols.length; k++) { const w = g.w * ws[k] / tot; txt(t, it.cellText[r], "B", 12, "Muted", xx + 10, y + rh / 2 - 8, { style: "SemiBold" }); xx += w; } } }
+  return t;
+}
+function logo(cv, it) { const g = G(it.at), d = Math.min(g.w, g.h); const c = rect(cv, "Brand on a Page", g.x + (g.w - d) / 2, g.y + (g.h - d) / 2, d, d, "Orange", { r: d / 2, stroke: "Paper", sw: 6 });
+  const im = figma.createRectangle(); im.name = "logo"; im.resize(d * 0.32, d * 0.3); im.fills = [{ type: "IMAGE", imageHash: IMG.logoCream, scaleMode: "FIT" }]; c.appendChild(im); im.x = d * 0.34; im.y = d * 0.2;
+  txt(c, it.text || "BRAND ON A PAGE", "B", 9, "Paper", 0, d * 0.56, { style: "Bold", ls: 1, align: "CENTER", w: d }); return c; }
+
+function canvas(s) {
+  const c = figma.createFrame(); c.name = `${s.code} · ${s.name}`; c.resize(1191, 842); c.fills = [paint("Paper")]; c.clipsContent = true;
+  c.x = s.pos[0] * 1311; c.y = s.pos[1] * 960;
+  const hi = LIB.header.createInstance(); c.appendChild(hi); hi.resize(1079, 64); hi.x = 56; hi.y = 0; setProps(hi, { Document: s.doc || "Strategy Canvas", Module: `${s.code} · ${s.name}` });
+  const fi = LIB.footer.createInstance(); c.appendChild(fi); fi.resize(1079, 56); fi.x = 56; fi.y = 786; setProps(fi, { Page: s.code });
+  txt(c, s.code, "H", 44, "Blue", 56, 88); const tt = txt(c, s.title || s.name, "H", 26, "Navy", 56 + Math.max(94, s.code.length * 30), 86); txt(c, s.sub, "A", 19, "Orange", tt.x, 118);
+  txt(c, s.instruction, "B", 11, "Muted", 640, 94, { lh: 17, w: 495 });
+  for (const it of s.items) ({ box, table, logo })[it.t](c, it);
+  return c;
+}
+let page = figma.root.children.find(p => p.name === (CANVASES[0].figmaPage || "04 Canvases"));
+if (!page) { page = figma.createPage(); page.name = CANVASES[0].figmaPage || "04 Canvases"; }
+await figma.setCurrentPageAsync(page);
+const made = [];
+for (const s of CANVASES) { for (const n of [...page.children]) if (n.name.startsWith(s.code + " ·")) n.remove(); const c = canvas(s); made.push({ id: c.id, name: c.name }); }
+return made;
