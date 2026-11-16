@@ -60,7 +60,8 @@
     "04 Creative Direction": "3:35",
     "05 Design": "3:36",
     "06 Deliver": "3:37",
-    "07 Showcase": "3:38"
+    "07 Showcase": "3:38",
+    "08 The Process": "22:65"
   },
   "components": {
     "Slide Footer": "4:12",
@@ -187,6 +188,11 @@
       "page": "07 Showcase",
       "section": "19:218",
       "items": 2
+    },
+    "VB21": {
+      "page": "08 The Process",
+      "section": "22:193",
+      "items": 17
     }
   },
   "completedSteps": [
@@ -194,11 +200,15 @@
     "library-atoms",
     "library-layouts",
     "templates-VB01-VB20",
-    "start-here"
+    "start-here",
+    "process-deck-VB21"
   ],
   "startHere": "19:219",
   "knownIssues": [
     "Paint opacity passed through setBoundVariableForPaint is dropped; set node.opacity instead",
     "Wordmark is text until the real KraitiveSon logo file is placed in the KraitiveSon Wordmark component"
+  ],
+  "notes": [
+    "VB21 photo on slide 05 is AI-generated (Figma generate_image), not stock. Replace with a real photo of your workspace when you have one."
   ]
 }

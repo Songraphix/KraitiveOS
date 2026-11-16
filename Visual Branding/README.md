@@ -17,7 +17,8 @@ File: [Visual Branding](https://www.figma.com/design/FxrNAs42NOB9CZ3r6TCSaB/Visu
 
 - `00 Start Here`: how to use the file and an index of every template.
 - `VB Component Library`: colour and spacing variables, 10 text styles, 16 building blocks (footers, title block, question block, line item, slider, keyword circle, colour swatch, image placeholder, checklist item, pill, timeline bar, table row, file format icon, wordmark, A4 header) and 6 slide layouts (cover, divider, statement, text, media, thank you), plus a foundations sheet.
-- `01 Win` to `07 Showcase`: the 20 templates, one section each.
+- `01 Win` to `07 Showcase`: templates VB01 to VB20, one section each.
+- `08 The Process`: VB21, a 17-slide client presentation of the whole process, sent after the fit call.
 
 Fonts: Familjen Grotesk (headlines), Geom (body), Caveat (accent). Slides 1920 x 1080, A4 794 x 1123.
 

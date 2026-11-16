@@ -81,6 +81,8 @@ When someone shows interest, do not start solving their problem in the DM, at th
 
 Write down their exact phrases about the problem and the goal. They go straight into the proposal. End by booking the proposal call before you hang up.
 
+**After the call, send The Process (VB21)** with the thank-you message. It shows the client the whole journey, the six phases and what they get, before the proposal arrives. It also works as a pitch deck on your website or LinkedIn.
+
 Use the brief on screen or printed, not a scrap of paper. Looking organised is part of being paid like a professional.
 
 ### Step 3 · Write the proposal (within 3 working days)
@@ -538,6 +540,7 @@ Goal: the client launches well, and every project becomes proof that brings in t
 | VB18 | Handover checklist | 6 Deliver | A4, 1 page | n/a |
 | VB19 | Portfolio case study and portfolio deck | 7 Showcase | 16:9 slides | `7-showcase/01` |
 | VB20 | Check-in and testimonial request | 7 Continue | Text or A4 | n/a |
+| VB21 | The Process: client presentation | 1 Win | 16:9 slides, 17 | Typefool process deck (internal reference) |
 
 **Style notes from the reference templates:** one clean system across every document. White pages, large light headlines, small body text in columns, one bold accent colour for cover and chapter dividers (big number plus chapter name), a grey for secondary dividers, and a footer on every page with the studio name, the document name and the page number. The KraitiveSon version follows the same idea in the KraitiveSon palette and fonts, without copying the layouts.
 
