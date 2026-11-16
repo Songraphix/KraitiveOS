@@ -1,6 +1,8 @@
 # KraitiveSon Brand Strategy System
 
-Joseph's reusable templates for brand strategy client work, from first call to aftercare. The full audit and plan is in `../template-system-plan.md`.
+Joseph's reusable templates for brand strategy client work, from first call to aftercare.
+
+**The step-by-step client process is in `authority-brand-process.md`.** The original audit and plan is in `../template-system-plan.md` (historical). For strategy plus visual identity, see `Visual Branding/` in the KraitiveOS root. Both services share one front door: S1, S2, S5, S6 and S7.
 
 ## How it works
 
@@ -13,11 +15,11 @@ Joseph's reusable templates for brand strategy client work, from first call to a
 
 | Folder | Stage | Client journey step |
 |---|---|---|
-| `01-sell` | Offer sheet, discovery call, proposal | Ask, Decide |
+| `01-sell` | Offer sheet, messages, fit call, proposals, agreement, invoice | Ask, Decide |
 | `02-onboard` | Welcome pack, lean intake, full questionnaire | Start |
-| `03-discover` | Workshop kit, audience interviews, research | Work together |
+| `03-discover` | Brand Discovery Session kit, audience interviews, research | Work together |
 | `04-canvases` | Strategy canvases (C1 to C20) | Work together |
-| `05-deliver` | Playbook, strategy deck, content playbook, roadmap | Finish |
+| `05-deliver` | Direction check, playbook, strategy deck, content playbook, roadmap | Work together, Finish |
 | `06-continue` | Check-ins, testimonials, case studies | Continue |
 
 ## KraitiveSon vocabulary
@@ -65,13 +67,17 @@ Figma file pages: "01 Sell", "02 Onboard", "03 Discover", "04 Canvases", "05 Del
 | Code | Template | Text | Figma |
 |---|---|---|---|
 | Library | Components (header, footer, section header, question block, writing line, tip, checkbox, pill, tag, A4 page, A3 canvas) plus colour and font variables | n/a | KS Component Library |
-| S1 | Offer sheet | `01-sell/S1-offer-sheet.md` | 01 Sell, 1 page |
-| S2 | Discovery call guide | `01-sell/S2-discovery-call-guide.md` | 01 Sell, 2 pages |
-| S3 | Proposal and agreement | `01-sell/S3-proposal-and-agreement.md` | 01 Sell, 2 pages |
+| S1 | Offer sheet (strategy and visual branding) | `01-sell/S1-offer-sheet.md` | 01 Sell, 2 pages |
+| S2 | Fit call guide | `01-sell/S2-fit-call-guide.md` | 01 Sell, 2 pages |
+| S3 | One-page proposal and agreement (small offers) | `01-sell/S3-proposal-and-agreement.md` | 01 Sell, 2 pages |
+| S4 | Proposal (Expert Brand Strategy, Authority Brand Playbook) | `01-sell/S4-proposal.md` | 01 Sell, 6 pages |
+| S5 | Service agreement (bigger offers, both services) | `01-sell/S5-service-agreement.md` | 01 Sell, 2 pages |
+| S6 | Invoice | `01-sell/S6-invoice.md` | 01 Sell, 1 page |
+| S7 | Booking and follow-up messages | `01-sell/S7-booking-and-follow-up-messages.md` | 01 Sell, 2 pages |
 | O1 | Welcome pack | `02-onboard/O1-welcome-pack.md` | 02 Onboard, 4 pages |
 | O2 | Lean intake (12 questions) | `02-onboard/O2-lean-intake.md` · Google Form: `02-onboard/O2-lean-intake-google-form.gs` and `.md` | 02 Onboard, 3 pages, plus form header image |
 | O3 | Brand Strategy Questionnaire | `02-onboard/O3-brand-strategy-questionnaire.md` | 36 pages (drawn shapes, not yet on library components) |
-| W1 | Discovery workshop kit | `03-discover/W1-workshop-kit.md` | 03 Discover, 3 pages |
+| W1 | Brand Discovery Session kit (90 and 45 minutes, techniques) | `03-discover/W1-brand-discovery-session-kit.md` | 03 Discover, 5 pages |
 | W2 | Audience interview guide | `03-discover/W2-audience-interview-guide.md` | 03 Discover, 3 pages |
 | W3 | Content questions finder | `03-discover/W3-content-questions-finder.md` | 03 Discover, A3 canvas |
 | W4 | Competitor audit | `03-discover/W4-competitor-audit.md` | 03 Discover, 2 pages |
@@ -95,6 +101,7 @@ Figma file pages: "01 Sell", "02 Onboard", "03 Discover", "04 Canvases", "05 Del
 | C16 | Channel Profile Kit canvas | `04-canvases/C16-channel-profile-kit.md` | 04 Canvases, A3 |
 | C17 | Content Funnel canvas | `04-canvases/C17-content-funnel.md` | 04 Canvases, A3 |
 | C20 | Brand Route Map canvas | `04-canvases/C20-brand-route-map.md` | 04 Canvases, A3 |
+| D0 | Direction check (first sign-off) | `05-deliver/D0-direction-check.md` | 05 Deliver, 1 page |
 | D1 | Authority Brand Playbook | `05-deliver/D1-authority-brand-playbook.md` | 05 Deliver, 18 pages |
 | D2 | Strategy presentation deck | `05-deliver/D2-strategy-deck.md` | 05 Deliver, 11 slides (16:9) with hidden presenter notes |
 | D3 | Content Playbook | `05-deliver/D3-content-playbook.md` | 05 Deliver, 11 pages |

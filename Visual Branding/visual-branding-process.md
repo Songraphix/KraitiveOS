@@ -568,7 +568,7 @@ Goal: the client launches well, and every project becomes proof that brings in t
 
 ## Decisions Joseph needs to make
 
-1. **Is this a new KraitiveSon offer?** Visual branding is not in the current offer list, and the Offer Sheet (S1) says design production is not included. If this becomes an offer, S1 and the Playbook need updating. Decide how it fits the current direction (Authority Brand Strategist, and the advice to commit to one direction for 90 days). One option: keep the expert audience and offer visual identity as the design layer for them, rather than chasing a separate audience.
+1. **New offer: decided 15 Nov 2026.** Visual branding is now a KraitiveSon service, listed in the Playbook and on the Offer Sheet (S1 page 2). It shares one front door with the strategy service: booking messages (S7), fit call (S2), service agreement (S5) and invoice (S6) in `Authority Brand/system/`, or their VB equivalents.
 2. **Scope options:** keep the three suggested options, rename them, or use one fixed package?
 3. **Prices:** blank until set. The reference proposal and invoice show the studio's own prices in euros. **Do not use them.** They are a different market and currency. Also decide: a fixed price in every proposal, or a range in the extended proposal with the exact quote after discovery (the reference deck does the second)?
 4. **Payment:** 50/50 like the reference, or 40/30/30? Which payment methods (bank transfer, mobile money)?

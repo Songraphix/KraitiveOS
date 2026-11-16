@@ -1,49 +1,52 @@
 # S1 · Offer Sheet
 
-One page that shows what KraitiveSon offers, who each offer is for and what the client gets. Send it after a discovery call, before the proposal.
+A4 template. Figma page: 01 Sell.
 
-Offers come from the KraitiveSon Brand and Business Playbook. Prices are blank on purpose. Fill them in once they are set.
+## Page 01 · Offer Sheet
 
----
-
-## Work with KraitiveSon
-
+### S1 · Clear brands get chosen. · *Here's how we can work together*
 I help experts build a clear brand around what they know, share it with the right people and turn it into offers people value.
 
-| Offer | Best for | What you get | Time | Investment |
+| Offer | Best for | What you get | Time| | Investment| |
 |---|---|---|---|---|
-| **Brand Clarity Session** | Experts stuck on one big brand question | Short pre-work, a 90-minute session, written next steps | [time] | [price] |
-| **Expert Brand Strategy** | Experts ready to define their brand properly | Audience, value, position, key messages, voice and content direction | [weeks] | [price] |
-| **Knowledge to Offer Sprint** | Experts who want to package what they know | Topic, audience and result defined, offer outline, next steps | [weeks] | [price] |
-| **Authority Brand Playbook** | Experts who want brand and offer as one system | Strategy, messages, content plan, offer direction, visual guidance, practical guide | [weeks] | [price] |
-| **Brand Growth Support** | Clients applying their plan over time | Regular check-ins, content feedback, offer improvements, priorities | Monthly | [price] |
+| Brand Clarity Session | Experts stuck on one big brand question | Short pre-work, a 90-minute session, written next steps | [time] | [price] |
+| Expert Brand Strategy | Experts ready to define their brand properly | Audience, value, position, key messages, voice and content direction | [weeks] | [price] |
+| Knowledge to Offer Sprint | Experts who want to package what they know | Topic, audience and result defined, offer outline, next steps | [weeks] | [price] |
+| Authority Brand Playbook | Experts who want brand and offer as one system | Strategy, messages, content plan, offer direction, visual guidance, practical guide | [weeks] | [price] |
+| Brand Growth Support | Clients applying their plan over time | Regular check-ins, content feedback, offer improvements, priorities | Monthly | [price] |
 
-### Visual branding
+#### How we work together
 
-Strategy first, then design. You get a brand strategy and a finished visual identity.
+- **Ask**: A 30-minute fit call. I listen, then tell you honestly what fits.
+- **Decide**: A proposal I walk you through, an agreement and a deposit.
+- **Start**: Welcome pack, a short intake and a live discovery session.
+- **Work together**: Research, strategy work and a direction check you approve.
+- **Finish**: Your strategy, presented live, with a clear action plan.
 
-| Offer | Best for | What you get | Time | Investment |
+**What is not included**: Printing, video, website building and course production are not part of these offers unless stated in your proposal. Where needed, I can recommend a trusted partner.
+
+> **Next step:** Book a short call. We'll talk about your knowledge, your audience and your goals, and I'll tell you honestly which offer fits, if any.
+
+## Page 02 · Visual Branding
+
+### S1 · Strategy first. Then design. · *For brands that need a new look*
+You get a brand strategy and a finished visual identity. Every colour, typeface and shape has a reason you can explain.
+
+| Offer | Best for | What you get | Time| | Investment| |
 |---|---|---|---|---|
-| **Identity Essentials** | New or small brands that need a clear, professional look | Discovery session, short strategy, stylescape, 3 logo concepts, logo suite, colours, typography, one-page brand sheet, all files | [weeks] | [price] |
-| **Full Brand Identity** | Brands ready to define who they are and how they look | Everything above plus a full strategy presentation, keyword boards, full identity system, applications and brand guidelines | [weeks] | [price] |
-| **Identity plus Launch Kit** | Brands about to launch or relaunch | Full Brand Identity plus stationery, social media templates and other agreed launch pieces | [weeks] | [price] |
+| Identity Essentials | New or small brands that need a clear, professional look | Discovery session, short strategy, stylescape, 3 logo concepts, logo suite, colours, typography, one-page brand sheet, all files | [weeks] | [price] |
+| Full Brand Identity | Brands ready to define who they are and how they look | Everything above, plus a full strategy presentation, keyword boards, full identity system, applications and brand guidelines | [weeks] | [price] |
+| Identity plus Launch Kit | Brands about to launch or relaunch | Full Brand Identity, plus stationery, social media templates and other agreed launch pieces | [weeks] | [price] |
 
-### What is not included
+#### How visual branding works
 
-Printing, video, website building and course production are not part of these offers unless stated in your proposal. Where needed, I can recommend a trusted partner.
+- **Discover**: A live session on what you do, who for, why and how.
+- **Strategy**: Your position, values, keywords and voice. You sign it off.
+- **Direction**: Your keywords become a stylescape. You approve it.
+- **Design**: 3 logo concepts, then the full identity, guidelines and files.
 
-### How we work together
+**Agreed in every proposal**: Payment stages and deposit, feedback rounds, cancellations and rescheduling, late payment, taxes, third-party costs, ownership of files, confidentiality, and permission to share the work or your feedback.
 
-1. **Ask:** a short call to see if we are a good fit.
-2. **Decide:** you receive a one-page proposal and agreement.
-3. **Start:** you get a welcome note, the questionnaire and a schedule.
-4. **Work together:** sessions, research and regular updates.
-5. **Finish:** I present your strategy with examples and a short action plan.
+> **Next step:** Book a 30-minute fit call. I'll ask about your business and your goals, then tell you honestly which offer fits, if any.
 
-### Terms to confirm in each proposal
-
-Payment schedule and deposit, cancellations and rescheduling, late payment, taxes, third-party costs, ownership of files, confidentiality, and permission to share the work or your feedback.
-
----
-
-**KraitiveSon** · Strategy. Design. Growth.
+*Generated from the Figma spec by `questionnaire-design/figma/spec2md.py`. Edit the spec, then regenerate.*

@@ -272,14 +272,16 @@ Payment schedule, deposits, cancellations, rescheduling, late payment, taxes, th
 | Step | What the client needs | KraitiveSon does |
 |---|---|---|
 | Find | Understand who KraitiveSon helps | Share clear examples and useful ideas |
-| Ask | Know if the service fits | Ask about their knowledge, audience, goals and timing |
-| Decide | Understand scope, price and next steps | Send a clear proposal and agreement |
-| Start | Know what to prepare | Send a welcome note, questionnaire and schedule |
-| Work together | Feel heard and see progress | Lead conversations, share decisions and flag delays early |
+| Ask | Know if the service fits | Run a 30-minute fit call from one booking link; listen more than talk |
+| Decide | Understand scope, price and next steps | Present the proposal live within 3 working days; agreement the same day as the yes; no work before the deposit |
+| Start | Know what to prepare | Send the welcome pack and a short intake, then run a live discovery session |
+| Work together | Feel heard and see progress | Lead conversations, get the direction approved before building, flag delays early |
 | Finish | Know how to use the work | Present the strategy, examples and a short action plan |
 | Continue | Get help applying the plan if needed | Offer a suitable next step without pressure |
 
 ### Experience standards
+
+- The full step-by-step process: `Authority Brand/system/authority-brand-process.md` (strategy) and `Visual Branding/visual-branding-process.md` (strategy plus identity).
 
 - Explain the process before work begins.
 - Set clear dates and responsibilities.
