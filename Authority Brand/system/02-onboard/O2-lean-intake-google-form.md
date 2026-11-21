@@ -23,7 +23,7 @@ The script can't set the look, so do this once in the form:
 1. In Figma, select the frame "O2 · Form header (1600 x 400)" on "02 Onboard" and export it as PNG.
 2. In the form, click the palette icon (**Customize theme**). Under **Header**, upload the PNG.
 3. Set the theme colour to KraitiveSon blue **#0176FD** and the background to the lightest option.
-4. Choose fonts from Google Forms' own list. Coolvetica and Geom may not be offered, so pick a clean sans-serif.
+4. Choose fonts from Google Forms' own list. Alan Sans and Instrument Serif may not be offered, so pick a clean sans-serif.
 
 ## Using it with a client
 

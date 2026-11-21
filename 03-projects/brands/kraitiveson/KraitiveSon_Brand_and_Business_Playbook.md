@@ -325,23 +325,36 @@ Track useful replies, qualified inquiries, discovery calls, referrals, email sig
 
 ## 9. Visual identity and design system
 
-### Preferred color palette
+Confirmed 19 Nov 2026. The full system (colour variables, five themes, text styles, components and social templates) lives in the Figma file "KS brand system". See `design-system/README.md`.
 
-| Color | Hex | Suggested use |
+Brand mood: warm, happy and professional. Rounded, fluid shapes.
+
+### Color palette
+
+| Color | Hex | Use |
 |---|---|---|
-| Electric blue | `#2457FF` | Main brand accent, key links and important points |
-| Vivid orange | `#FF6536` | Small highlights and calls to action |
-| Warm ivory | `#F6F2E9` | Light backgrounds and open space |
-| Ink navy | `#171C2B` | Main text and dark backgrounds |
-| Soft periwinkle | `#BFC4FF` | Optional soft background or supporting detail |
+| Midnight | `#0F111D` | Main dark background |
+| Navy | `#171C2A` | Headlines on light backgrounds, buttons on orange |
+| Royal | `#0F45DA` | Buttons on blue, headlines on sky |
+| Electric | `#0176FD` | Main brand blue, recognition |
+| Ember | `#ED6C25` | Emphasis and small sparks, used sparingly |
+| Sky | `#CDE4FF` | Soft secondary background |
+| Ivory | `#F6F2EA` | Main light background and open space |
+| Slate | `#627182` | Body and muted text on light backgrounds |
 
-Use mostly ivory and navy. Use blue to help people recognize the brand. Use orange sparingly. Keep periwinkle optional. These usage rules are recommendations based on the preferred colors.
+Supporting tints for text, lines and cards: Ink 800 `#262C3D`, Slate 700 `#4A5666`, Slate 300 `#8D9AAB`, Blue 400 `#4A97FE`, Mist `#E6F1FF`, Sand `#E9E2D4`.
+
+Use mostly ivory and midnight. Use blue to help people recognize the brand. Use orange sparingly. The five themes are Ivory, Midnight, Blue, Sky and Orange; Blue and Orange are for large text only.
 
 ### Typography
 
-Earlier ideas included Unbounded for large headlines, Syne for section headings, Caveat for occasional handwritten notes and Coolvetica for rare condensed labels. These are explored options, not final approvals. A readable body font has not been chosen.
+| Role | Font |
+|---|---|
+| Headlines and body | Alan Sans |
+| Emphasis and big statements | Instrument Serif, usually italic and in Ember |
+| Tags, labels and counters | JetBrains Mono |
 
-**Recommendation:** Use one display font, one clear body font and, at most, one accent font. The body font should be easy to read on phones and in long documents.
+Unbounded, Syne, Caveat, Coolvetica, Space Grotesk and Sora were explored earlier and are no longer in use.
 
 ### Shapes, photos and layouts
 
@@ -407,7 +420,6 @@ Get clear on the audience and offer first. Then prepare the proposal and client 
 | Which expert group should be the first focus? | More specific examples help people recognize themselves. |
 | Which country or market and currency lead? | This affects language, prices, payment and sales channels. |
 | Which services can KraitiveSon deliver today? | The brand must not promise work that is not available. |
-| Which body font will be used? | The system needs readable text for long and short content. |
 | Which channel can be used every week? | The content plan needs to fit the founder’s time. |
 | What client work or proof can be shared? | Trust needs real examples and permission. |
 | What are the actual prices? | Time, costs, market and experience need review first. |
@@ -422,8 +434,8 @@ Get clear on the audience and offer first. Then prepare the proposal and client 
 | The work helps experts build a brand around their knowledge | Confirmed |
 | The goal includes sharing knowledge, building trust, impact and income over time | Confirmed |
 | The brand should use very simple, direct English | Confirmed |
-| Suggested colors are electric blue, vivid orange, warm ivory, ink navy and optional periwinkle | Preferred direction; usage rules are recommendations |
-| Unbounded, Syne, Caveat and Coolvetica were explored | Not final approvals; body font is open |
+| Colors are Midnight, Navy, Royal, Electric, Ember, Sky, Ivory and Slate, from the KS brand system Figma file | Confirmed 19 Nov 2026 |
+| Fonts are Alan Sans, Instrument Serif and JetBrains Mono | Confirmed 19 Nov 2026; earlier font options retired |
 | Service names, scopes, pricing methods and content rhythm in this playbook | Recommendations to test |
 | Visual branding (strategy plus visual identity design) is a KraitiveSon service | Confirmed 15 Nov 2026; offer names, scopes and prices still to test |
 | Exact prices and guaranteed income results | Not established; do not claim |

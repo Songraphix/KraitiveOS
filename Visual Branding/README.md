@@ -20,7 +20,7 @@ File: [Visual Branding](https://www.figma.com/design/FxrNAs42NOB9CZ3r6TCSaB/Visu
 - `01 Win` to `07 Showcase`: templates VB01 to VB20, one section each.
 - `08 The Process`: VB21, a 17-slide client presentation of the whole process, sent after the fit call.
 
-Fonts: Familjen Grotesk (headlines), Geom (body), Caveat (accent). Slides 1920 x 1080, A4 794 x 1123.
+Fonts: Familjen Grotesk (headlines), Geom (body), Caveat (accent). Slides 1920 x 1080, A4 794 x 1123. The final KraitiveSon fonts (19 Nov 2026) are Alan Sans, Instrument Serif and JetBrains Mono; these templates still use the older set until they are restyled. See `03-projects/brands/kraitiveson/design-system/README.md`.
 
 ## Status
 

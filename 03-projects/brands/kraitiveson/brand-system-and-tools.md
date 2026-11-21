@@ -5,9 +5,10 @@ description: "Kraitive Son colour palette and fonts, Claude skills (ks-authority
 
 ## Brand identity
 
-- Brand colours: Deep Navy (#0B1124 / #0B1F3B / #172243), Vibrant Cyan (#0AC0EE / #00B4F5), Gold (#C9A24D), Mid Navy (#415C78), Charcoal (#1E1E1E), Off-White (#F4F7FF / #F7F9FC)
-- Gold is restricted to premium signal moments only
-- Typography: Space Grotesk (headings), Sora (body) — locked brand fonts
+- Current system (confirmed 19 Nov 2026): see `design-system/README.md` and the "Visual identity and design system" section of the playbook.
+- Brand colours: Midnight #0F111D, Navy #171C2A, Royal #0F45DA, Electric #0176FD, Ember #ED6C25, Sky #CDE4FF, Ivory #F6F2EA, Slate #627182
+- Typography: Alan Sans (headlines and body), Instrument Serif (emphasis), JetBrains Mono (labels)
+- Retired: the earlier navy, cyan and gold palette, and Space Grotesk and Sora. The `ks-carousel-generator` skill spec may still use them and needs updating before its next use.
 
 ## Claude skills and generation
 

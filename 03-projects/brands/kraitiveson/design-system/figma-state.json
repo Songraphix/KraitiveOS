@@ -1,0 +1,199 @@
+{
+  "file": "WEWwyuQREyhTL5T1ZXAByD",
+  "pages": {
+    "Cover": "3:2",
+    "01 Foundations": "3:3",
+    "02 Components": "3:4",
+    "03 Carousel": "3:5",
+    "04 Quote Cards": "3:6",
+    "05 Social Kit": "3:7",
+    "99 Draft (original)": "0:1",
+    "06 Flyers": "18:173"
+  },
+  "collections": {
+    "KS Primitives": "VariableCollectionId:3:8",
+    "KS Color": "VariableCollectionId:3:24",
+    "KS Spacing": "VariableCollectionId:3:39"
+  },
+  "colorModes": {
+    "Ivory": "3:1",
+    "Midnight": "3:2",
+    "Blue": "3:3",
+    "Sky": "3:4",
+    "Orange": "3:5"
+  },
+  "semantic": {
+    "bg/canvas": "VariableID:3:25",
+    "bg/surface": "VariableID:3:26",
+    "bg/subtle": "VariableID:3:27",
+    "text/primary": "VariableID:3:28",
+    "text/body": "VariableID:3:29",
+    "text/muted": "VariableID:3:30",
+    "text/emphasis": "VariableID:3:31",
+    "accent/fill": "VariableID:3:32",
+    "accent/on-fill": "VariableID:3:33",
+    "accent/icon": "VariableID:3:34",
+    "tag/fill": "VariableID:3:35",
+    "tag/text": "VariableID:3:36",
+    "shape/brand": "VariableID:3:37",
+    "border/subtle": "VariableID:3:38",
+    "tag/marker": "VariableID:8:584"
+  },
+  "primitives": {
+    "ink/950": "VariableID:3:9",
+    "ink/900": "VariableID:3:10",
+    "ink/800": "VariableID:3:11",
+    "slate/700": "VariableID:3:12",
+    "slate/500": "VariableID:3:13",
+    "slate/300": "VariableID:3:14",
+    "blue/700": "VariableID:3:15",
+    "blue/500": "VariableID:3:16",
+    "blue/400": "VariableID:3:17",
+    "blue/100": "VariableID:3:18",
+    "blue/50": "VariableID:3:19",
+    "orange/500": "VariableID:3:20",
+    "ivory/100": "VariableID:3:21",
+    "ivory/200": "VariableID:3:22",
+    "white": "VariableID:3:23"
+  },
+  "spacing": {
+    "space/4": "VariableID:3:40",
+    "space/8": "VariableID:3:41",
+    "space/12": "VariableID:3:42",
+    "space/16": "VariableID:3:43",
+    "space/24": "VariableID:3:44",
+    "space/32": "VariableID:3:45",
+    "space/48": "VariableID:3:46",
+    "space/64": "VariableID:3:47",
+    "space/80": "VariableID:3:48",
+    "space/96": "VariableID:3:49",
+    "space/120": "VariableID:3:50",
+    "radius/sm": "VariableID:3:51",
+    "radius/md": "VariableID:3:52",
+    "radius/lg": "VariableID:3:53",
+    "radius/xl": "VariableID:3:54",
+    "radius/full": "VariableID:3:55"
+  },
+  "sourceNodes": {
+    "kMark": "1:154",
+    "wordmarkGlass": "1:300",
+    "photoSSon": "1:142",
+    "photoImageHash": "65e77aa38ac70feb58e0c30446a319f2e7b47867",
+    "notchedFrame": "1:143",
+    "pattern": "1:156",
+    "arrow": "1:140",
+    "glassQuote": "1:293",
+    "glassTileK": "1:289",
+    "orangeCircleK": "1:285"
+  },
+  "textStyles": [
+    "Display/Sans XL",
+    "Display/Sans L",
+    "Display/Serif XL",
+    "Display/Serif L",
+    "Display/Serif Italic L",
+    "Heading/H1",
+    "Heading/H2",
+    "Heading/H3",
+    "Emphasis/Italic H2",
+    "Quote/L",
+    "Body/L",
+    "Body/M",
+    "Body/S",
+    "Label/M",
+    "Label/S"
+  ],
+  "effectStyles": [
+    "Shadow/Soft",
+    "Shadow/Blue Glow",
+    "Glass/Highlight"
+  ],
+  "components": {
+    "Logo/Mark (set)": "4:13",
+    "Logo/Wordmark": "4:66",
+    "Logo/Lockup (set: Light 4:81, Dark 4:99, Mono 8:548)": "4:117",
+    "Icon/Arrow Right": "5:38",
+    "Icon/Arrow Down Right": "5:42",
+    "Icon/Check": "5:46",
+    "Icon/Cross": "5:50",
+    "Icon/Plus": "5:54",
+    "Icon/Bookmark": "5:58",
+    "Icon/Send": "5:62",
+    "Icon/Comment": "5:66",
+    "Icon/Spark": "5:69",
+    "Icon/Arrow Long": "5:70",
+    "Tag": "5:75",
+    "Button (set: Filled 5:78, Outline 5:84)": "5:90",
+    "Badge/Glass (set: Quote Blue 5:91, Quote Orange 5:95, K Tile 5:99, K Circle 5:104)": "5:109",
+    "Slide/Header": "6:36",
+    "Slide/Footer (set: Swipe 6:56, Last 6:63)": "6:73",
+    "Step": "6:74",
+    "Card/Note": "6:80",
+    "Row/Myth Truth (set: Myth 6:84, Truth 6:89)": "6:94",
+    "Byline": "6:95",
+    "Photo Frame (set: Rounded 7:73, Arch 7:74, Circle 7:75, Notched 7:76)": "7:84",
+    "Pattern/K Grid": "7:86",
+    "Shape/Capsule": "7:217",
+    "Shape/Soft Square": "7:218",
+    "Shape/Leaf": "7:219"
+  },
+  "componentGroups": {
+    "Logo": "4:2",
+    "Icons": "5:32",
+    "Tags and buttons": "5:72",
+    "Slide parts": "6:34",
+    "Media and shapes": "7:70"
+  },
+  "foundationBoards": {
+    "Principles": "11:2",
+    "Colour": "11:25",
+    "Typography": "12:42",
+    "Space and shape": "12:137",
+    "Logo": "12:192",
+    "Imagery": "12:335"
+  },
+  "templates": {
+    "cover": "12:524",
+    "carouselSection": "8:2",
+    "carouselSlides": [
+      "8:3",
+      "8:232",
+      "8:266",
+      "8:303",
+      "8:354",
+      "8:439",
+      "8:495"
+    ],
+    "quoteSection": "9:2",
+    "quoteCards": {
+      "01 Glass card": "9:3",
+      "02 Serif statement": "9:68",
+      "03 Bold on blue": "9:130",
+      "04 Three beats on orange": "9:193",
+      "05 Portrait on sky": "9:239",
+      "06 Square glass card": "9:272",
+      "07 Square serif": "9:305"
+    },
+    "socialSection": "10:2",
+    "story": "10:3",
+    "linkedinBanner": "10:238",
+    "tipPost": "10:264",
+    "highlights": [
+      "10:305",
+      "10:309",
+      "10:313",
+      "10:317"
+    ]
+  },
+  "flyers": {
+    "Identity Packages (1440x2560)": {
+      "frame": "18:178",
+      "cards": {
+        "Essential": "18:336",
+        "Complete": "18:388",
+        "Signature": "18:440"
+      },
+      "itemComponent": "18:174"
+    }
+  }
+}

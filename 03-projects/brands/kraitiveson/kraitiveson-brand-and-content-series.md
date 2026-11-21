@@ -27,8 +27,7 @@ description: "KraitiveSon brand identity, the 100-day content series and its pil
 
 ## Brand system and formats
 
-- Brand palette: navy, cyan, and gold
-- Typefaces: Space Grotesk and Sora
+- Brand palette and typefaces: replaced 19 Nov 2026 by the KS brand system (`design-system/README.md`). The earlier navy, cyan and gold palette with Space Grotesk and Sora is retired.
 - Content formats: short-form video (TikTok/Reels/Shorts), long-form YouTube, text/carousel posts, interactive HTML carousels
 
 ## Content voice and vocabulary

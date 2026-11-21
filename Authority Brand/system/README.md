@@ -58,7 +58,7 @@ Use these names in every template. They replace the course names.
 1. **Paraphrase, never copy.** Rebuild course tools in Joseph's words, structure and examples. Do not reuse course wording, lists, examples or layouts in client documents.
 2. **Local examples.** Use Ghanaian and African examples where they fit. Fictional examples are marked "e.g." and make no claims about real brands.
 3. **No invented facts.** No prices, results, clients or credentials that Joseph has not confirmed.
-4. **Joseph's design style.** KraitiveSon palette (#10131C, #171C2A, #0F45DA, #0176FD, #ED6C25, #CDE4FF, #F6F2EA). Fonts: Coolvetica for headlines, Geom for body, Caveat for accents.
+4. **Joseph's design style.** KraitiveSon palette (#0F111D, #171C2A, #0F45DA, #0176FD, #ED6C25, #CDE4FF, #F6F2EA, #627182). Final fonts (19 Nov 2026): Alan Sans, Instrument Serif and JetBrains Mono. The current Figma templates still use Coolvetica, Geom and Caveat until they are restyled. See `03-projects/brands/kraitiveson/design-system/README.md`.
 
 ## Template status
 
