@@ -1,0 +1,631 @@
+{
+ "has_voice": true,
+ "vocal_rms_dbfs": -15.6,
+ "language": "en",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 1.62,
+   "text": "then Claude can't edit videos.",
+   "words": [
+    {
+     "word": "then",
+     "start": 0.0,
+     "end": 0.16,
+     "prob": 0.317
+    },
+    {
+     "word": "Claude",
+     "start": 0.16,
+     "end": 0.52,
+     "prob": 0.955
+    },
+    {
+     "word": "can't",
+     "start": 0.52,
+     "end": 0.86,
+     "prob": 0.979
+    },
+    {
+     "word": "edit",
+     "start": 0.86,
+     "end": 1.1,
+     "prob": 0.994
+    },
+    {
+     "word": "videos.",
+     "start": 1.1,
+     "end": 1.62,
+     "prob": 0.985
+    }
+   ]
+  },
+  {
+   "start": 1.96,
+   "end": 2.54,
+   "text": "Watch this.",
+   "words": [
+    {
+     "word": "Watch",
+     "start": 1.96,
+     "end": 2.18,
+     "prob": 0.974
+    },
+    {
+     "word": "this.",
+     "start": 2.18,
+     "end": 2.54,
+     "prob": 0.99
+    }
+   ]
+  },
+  {
+   "start": 2.98,
+   "end": 4.2,
+   "text": "Step 1. Write the script.",
+   "words": [
+    {
+     "word": "Step",
+     "start": 2.98,
+     "end": 3.08,
+     "prob": 0.991
+    },
+    {
+     "word": "1.",
+     "start": 3.08,
+     "end": 3.4,
+     "prob": 0.66
+    },
+    {
+     "word": "Write",
+     "start": 3.56,
+     "end": 3.7,
+     "prob": 0.994
+    },
+    {
+     "word": "the",
+     "start": 3.7,
+     "end": 3.84,
+     "prob": 0.996
+    },
+    {
+     "word": "script.",
+     "start": 3.84,
+     "end": 4.2,
+     "prob": 0.981
+    }
+   ]
+  },
+  {
+   "start": 4.62,
+   "end": 5.64,
+   "text": "Step 2. The tools.",
+   "words": [
+    {
+     "word": "Step",
+     "start": 4.62,
+     "end": 4.76,
+     "prob": 1.0
+    },
+    {
+     "word": "2.",
+     "start": 4.76,
+     "end": 5.04,
+     "prob": 1.0
+    },
+    {
+     "word": "The",
+     "start": 5.24,
+     "end": 5.24,
+     "prob": 0.994
+    },
+    {
+     "word": "tools.",
+     "start": 5.24,
+     "end": 5.64,
+     "prob": 0.935
+    }
+   ]
+  },
+  {
+   "start": 5.92,
+   "end": 7.22,
+   "text": "Hyper frames for motion.",
+   "words": [
+    {
+     "word": "Hyper",
+     "start": 5.92,
+     "end": 6.24,
+     "prob": 0.988
+    },
+    {
+     "word": "frames",
+     "start": 6.24,
+     "end": 6.66,
+     "prob": 0.399
+    },
+    {
+     "word": "for",
+     "start": 6.66,
+     "end": 6.88,
+     "prob": 0.999
+    },
+    {
+     "word": "motion.",
+     "start": 6.88,
+     "end": 7.22,
+     "prob": 0.972
+    }
+   ]
+  },
+  {
+   "start": 7.66,
+   "end": 8.78,
+   "text": "FFmpeg for the cuts.",
+   "words": [
+    {
+     "word": "FFmpeg",
+     "start": 7.66,
+     "end": 8.24,
+     "prob": 0.943
+    },
+    {
+     "word": "for",
+     "start": 8.24,
+     "end": 8.38,
+     "prob": 1.0
+    },
+    {
+     "word": "the",
+     "start": 8.38,
+     "end": 8.48,
+     "prob": 0.999
+    },
+    {
+     "word": "cuts.",
+     "start": 8.48,
+     "end": 8.78,
+     "prob": 0.998
+    }
+   ]
+  },
+  {
+   "start": 9.08,
+   "end": 9.98,
+   "text": "Whisper for captions.",
+   "words": [
+    {
+     "word": "Whisper",
+     "start": 9.08,
+     "end": 9.38,
+     "prob": 0.994
+    },
+    {
+     "word": "for",
+     "start": 9.38,
+     "end": 9.58,
+     "prob": 0.998
+    },
+    {
+     "word": "captions.",
+     "start": 9.58,
+     "end": 9.98,
+     "prob": 0.996
+    }
+   ]
+  },
+  {
+   "start": 10.42,
+   "end": 12.06,
+   "text": "And YTDLP to download.",
+   "words": [
+    {
+     "word": "And",
+     "start": 10.42,
+     "end": 10.46,
+     "prob": 0.938
+    },
+    {
+     "word": "YTDLP",
+     "start": 10.46,
+     "end": 11.46,
+     "prob": 0.92
+    },
+    {
+     "word": "to",
+     "start": 11.46,
+     "end": 11.7,
+     "prob": 0.999
+    },
+    {
+     "word": "download.",
+     "start": 11.7,
+     "end": 12.06,
+     "prob": 1.0
+    }
+   ]
+  },
+  {
+   "start": 12.38,
+   "end": 13.54,
+   "text": "Claude runs all of them.",
+   "words": [
+    {
+     "word": "Claude",
+     "start": 12.38,
+     "end": 12.68,
+     "prob": 1.0
+    },
+    {
+     "word": "runs",
+     "start": 12.68,
+     "end": 12.94,
+     "prob": 0.999
+    },
+    {
+     "word": "all",
+     "start": 12.94,
+     "end": 13.22,
+     "prob": 0.999
+    },
+    {
+     "word": "of",
+     "start": 13.22,
+     "end": 13.36,
+     "prob": 1.0
+    },
+    {
+     "word": "them.",
+     "start": 13.36,
+     "end": 13.54,
+     "prob": 1.0
+    }
+   ]
+  },
+  {
+   "start": 13.88,
+   "end": 16.5,
+   "text": "Step 3. Comment edit and I'll send you the workflow.",
+   "words": [
+    {
+     "word": "Step",
+     "start": 13.88,
+     "end": 14.04,
+     "prob": 1.0
+    },
+    {
+     "word": "3.",
+     "start": 14.04,
+     "end": 14.4,
+     "prob": 0.999
+    },
+    {
+     "word": "Comment",
+     "start": 14.64,
+     "end": 14.94,
+     "prob": 0.992
+    },
+    {
+     "word": "edit",
+     "start": 14.94,
+     "end": 15.22,
+     "prob": 0.687
+    },
+    {
+     "word": "and",
+     "start": 15.22,
+     "end": 15.52,
+     "prob": 0.936
+    },
+    {
+     "word": "I'll",
+     "start": 15.52,
+     "end": 15.7,
+     "prob": 0.997
+    },
+    {
+     "word": "send",
+     "start": 15.7,
+     "end": 15.92,
+     "prob": 1.0
+    },
+    {
+     "word": "you",
+     "start": 15.92,
+     "end": 16.04,
+     "prob": 1.0
+    },
+    {
+     "word": "the",
+     "start": 16.04,
+     "end": 16.16,
+     "prob": 1.0
+    },
+    {
+     "word": "workflow.",
+     "start": 16.16,
+     "end": 16.5,
+     "prob": 0.996
+    }
+   ]
+  }
+ ],
+ "words": [
+  {
+   "word": "then",
+   "start": 0.0,
+   "end": 0.16,
+   "prob": 0.317
+  },
+  {
+   "word": "Claude",
+   "start": 0.16,
+   "end": 0.52,
+   "prob": 0.955
+  },
+  {
+   "word": "can't",
+   "start": 0.52,
+   "end": 0.86,
+   "prob": 0.979
+  },
+  {
+   "word": "edit",
+   "start": 0.86,
+   "end": 1.1,
+   "prob": 0.994
+  },
+  {
+   "word": "videos.",
+   "start": 1.1,
+   "end": 1.62,
+   "prob": 0.985
+  },
+  {
+   "word": "Watch",
+   "start": 1.96,
+   "end": 2.18,
+   "prob": 0.974
+  },
+  {
+   "word": "this.",
+   "start": 2.18,
+   "end": 2.54,
+   "prob": 0.99
+  },
+  {
+   "word": "Step",
+   "start": 2.98,
+   "end": 3.08,
+   "prob": 0.991
+  },
+  {
+   "word": "1.",
+   "start": 3.08,
+   "end": 3.4,
+   "prob": 0.66
+  },
+  {
+   "word": "Write",
+   "start": 3.56,
+   "end": 3.7,
+   "prob": 0.994
+  },
+  {
+   "word": "the",
+   "start": 3.7,
+   "end": 3.84,
+   "prob": 0.996
+  },
+  {
+   "word": "script.",
+   "start": 3.84,
+   "end": 4.2,
+   "prob": 0.981
+  },
+  {
+   "word": "Step",
+   "start": 4.62,
+   "end": 4.76,
+   "prob": 1.0
+  },
+  {
+   "word": "2.",
+   "start": 4.76,
+   "end": 5.04,
+   "prob": 1.0
+  },
+  {
+   "word": "The",
+   "start": 5.24,
+   "end": 5.24,
+   "prob": 0.994
+  },
+  {
+   "word": "tools.",
+   "start": 5.24,
+   "end": 5.64,
+   "prob": 0.935
+  },
+  {
+   "word": "Hyper",
+   "start": 5.92,
+   "end": 6.24,
+   "prob": 0.988
+  },
+  {
+   "word": "frames",
+   "start": 6.24,
+   "end": 6.66,
+   "prob": 0.399
+  },
+  {
+   "word": "for",
+   "start": 6.66,
+   "end": 6.88,
+   "prob": 0.999
+  },
+  {
+   "word": "motion.",
+   "start": 6.88,
+   "end": 7.22,
+   "prob": 0.972
+  },
+  {
+   "word": "FFmpeg",
+   "start": 7.66,
+   "end": 8.24,
+   "prob": 0.943
+  },
+  {
+   "word": "for",
+   "start": 8.24,
+   "end": 8.38,
+   "prob": 1.0
+  },
+  {
+   "word": "the",
+   "start": 8.38,
+   "end": 8.48,
+   "prob": 0.999
+  },
+  {
+   "word": "cuts.",
+   "start": 8.48,
+   "end": 8.78,
+   "prob": 0.998
+  },
+  {
+   "word": "Whisper",
+   "start": 9.08,
+   "end": 9.38,
+   "prob": 0.994
+  },
+  {
+   "word": "for",
+   "start": 9.38,
+   "end": 9.58,
+   "prob": 0.998
+  },
+  {
+   "word": "captions.",
+   "start": 9.58,
+   "end": 9.98,
+   "prob": 0.996
+  },
+  {
+   "word": "And",
+   "start": 10.42,
+   "end": 10.46,
+   "prob": 0.938
+  },
+  {
+   "word": "YTDLP",
+   "start": 10.46,
+   "end": 11.46,
+   "prob": 0.92
+  },
+  {
+   "word": "to",
+   "start": 11.46,
+   "end": 11.7,
+   "prob": 0.999
+  },
+  {
+   "word": "download.",
+   "start": 11.7,
+   "end": 12.06,
+   "prob": 1.0
+  },
+  {
+   "word": "Claude",
+   "start": 12.38,
+   "end": 12.68,
+   "prob": 1.0
+  },
+  {
+   "word": "runs",
+   "start": 12.68,
+   "end": 12.94,
+   "prob": 0.999
+  },
+  {
+   "word": "all",
+   "start": 12.94,
+   "end": 13.22,
+   "prob": 0.999
+  },
+  {
+   "word": "of",
+   "start": 13.22,
+   "end": 13.36,
+   "prob": 1.0
+  },
+  {
+   "word": "them.",
+   "start": 13.36,
+   "end": 13.54,
+   "prob": 1.0
+  },
+  {
+   "word": "Step",
+   "start": 13.88,
+   "end": 14.04,
+   "prob": 1.0
+  },
+  {
+   "word": "3.",
+   "start": 14.04,
+   "end": 14.4,
+   "prob": 0.999
+  },
+  {
+   "word": "Comment",
+   "start": 14.64,
+   "end": 14.94,
+   "prob": 0.992
+  },
+  {
+   "word": "edit",
+   "start": 14.94,
+   "end": 15.22,
+   "prob": 0.687
+  },
+  {
+   "word": "and",
+   "start": 15.22,
+   "end": 15.52,
+   "prob": 0.936
+  },
+  {
+   "word": "I'll",
+   "start": 15.52,
+   "end": 15.7,
+   "prob": 0.997
+  },
+  {
+   "word": "send",
+   "start": 15.7,
+   "end": 15.92,
+   "prob": 1.0
+  },
+  {
+   "word": "you",
+   "start": 15.92,
+   "end": 16.04,
+   "prob": 1.0
+  },
+  {
+   "word": "the",
+   "start": 16.04,
+   "end": 16.16,
+   "prob": 1.0
+  },
+  {
+   "word": "workflow.",
+   "start": 16.16,
+   "end": 16.5,
+   "prob": 0.996
+  }
+ ]
+}

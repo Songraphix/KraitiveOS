@@ -1,0 +1,142 @@
+[
+ {
+  "name": "whoosh_fast",
+  "title": "Fast whoosh transition",
+  "source": "https://assets.mixkit.co/active_storage/sfx/1490/1490-preview.mp3",
+  "license": "Mixkit Sound Effects Free License",
+  "seconds": 1.76
+ },
+ {
+  "name": "whoosh_cinematic",
+  "title": "Cinematic whoosh fast transition",
+  "source": "https://assets.mixkit.co/active_storage/sfx/1492/1492-preview.mp3",
+  "license": "Mixkit Sound Effects Free License",
+  "seconds": 1.33
+ },
+ {
+  "name": "whoosh_air",
+  "title": "Air woosh",
+  "source": "https://assets.mixkit.co/active_storage/sfx/1489/1489-preview.mp3",
+  "license": "Mixkit Sound Effects Free License",
+  "seconds": 2.24
+ },
+ {
+  "name": "sweep_small",
+  "title": "Fast small sweep transition",
+  "source": "https://assets.mixkit.co/active_storage/sfx/166/166-preview.mp3",
+  "license": "Mixkit Sound Effects Free License",
+  "seconds": 0.72
+ },
+ {
+  "name": "pop_whoosh",
+  "title": "Explainer video pops whoosh light pop",
+  "source": "https://assets.mixkit.co/active_storage/sfx/3005/3005-preview.mp3",
+  "license": "Mixkit Sound Effects Free License",
+  "seconds": 0.17
+ },
+ {
+  "name": "impact",
+  "title": "Cool impact movie trailer",
+  "source": "https://assets.mixkit.co/active_storage/sfx/2909/2909-preview.mp3",
+  "license": "Mixkit Sound Effects Free License",
+  "seconds": 5.95
+ },
+ {
+  "name": "pop_long",
+  "title": "Long pop",
+  "source": "https://assets.mixkit.co/active_storage/sfx/2358/2358-preview.mp3",
+  "license": "Mixkit Sound Effects Free License",
+  "seconds": 0.46
+ },
+ {
+  "name": "pop_hard",
+  "title": "Hard pop click",
+  "source": "https://assets.mixkit.co/active_storage/sfx/2364/2364-preview.mp3",
+  "license": "Mixkit Sound Effects Free License",
+  "seconds": 1.17
+ },
+ {
+  "name": "pop_bubble",
+  "title": "Bubble pop up alert notification",
+  "source": "https://assets.mixkit.co/active_storage/sfx/2357/2357-preview.mp3",
+  "license": "Mixkit Sound Effects Free License",
+  "seconds": 0.37
+ },
+ {
+  "name": "click_select",
+  "title": "Select click",
+  "source": "https://assets.mixkit.co/active_storage/sfx/1109/1109-preview.mp3",
+  "license": "Mixkit Sound Effects Free License",
+  "seconds": 1.1
+ },
+ {
+  "name": "typing",
+  "title": "Typing on a laptop keyboard",
+  "source": "https://assets.mixkit.co/active_storage/sfx/2531/2531-preview.mp3",
+  "license": "Mixkit Sound Effects Free License",
+  "seconds": 19.63
+ },
+ {
+  "name": "click_ui",
+  "title": "Cool interface click tone",
+  "source": "https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3",
+  "license": "Mixkit Sound Effects Free License",
+  "seconds": 0.2
+ },
+ {
+  "name": "game_coin",
+  "title": "Winning a coin, video game",
+  "source": "https://assets.mixkit.co/active_storage/sfx/2069/2069-preview.mp3",
+  "license": "Mixkit Sound Effects Free License",
+  "seconds": 1.02
+ },
+ {
+  "name": "game_levelup",
+  "title": "Game level completed",
+  "source": "https://assets.mixkit.co/active_storage/sfx/2059/2059-preview.mp3",
+  "license": "Mixkit Sound Effects Free License",
+  "seconds": 3.49
+ },
+ {
+  "name": "game_unlock",
+  "title": "Unlock game notification",
+  "source": "https://assets.mixkit.co/active_storage/sfx/253/253-preview.mp3",
+  "license": "Mixkit Sound Effects Free License",
+  "seconds": 1.39
+ },
+ {
+  "name": "game_bonus",
+  "title": "Winning an extra bonus",
+  "source": "https://assets.mixkit.co/active_storage/sfx/2060/2060-preview.mp3",
+  "license": "Mixkit Sound Effects Free License",
+  "seconds": 1.55
+ },
+ {
+  "name": "achievement_bell",
+  "title": "Achievement bell",
+  "source": "https://assets.mixkit.co/active_storage/sfx/600/600-preview.mp3",
+  "license": "Mixkit Sound Effects Free License",
+  "seconds": 2.4
+ },
+ {
+  "name": "achievement_bubbly",
+  "title": "Bubbly achievement tone",
+  "source": "https://assets.mixkit.co/active_storage/sfx/3193/3193-preview.mp3",
+  "license": "Mixkit Sound Effects Free License",
+  "seconds": 4.13
+ },
+ {
+  "name": "correct",
+  "title": "Correct answer tone",
+  "source": "https://assets.mixkit.co/active_storage/sfx/2870/2870-preview.mp3",
+  "license": "Mixkit Sound Effects Free License",
+  "seconds": 1.96
+ },
+ {
+  "name": "notify_positive",
+  "title": "Positive notification",
+  "source": "https://assets.mixkit.co/active_storage/sfx/951/951-preview.mp3",
+  "license": "Mixkit Sound Effects Free License",
+  "seconds": 2.75
+ }
+]

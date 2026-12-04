@@ -23,16 +23,23 @@ If this file and those two disagree, they win. Fix this file.
 ## 3. Audience
 
 - Broad: experts with valuable knowledge (consultants, coaches, professionals, teachers, creators). [confirmed]
-- First group to focus on: [to decide, see section 6]
+- First group to focus on: experienced professionals aged 30 to 50, highest priority 30 to 45 (established consultants, coaches, industry experts and educators, for example a bank manager), who want to become the voice of their field and earn from their knowledge over time. Senior experts 46 to 55 selectively. [confirmed by Joseph, 2026-11-21; ages updated 2026-12-01; see Story Bible section 10]
 - Their problem: they know their subject but cannot explain their value, stand out, or turn it into an offer. [playbook]
 
 ## 4. Offers
 
 Services are recommendations in the playbook. Nothing is priced. Posts must not mention prices or promise results.
 
-| Offer | Status |
-| --- | --- |
-| [to decide: which offers can be delivered today] | |
+Joseph's direction (2026-11-21): be known for one thing, brand strategy. Lead with brand strategy plus visual branding. Everything else is an upsell to existing clients, offered only when they need it or ask. Source: `voice-samples/transcripts/2026-11-21_session-06_q2-what-people-ask.txt`
+
+| Order | Offer | Role | Status |
+| --- | --- | --- | --- |
+| 1 | Brand strategy | What he wants to be known for | Lead offer [confirmed]. Proof to build: case studies |
+| 2 | Visual branding (identity, design) | Sold with strategy; what people know him for today | Lead offer [confirmed]. Proof: Eastgate, Lowandy, KM Live 2026 |
+| 3 | Online presence: website design, social media optimisation | Upsell once strategy and design are done | Can deliver today (Munar Energy site) [confirmed] |
+| 4 | AI and automation | Upsell once traffic grows | Still learning [confirmed]. Do not advertise yet |
+
+Transition: people know him for design today. Content should show strategy and design together, so people see "a strategist who can also design and run the brand". [confirmed]
 
 ## 5. Content
 
@@ -52,7 +59,7 @@ Older files in this workspace were written at different times and do not agree. 
 | 2 | Whose name is on the posts? | Personal LinkedIn under Joseph Digba, with KraitiveSon as the brand. | Post as Joseph Digba. Use KraitiveSon in the headline and banner. People follow people. | | |
 | 3 | Is Gavel Brands still active? | Profile says founder of Gavel Brands. KraitiveSon files never mention it. | Pick one for public content. Two brands split a small audience. | | |
 | 4 | Which content framework? | Content strategy (Nov 2026): 5 pillars, 40/25/20/10/5. Older content framework: 3 buckets, 60/30/10, daily posting. 100-day series: 6 pillars. | Use the Nov 2026 content strategy. Retire the other two. | | |
-| 5 | Which first audience group? | Playbook leaves it open: consultants, coaches, professionals or another group. | Pick the group you can reach this month through real contacts. | | |
+| 5 | Which first audience group? | Playbook leaves it open: consultants, coaches, professionals or another group. | Pick the group you can reach this month through real contacts. | Experienced professionals 30 to 50, highest priority 30 to 45: consultants, coaches, experts and educators (e.g. a bank manager) | 2026-11-21, ages 2026-12-01 |
 | 6 | Which colors and fonts? | Older files: navy, cyan, gold, Space Grotesk and Sora. Playbook: electric blue, vivid orange, warm ivory, ink navy, optional periwinkle; body font open. | Decide once, then update `brand-system-and-tools.md` so only one system exists. | The KS brand system in Figma: Midnight, Navy, Royal, Electric, Ember, Sky, Ivory, Slate; Alan Sans, Instrument Serif, JetBrains Mono. See `design-system/README.md`. | 19 Nov 2026 |
 | 7 | Which tagline? | Older: "Strategy. Design. Growth." and "I build brands that lead tomorrow." Playbook recommends "Turn your expertise into a brand people value and choose." | Playbook line. It says who it is for and what changes. | | |
 | 8 | Which email and link go on posts? | digbajoseph5@gmail.com or songraphix@gmail.com; linktr.ee/kraitiveson or kraitiveson.vercel.app | One of each. | | |

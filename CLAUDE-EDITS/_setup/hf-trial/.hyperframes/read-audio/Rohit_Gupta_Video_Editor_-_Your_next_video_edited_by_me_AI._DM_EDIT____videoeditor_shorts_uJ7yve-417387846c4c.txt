@@ -1,0 +1,5 @@
+../../Rohit_Gupta_Video_Editor_-_Your_next_video_edited_by_me_AI._DM_EDIT____videoeditor_shorts_uJ7yve.mp4 · 14.6 s · not separated
+
+
+! not separated into stems: quality local keeps audio on this machine; --quality best separates it through HeyGen
+! no transcript and no stems: voice and effects are not read, because the mix alone does not tell speech from music; run hyperframes transcribe ../../Rohit_Gupta_Video_Editor_-_Your_next_video_edited_by_me_AI._DM_EDIT____videoeditor_shorts_uJ7yve.mp4 and pass --transcript

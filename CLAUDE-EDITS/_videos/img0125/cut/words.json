@@ -1,0 +1,606 @@
+{
+ "language": "en",
+ "raw_text": " so you'll be hearing these words brand and branding what is the difference i'm coming to break it down to you right now a brand is not any physical thing brand is emotional brand is a feeling brand your brand is the reputation that you have the feeling that you get when people interact with you the feeling that people get when they interact with you their satisfaction Anything emotional that they feel about you, what they talk about you when you are not there, that is your brand. Branding is your physical appearance, how you show up, how people see you, how people recognize you. That is branding. So your brand is emotional. Branding is physical. Follow for more.",
+ "words": [
+  {
+   "word": "so",
+   "start": 0.293,
+   "end": 0.853
+  },
+  {
+   "word": "you'll",
+   "start": 0.853,
+   "end": 1.093
+  },
+  {
+   "word": "be",
+   "start": 1.093,
+   "end": 1.153
+  },
+  {
+   "word": "hearing",
+   "start": 1.153,
+   "end": 1.393
+  },
+  {
+   "word": "these",
+   "start": 1.393,
+   "end": 1.633
+  },
+  {
+   "word": "words",
+   "start": 1.633,
+   "end": 1.933
+  },
+  {
+   "word": "brand",
+   "start": 1.933,
+   "end": 2.513
+  },
+  {
+   "word": "and",
+   "start": 2.513,
+   "end": 3.146
+  },
+  {
+   "word": "branding",
+   "start": 3.146,
+   "end": 3.646
+  },
+  {
+   "word": "what",
+   "start": 3.646,
+   "end": 4.326
+  },
+  {
+   "word": "is",
+   "start": 4.326,
+   "end": 4.446
+  },
+  {
+   "word": "the",
+   "start": 4.446,
+   "end": 4.566
+  },
+  {
+   "word": "difference",
+   "start": 4.566,
+   "end": 4.906
+  },
+  {
+   "word": "i'm",
+   "start": 4.906,
+   "end": 5.493
+  },
+  {
+   "word": "coming",
+   "start": 5.493,
+   "end": 5.693
+  },
+  {
+   "word": "to",
+   "start": 5.693,
+   "end": 5.853
+  },
+  {
+   "word": "break",
+   "start": 5.853,
+   "end": 6.093
+  },
+  {
+   "word": "it",
+   "start": 6.093,
+   "end": 6.273
+  },
+  {
+   "word": "down",
+   "start": 6.273,
+   "end": 6.433
+  },
+  {
+   "word": "to",
+   "start": 6.433,
+   "end": 6.613
+  },
+  {
+   "word": "you",
+   "start": 6.613,
+   "end": 6.773
+  },
+  {
+   "word": "right",
+   "start": 6.773,
+   "end": 7.013
+  },
+  {
+   "word": "now",
+   "start": 7.013,
+   "end": 7.293
+  },
+  {
+   "word": "a",
+   "start": 7.293,
+   "end": 7.747
+  },
+  {
+   "word": "brand",
+   "start": 7.747,
+   "end": 8.067
+  },
+  {
+   "word": "is",
+   "start": 8.067,
+   "end": 8.927
+  },
+  {
+   "word": "not",
+   "start": 8.927,
+   "end": 9.207
+  },
+  {
+   "word": "any",
+   "start": 9.207,
+   "end": 9.487
+  },
+  {
+   "word": "physical",
+   "start": 9.487,
+   "end": 9.887
+  },
+  {
+   "word": "thing",
+   "start": 9.887,
+   "end": 10.227
+  },
+  {
+   "word": "brand",
+   "start": 10.227,
+   "end": 10.82
+  },
+  {
+   "word": "is",
+   "start": 10.82,
+   "end": 11.06
+  },
+  {
+   "word": "emotional",
+   "start": 11.06,
+   "end": 11.7
+  },
+  {
+   "word": "brand",
+   "start": 11.7,
+   "end": 12.2
+  },
+  {
+   "word": "is",
+   "start": 12.2,
+   "end": 12.52
+  },
+  {
+   "word": "a",
+   "start": 12.933,
+   "end": 13.1
+  },
+  {
+   "word": "feeling",
+   "start": 13.1,
+   "end": 13.46
+  },
+  {
+   "word": "brand",
+   "start": 13.46,
+   "end": 14.294
+  },
+  {
+   "word": "your",
+   "start": 14.294,
+   "end": 14.934
+  },
+  {
+   "word": "brand",
+   "start": 14.934,
+   "end": 15.174
+  },
+  {
+   "word": "is",
+   "start": 15.174,
+   "end": 15.374
+  },
+  {
+   "word": "the",
+   "start": 15.374,
+   "end": 15.514
+  },
+  {
+   "word": "reputation",
+   "start": 15.514,
+   "end": 16.194
+  },
+  {
+   "word": "that",
+   "start": 16.194,
+   "end": 16.734
+  },
+  {
+   "word": "you",
+   "start": 16.734,
+   "end": 16.854
+  },
+  {
+   "word": "have",
+   "start": 16.854,
+   "end": 17.134
+  },
+  {
+   "word": "the",
+   "start": 17.134,
+   "end": 17.593
+  },
+  {
+   "word": "feeling",
+   "start": 17.593,
+   "end": 17.913
+  },
+  {
+   "word": "that",
+   "start": 17.913,
+   "end": 18.093
+  },
+  {
+   "word": "you",
+   "start": 18.093,
+   "end": 18.233
+  },
+  {
+   "word": "get",
+   "start": 18.233,
+   "end": 18.413
+  },
+  {
+   "word": "when",
+   "start": 18.413,
+   "end": 18.613
+  },
+  {
+   "word": "people",
+   "start": 18.613,
+   "end": 18.853
+  },
+  {
+   "word": "interact",
+   "start": 18.853,
+   "end": 19.213
+  },
+  {
+   "word": "with",
+   "start": 19.213,
+   "end": 19.433
+  },
+  {
+   "word": "you",
+   "start": 19.433,
+   "end": 19.633
+  },
+  {
+   "word": "the",
+   "start": 19.633,
+   "end": 20.153
+  },
+  {
+   "word": "feeling",
+   "start": 20.153,
+   "end": 20.413
+  },
+  {
+   "word": "that",
+   "start": 20.413,
+   "end": 20.573
+  },
+  {
+   "word": "people",
+   "start": 20.573,
+   "end": 20.773
+  },
+  {
+   "word": "get",
+   "start": 20.773,
+   "end": 21.053
+  },
+  {
+   "word": "when",
+   "start": 21.053,
+   "end": 21.253
+  },
+  {
+   "word": "they",
+   "start": 21.253,
+   "end": 21.393
+  },
+  {
+   "word": "interact",
+   "start": 21.393,
+   "end": 21.733
+  },
+  {
+   "word": "with",
+   "start": 21.733,
+   "end": 21.933
+  },
+  {
+   "word": "you",
+   "start": 21.933,
+   "end": 22.233
+  },
+  {
+   "word": "their",
+   "start": 22.233,
+   "end": 22.746
+  },
+  {
+   "word": "satisfaction",
+   "start": 22.746,
+   "end": 23.386
+  },
+  {
+   "word": "Anything",
+   "start": 24.44,
+   "end": 24.96
+  },
+  {
+   "word": "emotional",
+   "start": 24.96,
+   "end": 25.48
+  },
+  {
+   "word": "that",
+   "start": 25.48,
+   "end": 26.053
+  },
+  {
+   "word": "they",
+   "start": 26.053,
+   "end": 26.193
+  },
+  {
+   "word": "feel",
+   "start": 26.193,
+   "end": 26.413
+  },
+  {
+   "word": "about",
+   "start": 26.413,
+   "end": 26.653
+  },
+  {
+   "word": "you,",
+   "start": 26.653,
+   "end": 26.833
+  },
+  {
+   "word": "what",
+   "start": 26.853,
+   "end": 26.933
+  },
+  {
+   "word": "they",
+   "start": 26.933,
+   "end": 27.053
+  },
+  {
+   "word": "talk",
+   "start": 27.053,
+   "end": 27.253
+  },
+  {
+   "word": "about",
+   "start": 27.253,
+   "end": 27.453
+  },
+  {
+   "word": "you",
+   "start": 27.453,
+   "end": 27.633
+  },
+  {
+   "word": "when",
+   "start": 27.633,
+   "end": 27.813
+  },
+  {
+   "word": "you",
+   "start": 27.813,
+   "end": 27.893
+  },
+  {
+   "word": "are",
+   "start": 27.893,
+   "end": 28.013
+  },
+  {
+   "word": "not",
+   "start": 28.013,
+   "end": 28.253
+  },
+  {
+   "word": "there,",
+   "start": 28.253,
+   "end": 29.026
+  },
+  {
+   "word": "that",
+   "start": 29.433,
+   "end": 29.613
+  },
+  {
+   "word": "is",
+   "start": 29.613,
+   "end": 29.773
+  },
+  {
+   "word": "your",
+   "start": 29.773,
+   "end": 29.933
+  },
+  {
+   "word": "brand.",
+   "start": 29.933,
+   "end": 30.193
+  },
+  {
+   "word": "Branding",
+   "start": 30.973,
+   "end": 31.493
+  },
+  {
+   "word": "is",
+   "start": 31.493,
+   "end": 31.713
+  },
+  {
+   "word": "your",
+   "start": 31.713,
+   "end": 31.873
+  },
+  {
+   "word": "physical",
+   "start": 31.873,
+   "end": 32.313
+  },
+  {
+   "word": "appearance,",
+   "start": 32.313,
+   "end": 33.413
+  },
+  {
+   "word": "how",
+   "start": 33.773,
+   "end": 34.013
+  },
+  {
+   "word": "you",
+   "start": 34.013,
+   "end": 34.173
+  },
+  {
+   "word": "show",
+   "start": 34.173,
+   "end": 34.413
+  },
+  {
+   "word": "up,",
+   "start": 34.413,
+   "end": 34.613
+  },
+  {
+   "word": "how",
+   "start": 34.753,
+   "end": 34.853
+  },
+  {
+   "word": "people",
+   "start": 34.853,
+   "end": 35.093
+  },
+  {
+   "word": "see",
+   "start": 35.093,
+   "end": 35.433
+  },
+  {
+   "word": "you,",
+   "start": 35.433,
+   "end": 35.613
+  },
+  {
+   "word": "how",
+   "start": 35.753,
+   "end": 35.873
+  },
+  {
+   "word": "people",
+   "start": 35.873,
+   "end": 36.073
+  },
+  {
+   "word": "recognize",
+   "start": 36.073,
+   "end": 36.513
+  },
+  {
+   "word": "you.",
+   "start": 36.513,
+   "end": 36.893
+  },
+  {
+   "word": "That",
+   "start": 37.133,
+   "end": 37.286
+  },
+  {
+   "word": "is",
+   "start": 37.286,
+   "end": 37.486
+  },
+  {
+   "word": "branding.",
+   "start": 37.486,
+   "end": 38.046
+  },
+  {
+   "word": "So",
+   "start": 38.426,
+   "end": 38.946
+  },
+  {
+   "word": "your",
+   "start": 38.946,
+   "end": 39.466
+  },
+  {
+   "word": "brand",
+   "start": 39.466,
+   "end": 39.806
+  },
+  {
+   "word": "is",
+   "start": 39.806,
+   "end": 40.106
+  },
+  {
+   "word": "emotional.",
+   "start": 40.106,
+   "end": 40.706
+  },
+  {
+   "word": "Branding",
+   "start": 41.106,
+   "end": 41.626
+  },
+  {
+   "word": "is",
+   "start": 41.626,
+   "end": 41.986
+  },
+  {
+   "word": "physical.",
+   "start": 41.986,
+   "end": 42.546
+  },
+  {
+   "word": "Follow",
+   "start": 42.867,
+   "end": 43.094
+  },
+  {
+   "word": "for",
+   "start": 43.094,
+   "end": 43.254
+  },
+  {
+   "word": "more.",
+   "start": 43.254,
+   "end": 43.514
+  }
+ ]
+}

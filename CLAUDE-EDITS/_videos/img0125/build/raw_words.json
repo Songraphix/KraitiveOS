@@ -1,0 +1,778 @@
+{
+ "language": "en",
+ "text": " so you'll be hearing these words brand and branding what is the difference i'm coming to break it down to you right now a brand is not any physical thing brand is emotional brand is a feeling brand your brand is the reputation that you have the feeling that you get when people interact with you the feeling that people get when they interact with you their satisfaction Anything emotional that they feel about you, what they talk about you when you are not there, that is your brand. Branding is your physical appearance, how you show up, how people see you, how people recognize you. That is branding. So your brand is emotional. Branding is physical. Follow for more.",
+ "segments": [
+  {
+   "start": 0.6600000000000013,
+   "end": 7.16,
+   "text": " so you'll be hearing these words brand and branding what is the difference i'm coming"
+  },
+  {
+   "start": 7.16,
+   "end": 15.92,
+   "text": " to break it down to you right now a brand is not any physical thing brand is emotional brand is"
+  },
+  {
+   "start": 16.56,
+   "end": 22.68,
+   "text": " a feeling brand your brand is the reputation that you have the feeling that you get when"
+  },
+  {
+   "start": 22.68,
+   "end": 27.92,
+   "text": " people interact with you the feeling that people get when they interact with you their satisfaction"
+  },
+  {
+   "start": 30.239999999999995,
+   "end": 37.16,
+   "text": " Anything emotional that they feel about you, what they talk about you when you are not there, that is your brand."
+  },
+  {
+   "start": 38.53999999999999,
+   "end": 44.96,
+   "text": " Branding is your physical appearance, how you show up, how people see you, how people recognize you."
+  },
+  {
+   "start": 45.26,
+   "end": 46.48,
+   "text": " That is branding."
+  },
+  {
+   "start": 47.459999999999994,
+   "end": 49.74,
+   "text": " So your brand is emotional."
+  },
+  {
+   "start": 50.14,
+   "end": 51.58,
+   "text": " Branding is physical."
+  },
+  {
+   "start": 52.4,
+   "end": 53.28,
+   "text": " Follow for more."
+  }
+ ],
+ "words": [
+  {
+   "word": "so",
+   "start": 0.66,
+   "end": 1.22,
+   "prob": 0.27
+  },
+  {
+   "word": "you'll",
+   "start": 1.22,
+   "end": 1.46,
+   "prob": 0.61
+  },
+  {
+   "word": "be",
+   "start": 1.46,
+   "end": 1.52,
+   "prob": 0.96
+  },
+  {
+   "word": "hearing",
+   "start": 1.52,
+   "end": 1.76,
+   "prob": 0.98
+  },
+  {
+   "word": "these",
+   "start": 1.76,
+   "end": 2.0,
+   "prob": 0.94
+  },
+  {
+   "word": "words",
+   "start": 2.0,
+   "end": 2.3,
+   "prob": 0.98
+  },
+  {
+   "word": "brand",
+   "start": 2.3,
+   "end": 2.88,
+   "prob": 0.88
+  },
+  {
+   "word": "and",
+   "start": 2.88,
+   "end": 3.78,
+   "prob": 1.0
+  },
+  {
+   "word": "branding",
+   "start": 3.78,
+   "end": 4.28,
+   "prob": 1.0
+  },
+  {
+   "word": "what",
+   "start": 4.28,
+   "end": 5.26,
+   "prob": 0.96
+  },
+  {
+   "word": "is",
+   "start": 5.26,
+   "end": 5.38,
+   "prob": 1.0
+  },
+  {
+   "word": "the",
+   "start": 5.38,
+   "end": 5.5,
+   "prob": 1.0
+  },
+  {
+   "word": "difference",
+   "start": 5.5,
+   "end": 5.84,
+   "prob": 1.0
+  },
+  {
+   "word": "i'm",
+   "start": 5.84,
+   "end": 6.96,
+   "prob": 0.94
+  },
+  {
+   "word": "coming",
+   "start": 6.96,
+   "end": 7.16,
+   "prob": 0.87
+  },
+  {
+   "word": "to",
+   "start": 7.16,
+   "end": 7.32,
+   "prob": 1.0
+  },
+  {
+   "word": "break",
+   "start": 7.32,
+   "end": 7.56,
+   "prob": 1.0
+  },
+  {
+   "word": "it",
+   "start": 7.56,
+   "end": 7.74,
+   "prob": 1.0
+  },
+  {
+   "word": "down",
+   "start": 7.74,
+   "end": 7.9,
+   "prob": 1.0
+  },
+  {
+   "word": "to",
+   "start": 7.9,
+   "end": 8.08,
+   "prob": 1.0
+  },
+  {
+   "word": "you",
+   "start": 8.08,
+   "end": 8.24,
+   "prob": 1.0
+  },
+  {
+   "word": "right",
+   "start": 8.24,
+   "end": 8.48,
+   "prob": 1.0
+  },
+  {
+   "word": "now",
+   "start": 8.48,
+   "end": 8.76,
+   "prob": 1.0
+  },
+  {
+   "word": "a",
+   "start": 8.76,
+   "end": 9.58,
+   "prob": 0.99
+  },
+  {
+   "word": "brand",
+   "start": 9.58,
+   "end": 9.9,
+   "prob": 1.0
+  },
+  {
+   "word": "is",
+   "start": 9.9,
+   "end": 11.46,
+   "prob": 0.94
+  },
+  {
+   "word": "not",
+   "start": 11.46,
+   "end": 11.74,
+   "prob": 1.0
+  },
+  {
+   "word": "any",
+   "start": 11.74,
+   "end": 12.02,
+   "prob": 1.0
+  },
+  {
+   "word": "physical",
+   "start": 12.02,
+   "end": 12.42,
+   "prob": 1.0
+  },
+  {
+   "word": "thing",
+   "start": 12.42,
+   "end": 12.76,
+   "prob": 1.0
+  },
+  {
+   "word": "brand",
+   "start": 12.76,
+   "end": 14.12,
+   "prob": 0.99
+  },
+  {
+   "word": "is",
+   "start": 14.12,
+   "end": 14.36,
+   "prob": 1.0
+  },
+  {
+   "word": "emotional",
+   "start": 14.36,
+   "end": 15.0,
+   "prob": 1.0
+  },
+  {
+   "word": "brand",
+   "start": 15.0,
+   "end": 15.6,
+   "prob": 0.98
+  },
+  {
+   "word": "is",
+   "start": 15.6,
+   "end": 15.92,
+   "prob": 0.99
+  },
+  {
+   "word": "a",
+   "start": 16.52,
+   "end": 16.8,
+   "prob": 0.98
+  },
+  {
+   "word": "feeling",
+   "start": 16.8,
+   "end": 17.16,
+   "prob": 0.99
+  },
+  {
+   "word": "brand",
+   "start": 17.16,
+   "end": 18.06,
+   "prob": 0.98
+  },
+  {
+   "word": "your",
+   "start": 18.06,
+   "end": 18.7,
+   "prob": 1.0
+  },
+  {
+   "word": "brand",
+   "start": 18.7,
+   "end": 18.94,
+   "prob": 1.0
+  },
+  {
+   "word": "is",
+   "start": 18.94,
+   "end": 19.14,
+   "prob": 1.0
+  },
+  {
+   "word": "the",
+   "start": 19.14,
+   "end": 19.28,
+   "prob": 0.99
+  },
+  {
+   "word": "reputation",
+   "start": 19.28,
+   "end": 19.96,
+   "prob": 1.0
+  },
+  {
+   "word": "that",
+   "start": 19.96,
+   "end": 20.5,
+   "prob": 1.0
+  },
+  {
+   "word": "you",
+   "start": 20.5,
+   "end": 20.62,
+   "prob": 1.0
+  },
+  {
+   "word": "have",
+   "start": 20.62,
+   "end": 20.9,
+   "prob": 1.0
+  },
+  {
+   "word": "the",
+   "start": 20.9,
+   "end": 21.66,
+   "prob": 1.0
+  },
+  {
+   "word": "feeling",
+   "start": 21.66,
+   "end": 21.98,
+   "prob": 1.0
+  },
+  {
+   "word": "that",
+   "start": 21.98,
+   "end": 22.16,
+   "prob": 1.0
+  },
+  {
+   "word": "you",
+   "start": 22.16,
+   "end": 22.3,
+   "prob": 0.99
+  },
+  {
+   "word": "get",
+   "start": 22.3,
+   "end": 22.48,
+   "prob": 0.99
+  },
+  {
+   "word": "when",
+   "start": 22.48,
+   "end": 22.68,
+   "prob": 1.0
+  },
+  {
+   "word": "people",
+   "start": 22.68,
+   "end": 22.92,
+   "prob": 1.0
+  },
+  {
+   "word": "interact",
+   "start": 22.92,
+   "end": 23.28,
+   "prob": 1.0
+  },
+  {
+   "word": "with",
+   "start": 23.28,
+   "end": 23.5,
+   "prob": 1.0
+  },
+  {
+   "word": "you",
+   "start": 23.5,
+   "end": 23.7,
+   "prob": 1.0
+  },
+  {
+   "word": "the",
+   "start": 23.7,
+   "end": 24.42,
+   "prob": 1.0
+  },
+  {
+   "word": "feeling",
+   "start": 24.42,
+   "end": 24.68,
+   "prob": 1.0
+  },
+  {
+   "word": "that",
+   "start": 24.68,
+   "end": 24.84,
+   "prob": 1.0
+  },
+  {
+   "word": "people",
+   "start": 24.84,
+   "end": 25.04,
+   "prob": 1.0
+  },
+  {
+   "word": "get",
+   "start": 25.04,
+   "end": 25.32,
+   "prob": 1.0
+  },
+  {
+   "word": "when",
+   "start": 25.32,
+   "end": 25.52,
+   "prob": 1.0
+  },
+  {
+   "word": "they",
+   "start": 25.52,
+   "end": 25.66,
+   "prob": 0.99
+  },
+  {
+   "word": "interact",
+   "start": 25.66,
+   "end": 26.0,
+   "prob": 1.0
+  },
+  {
+   "word": "with",
+   "start": 26.0,
+   "end": 26.2,
+   "prob": 1.0
+  },
+  {
+   "word": "you",
+   "start": 26.2,
+   "end": 26.5,
+   "prob": 1.0
+  },
+  {
+   "word": "their",
+   "start": 26.5,
+   "end": 27.28,
+   "prob": 0.97
+  },
+  {
+   "word": "satisfaction",
+   "start": 27.28,
+   "end": 27.92,
+   "prob": 1.0
+  },
+  {
+   "word": "Anything",
+   "start": 30.24,
+   "end": 30.76,
+   "prob": 0.57
+  },
+  {
+   "word": "emotional",
+   "start": 30.76,
+   "end": 31.28,
+   "prob": 0.97
+  },
+  {
+   "word": "that",
+   "start": 31.28,
+   "end": 32.42,
+   "prob": 0.82
+  },
+  {
+   "word": "they",
+   "start": 32.42,
+   "end": 32.56,
+   "prob": 0.91
+  },
+  {
+   "word": "feel",
+   "start": 32.56,
+   "end": 32.78,
+   "prob": 0.99
+  },
+  {
+   "word": "about",
+   "start": 32.78,
+   "end": 33.02,
+   "prob": 0.99
+  },
+  {
+   "word": "you,",
+   "start": 33.02,
+   "end": 33.2,
+   "prob": 0.88
+  },
+  {
+   "word": "what",
+   "start": 33.22,
+   "end": 33.3,
+   "prob": 0.93
+  },
+  {
+   "word": "they",
+   "start": 33.3,
+   "end": 33.42,
+   "prob": 1.0
+  },
+  {
+   "word": "talk",
+   "start": 33.42,
+   "end": 33.62,
+   "prob": 0.99
+  },
+  {
+   "word": "about",
+   "start": 33.62,
+   "end": 33.82,
+   "prob": 1.0
+  },
+  {
+   "word": "you",
+   "start": 33.82,
+   "end": 34.0,
+   "prob": 0.98
+  },
+  {
+   "word": "when",
+   "start": 34.0,
+   "end": 34.18,
+   "prob": 0.84
+  },
+  {
+   "word": "you",
+   "start": 34.18,
+   "end": 34.26,
+   "prob": 1.0
+  },
+  {
+   "word": "are",
+   "start": 34.26,
+   "end": 34.38,
+   "prob": 0.97
+  },
+  {
+   "word": "not",
+   "start": 34.38,
+   "end": 34.62,
+   "prob": 1.0
+  },
+  {
+   "word": "there,",
+   "start": 34.62,
+   "end": 35.56,
+   "prob": 0.99
+  },
+  {
+   "word": "that",
+   "start": 36.4,
+   "end": 36.58,
+   "prob": 1.0
+  },
+  {
+   "word": "is",
+   "start": 36.58,
+   "end": 36.74,
+   "prob": 1.0
+  },
+  {
+   "word": "your",
+   "start": 36.74,
+   "end": 36.9,
+   "prob": 1.0
+  },
+  {
+   "word": "brand.",
+   "start": 36.9,
+   "end": 37.16,
+   "prob": 0.95
+  },
+  {
+   "word": "Branding",
+   "start": 38.54,
+   "end": 39.06,
+   "prob": 1.0
+  },
+  {
+   "word": "is",
+   "start": 39.06,
+   "end": 39.58,
+   "prob": 1.0
+  },
+  {
+   "word": "your",
+   "start": 39.58,
+   "end": 39.74,
+   "prob": 0.99
+  },
+  {
+   "word": "physical",
+   "start": 39.74,
+   "end": 40.18,
+   "prob": 1.0
+  },
+  {
+   "word": "appearance,",
+   "start": 40.18,
+   "end": 41.28,
+   "prob": 1.0
+  },
+  {
+   "word": "how",
+   "start": 41.64,
+   "end": 42.08,
+   "prob": 1.0
+  },
+  {
+   "word": "you",
+   "start": 42.08,
+   "end": 42.24,
+   "prob": 1.0
+  },
+  {
+   "word": "show",
+   "start": 42.24,
+   "end": 42.48,
+   "prob": 1.0
+  },
+  {
+   "word": "up,",
+   "start": 42.48,
+   "end": 42.68,
+   "prob": 1.0
+  },
+  {
+   "word": "how",
+   "start": 42.82,
+   "end": 42.92,
+   "prob": 1.0
+  },
+  {
+   "word": "people",
+   "start": 42.92,
+   "end": 43.16,
+   "prob": 1.0
+  },
+  {
+   "word": "see",
+   "start": 43.16,
+   "end": 43.5,
+   "prob": 1.0
+  },
+  {
+   "word": "you,",
+   "start": 43.5,
+   "end": 43.68,
+   "prob": 1.0
+  },
+  {
+   "word": "how",
+   "start": 43.82,
+   "end": 43.94,
+   "prob": 1.0
+  },
+  {
+   "word": "people",
+   "start": 43.94,
+   "end": 44.14,
+   "prob": 1.0
+  },
+  {
+   "word": "recognize",
+   "start": 44.14,
+   "end": 44.58,
+   "prob": 0.97
+  },
+  {
+   "word": "you.",
+   "start": 44.58,
+   "end": 44.96,
+   "prob": 1.0
+  },
+  {
+   "word": "That",
+   "start": 45.26,
+   "end": 45.72,
+   "prob": 1.0
+  },
+  {
+   "word": "is",
+   "start": 45.72,
+   "end": 45.92,
+   "prob": 1.0
+  },
+  {
+   "word": "branding.",
+   "start": 45.92,
+   "end": 46.48,
+   "prob": 1.0
+  },
+  {
+   "word": "So",
+   "start": 47.46,
+   "end": 47.98,
+   "prob": 0.92
+  },
+  {
+   "word": "your",
+   "start": 47.98,
+   "end": 48.5,
+   "prob": 0.73
+  },
+  {
+   "word": "brand",
+   "start": 48.5,
+   "end": 48.84,
+   "prob": 1.0
+  },
+  {
+   "word": "is",
+   "start": 48.84,
+   "end": 49.14,
+   "prob": 1.0
+  },
+  {
+   "word": "emotional.",
+   "start": 49.14,
+   "end": 49.74,
+   "prob": 1.0
+  },
+  {
+   "word": "Branding",
+   "start": 50.14,
+   "end": 50.66,
+   "prob": 1.0
+  },
+  {
+   "word": "is",
+   "start": 50.66,
+   "end": 51.02,
+   "prob": 1.0
+  },
+  {
+   "word": "physical.",
+   "start": 51.02,
+   "end": 51.58,
+   "prob": 1.0
+  },
+  {
+   "word": "Follow",
+   "start": 52.4,
+   "end": 52.86,
+   "prob": 0.96
+  },
+  {
+   "word": "for",
+   "start": 52.86,
+   "end": 53.02,
+   "prob": 0.96
+  },
+  {
+   "word": "more.",
+   "start": 53.02,
+   "end": 53.28,
+   "prob": 0.99
+  }
+ ]
+}

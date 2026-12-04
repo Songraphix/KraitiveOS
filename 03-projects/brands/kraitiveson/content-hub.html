@@ -1,0 +1,1252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KraitiveSon Content</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alan+Sans:wght@400;600;700&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --midnight:#0F111D; --navy:#171C2A; --royal:#0F45DA; --electric:#0176FD; --ember:#ED6C25;
+  --sky:#CDE4FF; --ivory:#F6F2EA; --slate:#627182; --sand:#E9E2D4; --mist:#E6F1FF;
+  --bg:var(--ivory); --surface:#fff; --text:var(--midnight); --muted:var(--slate); --line:var(--sand);
+  --accent:var(--royal); --code-bg:#FBF9F5;
+  --sans:"Alan Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif:"Instrument Serif", Georgia, serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg:var(--midnight); --surface:var(--navy); --text:#EEF0F5; --muted:#8D9AAB; --line:#262C3D; --accent:#4A97FE; --code-bg:#12172A; }
+}
+* { box-sizing:border-box; }
+html, body { margin:0; background:var(--bg); color:var(--text); font-family:var(--sans); font-size:16px; line-height:1.55; }
+a { color:var(--accent); }
+.layout { display:grid; grid-template-columns:260px 1fr; min-height:100vh; }
+nav { position:sticky; top:0; height:100vh; overflow-y:auto; padding:28px 18px; border-right:1px solid var(--line); background:var(--surface); }
+.brand { font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:4px; }
+.brand-title { font-family:var(--serif); font-style:italic; font-size:28px; color:var(--ember); margin:0 0 22px; line-height:1.1; }
+nav a { display:block; padding:9px 12px; border-radius:8px; color:var(--text); text-decoration:none; font-size:14.5px; margin-bottom:2px; }
+nav a:hover { background:var(--mist); }
+@media (prefers-color-scheme: dark) { nav a:hover { background:#262C3D; } }
+nav a.active { background:var(--accent); color:#fff; }
+.navday { display:block; font-family:var(--mono); font-size:11px; opacity:.7; }
+.built { font-family:var(--mono); font-size:11px; color:var(--muted); margin-top:20px; }
+main { padding:40px 48px 80px; max-width:1040px; width:100%; }
+section { display:none; }
+section.show { display:block; }
+.sec-head { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-bottom:8px; }
+h1 { font-size:34px; line-height:1.15; margin:0; letter-spacing:-.01em; }
+h2 { font-size:22px; margin:40px 0 12px; padding-top:20px; border-top:1px solid var(--line); }
+h3 { font-size:17px; margin:28px 0 10px; }
+p.meta-line { font-family:var(--mono); font-size:13px; color:var(--muted); }
+code { font-family:var(--mono); font-size:.88em; background:var(--code-bg); padding:1px 5px; border-radius:4px; }
+.chip { display:inline-block; font-family:var(--mono); font-size:11.5px; padding:3px 9px; border-radius:999px; white-space:nowrap; }
+.chip.status { background:var(--ember); color:#fff; }
+.chip.carousel { background:var(--sky); color:var(--royal); }
+.chip.ok { background:#DDF3E4; color:#1D6B3A; }
+.chip.done { background:#1D6B3A; color:#fff; }
+.tablewrap { overflow-x:auto; margin:12px 0 20px; border:1px solid var(--line); border-radius:12px; background:var(--surface); }
+table { border-collapse:collapse; width:100%; font-size:14.5px; }
+th { text-align:left; font-family:var(--mono); font-size:11.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); padding:10px 12px; border-bottom:1px solid var(--line); }
+td { padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+tr:last-child td { border-bottom:none; }
+td[data-col="date"] { white-space:nowrap; font-family:var(--mono); font-size:13px; }
+.daylink { display:inline-block; min-width:28px; text-align:center; background:var(--accent); color:#fff; border-radius:6px; padding:1px 6px; text-decoration:none; font-weight:600; }
+ul, ol { padding-left:22px; }
+li { margin:5px 0; }
+.tick { display:inline-block; width:16px; height:16px; border:1.5px solid var(--muted); border-radius:4px; margin-right:8px; vertical-align:-3px; text-align:center; font-size:11px; line-height:13px; }
+/* copy boxes */
+.copybox { border:1px solid var(--line); border-radius:12px; background:var(--surface); margin:14px 0 22px; overflow:hidden; }
+.copybox-head { display:flex; align-items:center; gap:10px; padding:10px 14px; border-bottom:1px solid var(--line); background:var(--code-bg); }
+.copybox-head .label { font-weight:600; font-size:14px; flex:1; }
+.copybox-head .meta { font-family:var(--mono); font-size:11.5px; color:var(--muted); }
+pre.copytext { margin:0; padding:18px 20px; white-space:pre-wrap; word-wrap:break-word; font-family:var(--sans); font-size:15.5px; line-height:1.6; }
+button.copy { font-family:var(--mono); font-size:12px; border:none; background:var(--accent); color:#fff; padding:6px 12px; border-radius:7px; cursor:pointer; }
+button.copy:hover { filter:brightness(1.1); }
+button.copy.done { background:#1D6B3A; }
+button.copy.small { padding:4px 9px; font-size:11px; }
+/* reel steps */
+.steps { display:grid; gap:10px; margin:14px 0 20px; }
+.step { background:var(--surface); border:1px solid var(--line); border-left:4px solid var(--ember); border-radius:10px; padding:14px 16px; }
+.step-head { display:flex; justify-content:space-between; gap:10px; margin-bottom:6px; }
+.time { font-family:var(--mono); font-size:12px; color:var(--muted); white-space:nowrap; }
+.say { margin:0 0 8px; font-size:15.5px; }
+.board { font-size:14px; color:var(--muted); background:var(--code-bg); border-radius:7px; padding:7px 10px; }
+.board span { font-family:var(--mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.06em; margin-right:8px; color:var(--ember); }
+/* carousel */
+.slides-bar { margin:10px 0; }
+.slides { display:grid; grid-template-columns:repeat(auto-fill, minmax(190px, 1fr)); gap:12px; margin-bottom:22px; }
+.slide { position:relative; aspect-ratio:4/5; background:var(--navy); color:var(--ivory); border-radius:12px; padding:18px 16px 44px; display:flex; flex-direction:column; justify-content:center; }
+.slide:first-child { background:var(--royal); }
+.slide p { margin:0; font-size:15px; line-height:1.4; }
+.slide .num { position:absolute; top:12px; left:14px; font-family:var(--mono); font-size:11px; color:var(--ember); }
+.slide button { position:absolute; bottom:12px; right:12px; background:rgba(255,255,255,.14); }
+.slide strong { color:var(--sky); }
+/* mobile */
+@media (max-width: 820px) {
+  .layout { grid-template-columns:1fr; }
+  nav { position:sticky; top:0; z-index:5; height:auto; display:flex; gap:6px; overflow-x:auto; padding:10px 16px; border-right:none; border-bottom:1px solid var(--line); }
+  .brand, .brand-title, .built { display:none; }
+  nav a { white-space:nowrap; margin:0; }
+  .navday { display:inline; margin-right:6px; }
+  main { padding:24px 16px 60px; }
+  h1 { font-size:27px; }
+}
+@media print { nav { display:none; } .layout { display:block; } section { display:block !important; page-break-after:always; } button { display:none; } }
+</style>
+</head>
+<body>
+<div class="layout">
+<nav>
+<div class="brand">KraitiveSon</div>
+<p class="brand-title">Content</p>
+<a href="#calendar">Calendar</a>
+<a href="#day-01"><span class="navday">Day 1</span>Welcome</a>
+<a href="#day-02"><span class="navday">Day 2</span>The first brands were burned on</a>
+<a href="#day-03"><span class="navday">Day 3</span>When a mark became a promise</a>
+<a href="#day-04"><span class="navday">Day 4</span>How strangers learned to trust products</a>
+<a href="#day-05"><span class="navday">Day 5</span>When brands started selling feelings</a>
+<a href="#day-06"><span class="navday">Day 6</span>How personal brands began</a>
+<a href="#day-07"><span class="navday">Day 7</span>AI can make your logo. Where branding goes next</a>
+<a href="#day-08"><span class="navday">Day 8</span>A logo plus 3 colours is not a brand</a>
+<a href="#day-09"><span class="navday">Day 9</span>Brand vs branding</a>
+<a href="#day-10"><span class="navday">Day 10</span>Branding in Ghana: what we get wrong</a>
+<a href="#day-11"><span class="navday">Day 11</span>Your brand is a house</a>
+<a href="#day-12"><span class="navday">Day 12</span>&quot;18 to 35&quot; is not an audience</a>
+<a href="#day-13"><span class="navday">Day 13</span>What do people already ask you for?</a>
+<a href="#day-14"><span class="navday">Day 14</span>What makes you different</a>
+<a href="#day-15"><span class="navday">Day 15</span>Go deep before you go wide</a>
+<a href="#day-16"><span class="navday">Day 16</span>Say what you do in one sentence</a>
+<a href="#day-17"><span class="navday">Day 17</span>Your profile is your shop front</a>
+<a href="#day-18"><span class="navday">Day 18</span>Make them leave smiling</a>
+<a href="#day-19"><span class="navday">Day 19</span>Choose 3 pillars</a>
+<a href="#day-20"><span class="navday">Day 20</span>From knowledge to income, over time</a>
+<a href="#day-21"><span class="navday">Day 21</span>Your Brand Foundation Workbook</a>
+<div class="built">Built 04 Dec 2026</div>
+</nav>
+<main>
+<section id="calendar" data-nav="Calendar"><header class="sec-head"><h1>KraitiveSon Content Calendar</h1></header><p class="meta-line">Version 2026-12-01. Covers 23 November 2026 to 30 January 2027. On 1 Dec the series start moved from Tue 1 Dec to Mon 7 Dec (Week 1 wasn't approved or recorded in time), so every series date moved 6 days. Built from <code>content-engine.md</code> and <code>series-brand-from-the-ground-up.md</code>. If this file and those two disagree on dates, fix this file.</p>
+<p>Drafts for each lesson live in <code>series-1-brand-foundation/day-XX.md</code>.</p>
+<p>To read it all as a web page, open <code>content-hub.html</code>. It's rebuilt from these files with <code>python3 tools/build_content_html.py</code> every time a draft or this calendar changes.</p>
+<p>For each recording day, print a one-page cue sheet: <code>python3 03-projects/brands/kraitiveson/tools/build_recording_sheet.py 8 14</code> from the KraitiveOS folder (any day range). It writes <code>series-1-brand-foundation/recording-sheet-days-XX-YY.html</code>.</p>
+<h2>How each day works</h2>
+<div class="tablewrap"><table><thead><tr><th>Format</th><th>Where it goes</th><th>How it's made</th></tr></thead><tbody><tr><td data-col="format">Reel (60 to 90 s)</td><td data-col="where it goes">TikTok, Instagram Reels, Facebook Reels</td><td data-col="how it&#x27;s made">Joseph reads the script guide, then says it in his own words at the whiteboard</td></tr><tr><td data-col="format">Carousel (carousel days only)</td><td data-col="where it goes">Instagram feed, TikTok photo mode, LinkedIn (as a PDF document)</td><td data-col="how it&#x27;s made">Slide copy written here, designed in the KS design system</td></tr><tr><td data-col="format">Text post</td><td data-col="where it goes">Facebook every day. LinkedIn on days with no carousel</td><td data-col="how it&#x27;s made">Written with the personal brand vault and linted</td></tr></tbody></table></div>
+<p>One LinkedIn post a day, not two. On carousel days the carousel goes to LinkedIn with a short caption, and the full text post goes to Facebook.</p>
+<p>Post times: pick one slot and keep it for the whole series so people know when to expect you. Starting point to test: text post or carousel in the morning, reel in the evening. Change it after two weeks if your own numbers say so.</p>
+<h2>Production: 23 November to 1 December</h2>
+<div class="tablewrap"><table><thead><tr><th>Date</th><th>What gets done</th><th>Who</th></tr></thead><tbody><tr><td data-col="date">Mon 23 Nov</td><td data-col="what gets done">Calendar and HTML page. Days 1 to 7 drafted, Days 2 to 6 fact-checked</td><td data-col="who">Done</td></tr><tr><td data-col="date">Tue 24 Nov</td><td data-col="what gets done">Draft Days 8 to 14. Joseph reviews Days 1 to 7</td><td data-col="who">Claude, Joseph</td></tr><tr><td data-col="date">Wed 25 Nov</td><td data-col="what gets done">Draft Days 15 to 21</td><td data-col="who">Claude</td></tr><tr><td data-col="date">Thu 26 Nov</td><td data-col="what gets done">Revisions from Joseph's notes</td><td data-col="who">Claude</td></tr><tr><td data-col="date">Fri 27 Nov</td><td data-col="what gets done">Joseph reviews and approves Days 1 to 7. Ask Emmanuel about Day 1</td><td data-col="who">Joseph</td></tr><tr><td data-col="date">Sat 28 Nov</td><td data-col="what gets done"><strong>Record Days 1 to 7.</strong> Design carousels for Days 2, 3, 4, 6 and the series cover</td><td data-col="who">Joseph</td></tr><tr><td data-col="date">Sun 29 Nov</td><td data-col="what gets done">Edit reels for Days 1 to 7. Approve Days 8 to 21</td><td data-col="who">Joseph</td></tr><tr><td data-col="date">Mon 30 Nov</td><td data-col="what gets done"><strong>Go or no-go.</strong> All 21 approved and Days 1 to 7 recorded? If yes, start Tue 1 Dec. If no, start Mon 7 Dec and shift every date by 6 days</td><td data-col="who">Result: no-go. Start moved to Mon 7 Dec</td></tr></tbody></table></div>
+<h2>Production: 1 to 6 December</h2>
+<div class="tablewrap"><table><thead><tr><th>Date</th><th>What gets done</th><th>Who</th></tr></thead><tbody><tr><td data-col="date">Tue 1 Dec</td><td data-col="what gets done">Start moved to 7 Dec. Answers on Days 8, 9, 12 and 14 in. Day 14 rewritten</td><td data-col="who">Done</td></tr><tr><td data-col="date">Wed 2 Dec</td><td data-col="what gets done">Draft Days 15 to 21 (done Fri 4 Dec). Joseph reviews Days 1 to 7</td><td data-col="who">Claude, Joseph</td></tr><tr><td data-col="date">Thu 3 Dec</td><td data-col="what gets done">Revisions. Joseph approves Days 1 to 7 (approved Fri 4 Dec). Ask Emmanuel about Day 1</td><td data-col="who">Claude, Joseph</td></tr><tr><td data-col="date">Fri 4 Dec</td><td data-col="what gets done">Design carousels for Days 2, 3, 4, 6 and the series cover. Update the LinkedIn headline and banner, settle the sign-off (Brand Bible decision 9)</td><td data-col="who">Joseph</td></tr><tr><td data-col="date">Sat 5 Dec</td><td data-col="what gets done"><strong>Record Days 1 to 7</strong></td><td data-col="who">Joseph</td></tr><tr><td data-col="date">Sun 6 Dec</td><td data-col="what gets done">Edit reels for Days 1 to 7. Approve Days 8 to 14</td><td data-col="who">Joseph</td></tr><tr><td data-col="date">Mon 7 Dec</td><td data-col="what gets done"><strong>Day 1 goes live</strong></td><td data-col="who">Joseph</td></tr></tbody></table></div>
+<h2>December: Series 1, Brand Foundation</h2>
+<p>C = carousel day. On C days LinkedIn gets the carousel; on other days it gets the text post.</p>
+<h3>Week 1: Where branding came from</h3>
+<div class="tablewrap"><table><thead><tr><th>Date</th><th>Day</th><th>Lesson</th><th>C</th><th>Reader's action</th><th>Draft</th></tr></thead><tbody><tr><td data-col="date">Mon 7 Dec</td><td data-col="day"><a class="daylink" href="#day-01">1</a></td><td data-col="lesson">Welcome: what you'll have by Day 21</td><td data-col="c"></td><td data-col="reader&#x27;s action">Write one sentence: what do you want to be known for?</td><td data-col="draft"><span class="chip done">Approved</span></td></tr><tr><td data-col="date">Tue 8 Dec</td><td data-col="day"><a class="daylink" href="#day-02">2</a></td><td data-col="lesson">The first brands were burned on</td><td data-col="c"><span class="chip carousel">Carousel</span></td><td data-col="reader&#x27;s action">Name one thing people already know as yours</td><td data-col="draft"><span class="chip done">Approved</span></td></tr><tr><td data-col="date">Wed 9 Dec</td><td data-col="day"><a class="daylink" href="#day-03">3</a></td><td data-col="lesson">Makers' marks: a mark became a promise</td><td data-col="c"><span class="chip carousel">Carousel</span></td><td data-col="reader&#x27;s action">What do people expect every time they deal with you?</td><td data-col="draft"><span class="chip done">Approved</span></td></tr><tr><td data-col="date">Thu 10 Dec</td><td data-col="day"><a class="daylink" href="#day-04">4</a></td><td data-col="lesson">Factories and trademarks: trusting strangers</td><td data-col="c"><span class="chip carousel">Carousel</span></td><td data-col="reader&#x27;s action">List what a stranger sees of you before they meet you</td><td data-col="draft"><span class="chip done">Approved</span></td></tr><tr><td data-col="date">Fri 11 Dec</td><td data-col="day"><a class="daylink" href="#day-05">5</a></td><td data-col="lesson">From products to feelings</td><td data-col="c"></td><td data-col="reader&#x27;s action">Write the feeling you want people to leave with</td><td data-col="draft"><span class="chip done">Approved</span></td></tr><tr><td data-col="date">Sat 12 Dec</td><td data-col="day"><a class="daylink" href="#day-06">6</a></td><td data-col="lesson">How personal brands began</td><td data-col="c"><span class="chip carousel">Carousel</span></td><td data-col="reader&#x27;s action">Search your own name. What comes up?</td><td data-col="draft"><span class="chip done">Approved</span></td></tr><tr><td data-col="date">Sun 13 Dec</td><td data-col="day"><a class="daylink" href="#day-07">7</a></td><td data-col="lesson">AI can make your logo. What's next</td><td data-col="c"></td><td data-col="reader&#x27;s action">Ask AI to write about your work. Mark what it got wrong</td><td data-col="draft"><span class="chip done">Approved</span></td></tr></tbody></table></div>
+<h3>Week 2: What branding is today</h3>
+<div class="tablewrap"><table><thead><tr><th>Date</th><th>Day</th><th>Lesson</th><th>C</th><th>Reader's action</th><th>Draft</th></tr></thead><tbody><tr><td data-col="date">Mon 14 Dec</td><td data-col="day"><a class="daylink" href="#day-08">8</a></td><td data-col="lesson">A logo plus 3 colours is not a brand</td><td data-col="c"></td><td data-col="reader&#x27;s action">Cover your logo. What still says it's you?</td><td data-col="draft"><span class="chip done">Approved</span></td></tr><tr><td data-col="date">Tue 15 Dec</td><td data-col="day"><a class="daylink" href="#day-09">9</a></td><td data-col="lesson">Brand vs branding</td><td data-col="c"><span class="chip carousel">Carousel</span></td><td data-col="reader&#x27;s action">Ask 3 customers how they'd describe you to a friend</td><td data-col="draft"><span class="chip done">Approved</span></td></tr><tr><td data-col="date">Wed 16 Dec</td><td data-col="day"><a class="daylink" href="#day-10">10</a></td><td data-col="lesson">Branding in Ghana: what we get wrong</td><td data-col="c"></td><td data-col="reader&#x27;s action">List what you've spent on looks vs. on clarity</td><td data-col="draft"><span class="chip done">Approved</span></td></tr><tr><td data-col="date">Thu 17 Dec</td><td data-col="day"><a class="daylink" href="#day-11">11</a></td><td data-col="lesson">Your brand is a house</td><td data-col="c"><span class="chip carousel">Carousel</span></td><td data-col="reader&#x27;s action">Mark which part of your house is missing</td><td data-col="draft"><span class="chip done">Approved</span></td></tr><tr><td data-col="date">Fri 18 Dec</td><td data-col="day"><a class="daylink" href="#day-12">12</a></td><td data-col="lesson">"18 to 35" is not an audience</td><td data-col="c"></td><td data-col="reader&#x27;s action">Describe one ideal person in 3 lines</td><td data-col="draft"><span class="chip done">Approved</span></td></tr><tr><td data-col="date">Sat 19 Dec</td><td data-col="day"><a class="daylink" href="#day-13">13</a></td><td data-col="lesson">What do people already ask you for?</td><td data-col="c"><span class="chip carousel">Carousel</span></td><td data-col="reader&#x27;s action">Write the last 5 questions people asked you</td><td data-col="draft"><span class="chip done">Approved</span></td></tr><tr><td data-col="date">Sun 20 Dec</td><td data-col="day"><a class="daylink" href="#day-14">14</a></td><td data-col="lesson">What makes you different</td><td data-col="c"></td><td data-col="reader&#x27;s action">Finish: "Unlike most ___, I ___"</td><td data-col="draft"><span class="chip done">Approved</span></td></tr></tbody></table></div>
+<h3>Week 3: Lay the foundation, start your brand</h3>
+<div class="tablewrap"><table><thead><tr><th>Date</th><th>Day</th><th>Lesson</th><th>C</th><th>Reader's action</th><th>Draft</th></tr></thead><tbody><tr><td data-col="date">Mon 21 Dec</td><td data-col="day"><a class="daylink" href="#day-15">15</a></td><td data-col="lesson">Go deep before you go wide</td><td data-col="c"></td><td data-col="reader&#x27;s action">Pick the one thing you'll be known for first</td><td data-col="draft"><span class="chip done">Approved</span></td></tr><tr><td data-col="date">Tue 22 Dec</td><td data-col="day"><a class="daylink" href="#day-16">16</a></td><td data-col="lesson">Say what you do in one sentence</td><td data-col="c"><span class="chip carousel">Carousel</span></td><td data-col="reader&#x27;s action">Draft your one-line introduction</td><td data-col="draft"><span class="chip done">Approved</span></td></tr><tr><td data-col="date">Wed 23 Dec</td><td data-col="day"><a class="daylink" href="#day-17">17</a></td><td data-col="lesson">Your profile is your shop front</td><td data-col="c"><span class="chip carousel">Carousel</span></td><td data-col="reader&#x27;s action">Rewrite your headline using Day 16</td><td data-col="draft"><span class="chip done">Approved</span></td></tr><tr><td data-col="date">Thu 24 Dec</td><td data-col="day"><a class="daylink" href="#day-18">18</a></td><td data-col="lesson">Make them leave smiling</td><td data-col="c"></td><td data-col="reader&#x27;s action">Name one moment where customers feel ignored</td><td data-col="draft"><span class="chip done">Approved</span></td></tr><tr><td data-col="date">Fri 25 Dec</td><td data-col="day"><a class="daylink" href="#day-19">19</a></td><td data-col="lesson">Choose 3 pillars</td><td data-col="c"><span class="chip carousel">Carousel</span></td><td data-col="reader&#x27;s action">Choose 3 topics you'll post about</td><td data-col="draft"><span class="chip done">Approved</span></td></tr><tr><td data-col="date">Sat 26 Dec</td><td data-col="day"><a class="daylink" href="#day-20">20</a></td><td data-col="lesson">From knowledge to income, over time</td><td data-col="c"></td><td data-col="reader&#x27;s action">List one way people could pay for what you know</td><td data-col="draft"><span class="chip done">Approved</span></td></tr><tr><td data-col="date">Sun 27 Dec</td><td data-col="day"><a class="daylink" href="#day-21">21</a></td><td data-col="lesson">Your Brand Foundation Workbook</td><td data-col="c"><span class="chip carousel">Carousel</span></td><td data-col="reader&#x27;s action">Get the workbook and finish it</td><td data-col="draft"><span class="chip done">Approved, needs workbook</span></td></tr></tbody></table></div>
+<p>Totals: 21 reels, 11 carousels, 21 Facebook posts, 21 LinkedIn posts (10 text, 11 carousel).</p>
+<h3>December production</h3>
+<div class="tablewrap"><table><thead><tr><th>Date</th><th>Task</th></tr></thead><tbody><tr><td data-col="date">Sat 12 Dec</td><td data-col="task">Record Days 8 to 14. Design carousels for Days 9, 11, 13</td></tr><tr><td data-col="date">Mon 14 Dec</td><td data-col="task">Weekly review. Decide how people get the workbook: comment keyword or email. Approve Days 15 to 21</td></tr><tr><td data-col="date">Sat 19 Dec</td><td data-col="task">Record Days 15 to 21. Design carousels for Days 16, 17, 19, 21</td></tr><tr><td data-col="date">Mon 21 Dec</td><td data-col="task">Weekly review</td></tr><tr><td data-col="date">Wed 23 Dec</td><td data-col="task">Workbook designed and ready to send (before Christmas). Draft v1 done 4 Dec: <code>series-1-brand-foundation/workbook/</code>. Rebuild the PDF with <code>python3 tools/build_workbook_pdf.py</code></td></tr><tr><td data-col="date">Fri 25 and Sat 26 Dec</td><td data-col="task">Days 19 and 20 fall on Christmas and Boxing Day. Schedule them ahead so you're not posting by hand</td></tr><tr><td data-col="date">Sun 27 Dec</td><td data-col="task">Day 21 goes live. Send the workbook to everyone who asked</td></tr><tr><td data-col="date">Mon 28 Dec</td><td data-col="task">Weekly review</td></tr></tbody></table></div>
+<h2>28 December to 3 January: Break</h2>
+<p>No new posts. Reply to comments and DMs, send the workbook to late requests. Batch-write January's pillar posts and design 8 to 12 quote cards.</p>
+<h2>January 2027</h2>
+<h3>Pillar weeks: Mon 4 to Fri 15 January</h3>
+<p>Mon, Wed and Fri are pillar posts (reel plus text post). Tue and Thu are quote cards on Instagram and Facebook.</p>
+<div class="tablewrap"><table><thead><tr><th>Date</th><th>Slot</th><th>Topic (first ideas, to confirm)</th><th>Source</th></tr></thead><tbody><tr><td data-col="date">Mon 4 Jan</td><td data-col="slot">Plain English</td><td data-col="topic (first ideas, to confirm)">Start a design brief with why, not how it should look</td><td data-col="source">Contrarian answer</td></tr><tr><td data-col="date">Tue 5 Jan</td><td data-col="slot">Quote card</td><td data-col="topic (first ideas, to confirm)">"Strategy is the foundation. Visual identity is the roof."</td><td data-col="source">Starter bank 8</td></tr><tr><td data-col="date">Wed 6 Jan</td><td data-col="slot">Brand Breakdown</td><td data-col="topic (first ideas, to confirm)">Coca-Cola: what the bottle shape teaches a small business</td><td data-col="source">Ghana branding answer</td></tr><tr><td data-col="date">Thu 7 Jan</td><td data-col="slot">Quote card</td><td data-col="topic (first ideas, to confirm)">"Clients know what they want. Not always what they need."</td><td data-col="source">Starter bank 9</td></tr><tr><td data-col="date">Fri 8 Jan</td><td data-col="slot">Notes from the Ground</td><td data-col="topic (first ideas, to confirm)">21 days of posting daily: what I learned from the series</td><td data-col="source">Series 1 results</td></tr><tr><td data-col="date">Mon 11 Jan</td><td data-col="slot">Plain English</td><td data-col="topic (first ideas, to confirm)">What clients want vs. what they need</td><td data-col="source">Contrarian answer</td></tr><tr><td data-col="date">Tue 12 Jan</td><td data-col="slot">Quote card</td><td data-col="topic (first ideas, to confirm)">"The tool can limit you. Creativity finds a way."</td><td data-col="source">Starter bank 10</td></tr><tr><td data-col="date">Wed 13 Jan</td><td data-col="slot">Brand Breakdown</td><td data-col="topic (first ideas, to confirm)">A Ghanaian business, chosen in the break</td><td data-col="source">To pick</td></tr><tr><td data-col="date">Thu 14 Jan</td><td data-col="slot">Quote card</td><td data-col="topic (first ideas, to confirm)">"Give value first. Then put it in a contract."</td><td data-col="source">Starter bank 11</td></tr><tr><td data-col="date">Fri 15 Jan</td><td data-col="slot">Notes from the Ground</td><td data-col="topic (first ideas, to confirm)">PixelLab on a 2 GB phone: the tool is not the limit</td><td data-col="source">Story bank</td></tr></tbody></table></div>
+<h3>Series 2, Brand Themes: Mon 18 to Fri 29 January</h3>
+<p>Weekdays, 10 lessons. Topics and drafts to be written in the break. Same daily formats as Series 1.</p>
+<h2>Weekly review (every Monday)</h2>
+<p>Use <code>personal-brand-vault/07-qa-and-weekly-review.md</code>. Log: posts published, top post by saves and comments, questions people asked (they become future posts), workbook requests.</p></section>
+<section id="day-01" data-nav="Day 1: Welcome"><header class="sec-head"><h1>Day 1: Welcome</h1><span class="chip done">approved 4 Dec</span></header><p class="meta-line">Mon 7 Dec 2026 · Series 1, Brand Foundation · Status: approved 4 Dec</p>
+<ul><li>Reel: TikTok, Instagram Reels, Facebook Reels</li><li>Text post: LinkedIn and Facebook (no carousel today)</li><li>Reader's action: write one sentence. What do you want to be known for?</li></ul>
+<h2>Reel: script guide</h2>
+<p>A guide, not a script to read word for word. Say each point your own way.</p>
+<p><strong>Board before you start:</strong> write "DAY 1 / 21" in the top corner. Leave the rest empty.</p>
+<div class="steps"><div class="step"><div class="step-head"><strong>Hook</strong><span class="time">0 to 3 s</span></div><p class="say">"You know your field. You just don't know how to begin. The next 21 days are for you."</p><div class="board"><span>Board</span>Point at "DAY 1 / 21"</div></div><div class="step"><div class="step-head"><strong>The story</strong><span class="time">3 to 25 s</span></div><p class="say">Some time back you were planning an agency. Walking home from work, a friend told you to build your personal brand first: "People will know you before they know your business." You took it.</p><div class="board"><span>Board</span>Draw a stick person, then a small shop behind them. Arrow from the person to the shop</div></div><div class="step"><div class="step-head"><strong>Who it's for</strong><span class="time">25 to 40 s</span></div><p class="say">Lots of people with years of experience want to be known for what they know. A bank manager, a teacher, a consultant. They know the work. Nobody showed them how to build the brand.</p><div class="board"><span>Board</span>Write "years of experience" under the person</div></div><div class="step"><div class="step-head"><strong>What's coming</strong><span class="time">40 to 60 s</span></div><p class="say">21 days, in plain English. Where branding came from. What it means today. Then we build yours, step by step. One small action every day. On Day 21, all 21 actions in a free workbook.</p><div class="board"><span>Board</span>Draw 3 steps: "Past", "Today", "Yours"</div></div><div class="step"><div class="step-head"><strong>Try this today</strong><span class="time">60 to 75 s</span></div><p class="say">"Write one sentence: what do you want to be known for? Rough is fine. We'll sharpen it together by Day 16."</p><div class="board"><span>Board</span>Write: "I want to be known for ____"</div></div><div class="step"><div class="step-head"><strong>Next step</strong><span class="time">75 to 85 s</span></div><p class="say">"Follow along. Tomorrow, Day 2: the first brands were burned on."</p></div></div>
+<div class="copybox"><div class="copybox-head"><span class="label">Caption (TikTok, Instagram, Facebook Reels)</span><span class="meta">24 words</span><button class="copy" type="button">Copy</button></div><pre class="copytext">Day 1 of 21. Branding from the start, in plain English. What do you want to be known for? One sentence in the comments.</pre></div>
+<h2>Text post: LinkedIn and Facebook</h2>
+<p class="meta-line">Type: Story to lesson · Hook type: Moment</p>
+<div class="copybox"><div class="copybox-head"><span class="label">Text post: LinkedIn and Facebook</span><span class="meta">180 words</span><button class="copy" type="button">Copy</button></div><pre class="copytext">Some time back, I was planning to start an agency.
+On the walk home from work, a friend changed my plan.
+
+He told me to build my personal brand first.
+&quot;People will know you before they know your business.&quot;
+
+I took his advice. I&#x27;m building my name before I build the agency.
+
+Since then I&#x27;ve noticed something. A lot of people with years of experience want the same thing. A bank manager, a teacher, a consultant. They know their field well, and they want to be known for it. But they don&#x27;t know how to begin.
+
+So for the next 21 days I&#x27;m teaching branding from the start, in plain English.
+
+We&#x27;ll look at where branding came from and what it means today. Then we&#x27;ll build yours, step by step.
+
+Each day ends with one small action. On Day 21, I&#x27;ll put all 21 actions in a free workbook.
+
+Today&#x27;s action: write one sentence. What do you want to be known for?
+
+Rough is fine. We&#x27;ll sharpen it together by Day 16.
+
+Write yours in the comments and I&#x27;ll reply.</pre></div>
+<h2>Verify before approving</h2>
+<ol><li><strong>Emmanuel.</strong> The friend is Emmanuel Asiama Donkor. The draft leaves his name out. If he says it's OK, change "a friend" to "my friend Emmanuel" and tag him.</li><li><strong>The quote.</strong> In the Story Bible you said it as "People will know me before they know my business." The draft turns it into "you" so it reads as advice. Check that this is how he said it.</li><li><strong>"Walk home from work."</strong> The Story Bible has it as walking home from the Konnected House studio. "Work" keeps the studio out of it. Fine?</li><li><strong>"I'm building my name before I build the agency."</strong> True today? (The Son Studeos plan is on hold, not dropped?)</li><li><strong>Workbook by Day 21.</strong> This post promises it in public. Only approve once you're sure it'll be ready by 23 Dec.</li></ol>
+<p>Sources: Story Bible, "Deep before wide" section and section 10 (audience in your own words: "they just don't know how to begin").</p></section>
+<section id="day-02" data-nav="Day 2: The first brands were burned on"><header class="sec-head"><h1>Day 2: The first brands were burned on</h1><span class="chip done">approved 4 Dec</span></header><p class="meta-line">Tue 8 Dec 2026 · Series 1, Brand Foundation · Status: approved 4 Dec</p>
+<ul><li>Reel: TikTok, Instagram Reels, Facebook Reels</li><li>Carousel: Instagram, TikTok photo mode, LinkedIn (PDF)</li><li>Text post: Facebook (LinkedIn gets the carousel today)</li><li>Reader's action: name one thing people already know as yours</li></ul>
+<h2>Facts used (checked 23 Nov 2026)</h2>
+<div class="tablewrap"><table><thead><tr><th>Fact</th><th>Source</th><th>Use it like this</th></tr></thead><tbody><tr><td data-col="fact">In Old English, "brand" meant fire, or a burning piece of wood</td><td data-col="source">Etymonline ("brandish" entry); Oxford University Press blog, June 2020</td><td data-col="use it like this">"The word is old. It meant fire."</td></tr><tr><td data-col="fact">Egyptians marked cattle with hot irons about 4,000 years ago, and tomb paintings show it</td><td data-col="source">Britannica: livestock branding in Egypt "as early as 2000 BCE"</td><td data-col="use it like this">Say "about 4,000 years ago". Don't say 2,700 BCE (the date in <em>Beyond the Paint Job</em> rests on a secondhand source I couldn't check)</td></tr><tr><td data-col="fact">Using "brand" for a product name came much later</td><td data-col="source">Merriam-Webster; Etymonline</td><td data-col="use it like this">Say "much later". The exact year differs between sources, so leave it out</td></tr></tbody></table></div>
+<p>Not used on purpose: the popular line that "brand" comes from the Old Norse word for "to burn". Language scholars say that's wrong, and someone in the comments may know.</p>
+<h2>Reel: script guide</h2>
+<p>A guide, not a script to read word for word.</p>
+<p><strong>Board before you start:</strong> "DAY 2 / 21" in the corner.</p>
+<div class="steps"><div class="step"><div class="step-head"><strong>Hook</strong><span class="time">0 to 3 s</span></div><p class="say">"The first brands were not designed. They were burned on."</p><div class="board"><span>Board</span>Write "BRAND = FIRE"</div></div><div class="step"><div class="step-head"><strong>The history</strong><span class="time">3 to 25 s</span></div><p class="say">The word is old. In Old English it meant fire. About 4,000 years ago, Egyptians marked their cattle with hot irons. You can still see it painted in their tombs.</p><div class="board"><span>Board</span>Draw a cow with a simple square mark on it</div></div><div class="step"><div class="step-head"><strong>Why they did it</strong><span class="time">25 to 40 s</span></div><p class="say">In a big herd, the cows look the same. The mark said one thing: this one is mine.</p><div class="board"><span>Board</span>Draw 3 cows, only one with the mark. Circle it</div></div><div class="step"><div class="step-head"><strong>Local picture</strong><span class="time">40 to 55 s</span></div><p class="say">"Picture the dormitory in SHS. Buckets that all look the same. What do you do? You write your name on yours."</p><div class="board"><span>Board</span>Draw a row of buckets, one with a name</div></div><div class="step"><div class="step-head"><strong>What it means today</strong><span class="time">55 to 70 s</span></div><p class="say">That was a brand's first job: tell people whose it is. Today it's still the starting point. People need to be able to tell you apart.</p><div class="board"><span>Board</span>Write "Job 1: this is mine"</div></div><div class="step"><div class="step-head"><strong>Try this today</strong><span class="time">70 to 80 s</span></div><p class="say">"Name one thing people already know as yours. A skill, a phrase, the way you work."</p><div class="board"><span>Board</span>Write "Mine = ____"</div></div><div class="step"><div class="step-head"><strong>Next step</strong><span class="time">80 to 85 s</span></div><p class="say">"Follow. Tomorrow, Day 3: when a mark started to mean quality."</p></div></div>
+<div class="copybox"><div class="copybox-head"><span class="label">Caption (TikTok, Instagram, Facebook Reels)</span><span class="meta">17 words</span><button class="copy" type="button">Copy</button></div><pre class="copytext">Day 2 of 21. Before logos, there was fire. What&#x27;s one thing people already know as yours?</pre></div>
+<h2>Carousel: 8 slides</h2>
+<div class="slides-bar"><button class="copy" type="button" data-text="Slide 1: The first brands were burned on. (Small: Brand Foundation · Day 2 of 21)
+
+Slide 2: The word is old. In Old English, &quot;brand&quot; meant fire. A burning piece of wood.
+
+Slide 3: About 4,000 years ago, Egyptians marked their cattle with hot irons. Their tomb paintings show it.
+
+Slide 4: In a big herd, the cows look the same. The mark said: this one is mine.
+
+Slide 5: Picture an SHS dormitory. A row of buckets that look the same. You write your name on yours.
+
+Slide 6: That was a brand&#x27;s first job. Tell people whose it is.
+
+Slide 7: Try this today: name one thing people already know as yours. A skill. A phrase. The way you work.
+
+Slide 8: Tomorrow, Day 3: when a mark started to mean quality. Follow Joseph Digba.">Copy all slides</button></div><div class="slides"><div class="slide"><span class="num">1</span><p>The first brands were burned on. (Small: Brand Foundation · Day 2 of 21)</p><button class="copy small" type="button" data-text="The first brands were burned on. (Small: Brand Foundation · Day 2 of 21)">Copy</button></div><div class="slide"><span class="num">2</span><p>The word is old. In Old English, "brand" meant fire. A burning piece of wood.</p><button class="copy small" type="button" data-text="The word is old. In Old English, &quot;brand&quot; meant fire. A burning piece of wood.">Copy</button></div><div class="slide"><span class="num">3</span><p>About 4,000 years ago, Egyptians marked their cattle with hot irons. Their tomb paintings show it.</p><button class="copy small" type="button" data-text="About 4,000 years ago, Egyptians marked their cattle with hot irons. Their tomb paintings show it.">Copy</button></div><div class="slide"><span class="num">4</span><p>In a big herd, the cows look the same. The mark said: this one is mine.</p><button class="copy small" type="button" data-text="In a big herd, the cows look the same. The mark said: this one is mine.">Copy</button></div><div class="slide"><span class="num">5</span><p>Picture an SHS dormitory. A row of buckets that look the same. You write your name on yours.</p><button class="copy small" type="button" data-text="Picture an SHS dormitory. A row of buckets that look the same. You write your name on yours.">Copy</button></div><div class="slide"><span class="num">6</span><p>That was a brand's first job. Tell people whose it is.</p><button class="copy small" type="button" data-text="That was a brand&#x27;s first job. Tell people whose it is.">Copy</button></div><div class="slide"><span class="num">7</span><p>Try this today: name one thing people already know as yours. A skill. A phrase. The way you work.</p><button class="copy small" type="button" data-text="Try this today: name one thing people already know as yours. A skill. A phrase. The way you work.">Copy</button></div><div class="slide"><span class="num">8</span><p>Tomorrow, Day 3: when a mark started to mean quality. Follow Joseph Digba.</p><button class="copy small" type="button" data-text="Tomorrow, Day 3: when a mark started to mean quality. Follow Joseph Digba.">Copy</button></div></div>
+<div class="copybox"><div class="copybox-head"><span class="label">Caption (Instagram, TikTok, LinkedIn)</span><span class="meta">39 words</span><button class="copy" type="button">Copy</button></div><pre class="copytext">Before logos, a brand was a mark made with fire.
+
+It had one job: tell people whose it is.
+
+It&#x27;s still where every brand starts. Swipe through, then try today&#x27;s action.
+
+What&#x27;s one thing people already know as yours?</pre></div>
+<h2>Text post: Facebook</h2>
+<p class="meta-line">Type: Teach one idea · Hook type: Claim</p>
+<div class="copybox"><div class="copybox-head"><span class="label">Text post: Facebook</span><span class="meta">160 words</span><button class="copy" type="button">Copy</button></div><pre class="copytext">The first brands were not designed.
+They were burned on.
+
+The word is old. In Old English, &quot;brand&quot; meant fire, a burning piece of wood.
+
+About 4,000 years ago, Egyptians marked their cattle with hot irons. You can still see it in their tomb paintings.
+
+In a big herd, the cows look alike. The mark answered one question: whose is this?
+
+Picture an SHS dormitory. A row of buckets that look the same. So you write your name on yours.
+
+That was a brand&#x27;s first job. Tell people whose it is.
+
+It&#x27;s still where your brand starts. Before people can trust you, they have to be able to tell you apart.
+
+Today&#x27;s action: name one thing people already know as yours. It can be a skill, a phrase you say, or the way you do your work.
+
+Tomorrow, Day 3: when a mark started to mean quality.
+
+What&#x27;s the one thing people link to you? Tell me in the comments.</pre></div>
+<h2>Verify before approving</h2>
+<ol><li><strong>SHS buckets.</strong> Did you write your name on your bucket or chop box at Kpando? If yes, say "I wrote my name on mine" and it becomes your own story, which is stronger.</li><li><strong>Old English.</strong> It's true, but is it too much for a 45-year-old bank manager? Cut slide 2 if you think so; the Egypt fact carries the lesson on its own.</li><li><strong>Cattle drawing.</strong> Keep the mark a plain square or your own initial. Don't draw a real company's logo.</li></ol></section>
+<section id="day-03" data-nav="Day 3: When a mark became a promise"><header class="sec-head"><h1>Day 3: When a mark became a promise</h1><span class="chip done">approved 4 Dec</span></header><p class="meta-line">Wed 9 Dec 2026 · Series 1, Brand Foundation · Status: approved 4 Dec</p>
+<ul><li>Reel: TikTok, Instagram Reels, Facebook Reels</li><li>Carousel: Instagram, TikTok photo mode, LinkedIn (PDF)</li><li>Text post: Facebook (LinkedIn gets the carousel today)</li><li>Reader's action: write what people expect every time they deal with you</li></ul>
+<h2>Facts used (checked 23 Nov 2026)</h2>
+<div class="tablewrap"><table><thead><tr><th>Fact</th><th>Source</th><th>Use it like this</th></tr></thead><tbody><tr><td data-col="fact">In 1300, an English law said gold and silver had to meet a set standard, be tested, and be stamped. The stamp was a leopard's head</td><td data-col="source">The Goldsmiths' Company history page; Britannica, "Hallmark"</td><td data-col="use it like this">"In 1300, silver had to be tested, then stamped with a leopard's head"</td></tr><tr><td data-col="fact">In 1363, each goldsmith had to put his own mark on his work</td><td data-col="source">Britannica, "Hallmark"; The Goldsmiths' Company</td><td data-col="use it like this">"Each goldsmith had to add his own mark"</td></tr></tbody></table></div>
+<p>Not used on purpose: medieval bakers' marks on bread. It's a popular story, but I found the marking rule only in a later American law, not in medieval England.</p>
+<h2>Reel: script guide</h2>
+<p>A guide, not a script to read word for word.</p>
+<p><strong>Board before you start:</strong> "DAY 3 / 21" in the corner.</p>
+<div class="steps"><div class="step"><div class="step-head"><strong>Hook</strong><span class="time">0 to 3 s</span></div><p class="say">"In 1363, every goldsmith in England had to stamp his own mark on his work."</p><div class="board"><span>Board</span>Write "1363"</div></div><div class="step"><div class="step-head"><strong>Recap</strong><span class="time">3 to 10 s</span></div><p class="say">Yesterday: the first brands said "this is mine". By the 1300s the mark had a new job.</p><div class="board"><span>Board</span>Write "Day 2: this is mine"</div></div><div class="step"><div class="step-head"><strong>The history</strong><span class="time">10 to 30 s</span></div><p class="say">In 1300, a law said silver had to meet a standard. It was tested, then stamped with a leopard's head. In 1363, each goldsmith had to add his own mark too.</p><div class="board"><span>Board</span>Draw a spoon with two small marks on the handle: "tested" and "maker"</div></div><div class="step"><div class="step-head"><strong>Why it mattered</strong><span class="time">30 to 45 s</span></div><p class="say">Now a buyer knew two things: the silver is good, and who made it. If it went wrong, they knew whose door to knock on.</p><div class="board"><span>Board</span>Draw a door with a mark on it</div></div><div class="step"><div class="step-head"><strong>Local picture</strong><span class="time">45 to 60 s</span></div><p class="say">"Picture a seamstress in your area whose stitches people in your area know. You see the finish on a kaba and you know who sewed it. You know what to expect from her."</p><div class="board"><span>Board</span>Write "Mark = promise"</div></div><div class="step"><div class="step-head"><strong>Try this today</strong><span class="time">60 to 75 s</span></div><p class="say">"Write down what people expect every time they deal with you. If you're not sure, ask two people who've worked with you."</p><div class="board"><span>Board</span>Write "They expect ____"</div></div><div class="step"><div class="step-head"><strong>Next step</strong><span class="time">75 to 85 s</span></div><p class="say">"Follow. Tomorrow, Day 4: how strangers learned to trust products."</p></div></div>
+<div class="copybox"><div class="copybox-head"><span class="label">Caption (TikTok, Instagram, Facebook Reels)</span><span class="meta">21 words</span><button class="copy" type="button">Copy</button></div><pre class="copytext">Day 3 of 21. In 1363, a mark became a promise. What do people expect every time they deal with you?</pre></div>
+<h2>Carousel: 9 slides</h2>
+<div class="slides-bar"><button class="copy" type="button" data-text="Slide 1: When a mark became a promise. (Small: Brand Foundation · Day 3 of 21)
+
+Slide 2: Day 2: the first brands said &quot;this is mine&quot;.
+
+Slide 3: 1300: an English law said silver had to meet a set standard. It was tested, then stamped with a leopard&#x27;s head.
+
+Slide 4: 1363: each goldsmith had to add his own mark.
+
+Slide 5: Now the mark told buyers two things. The silver is good. And who made it.
+
+Slide 6: If something went wrong, they knew whose door to knock on.
+
+Slide 7: Your name works the same way. Each time people deal with you, they learn what to expect.
+
+Slide 8: Try this today: write what people expect every time they deal with you. If you&#x27;re not sure, ask two people who&#x27;ve worked with you.
+
+Slide 9: Tomorrow, Day 4: how strangers learned to trust products. Follow Joseph Digba.">Copy all slides</button></div><div class="slides"><div class="slide"><span class="num">1</span><p>When a mark became a promise. (Small: Brand Foundation · Day 3 of 21)</p><button class="copy small" type="button" data-text="When a mark became a promise. (Small: Brand Foundation · Day 3 of 21)">Copy</button></div><div class="slide"><span class="num">2</span><p>Day 2: the first brands said "this is mine".</p><button class="copy small" type="button" data-text="Day 2: the first brands said &quot;this is mine&quot;.">Copy</button></div><div class="slide"><span class="num">3</span><p>1300: an English law said silver had to meet a set standard. It was tested, then stamped with a leopard's head.</p><button class="copy small" type="button" data-text="1300: an English law said silver had to meet a set standard. It was tested, then stamped with a leopard&#x27;s head.">Copy</button></div><div class="slide"><span class="num">4</span><p>1363: each goldsmith had to add his own mark.</p><button class="copy small" type="button" data-text="1363: each goldsmith had to add his own mark.">Copy</button></div><div class="slide"><span class="num">5</span><p>Now the mark told buyers two things. The silver is good. And who made it.</p><button class="copy small" type="button" data-text="Now the mark told buyers two things. The silver is good. And who made it.">Copy</button></div><div class="slide"><span class="num">6</span><p>If something went wrong, they knew whose door to knock on.</p><button class="copy small" type="button" data-text="If something went wrong, they knew whose door to knock on.">Copy</button></div><div class="slide"><span class="num">7</span><p>Your name works the same way. Each time people deal with you, they learn what to expect.</p><button class="copy small" type="button" data-text="Your name works the same way. Each time people deal with you, they learn what to expect.">Copy</button></div><div class="slide"><span class="num">8</span><p>Try this today: write what people expect every time they deal with you. If you're not sure, ask two people who've worked with you.</p><button class="copy small" type="button" data-text="Try this today: write what people expect every time they deal with you. If you&#x27;re not sure, ask two people who&#x27;ve worked with you.">Copy</button></div><div class="slide"><span class="num">9</span><p>Tomorrow, Day 4: how strangers learned to trust products. Follow Joseph Digba.</p><button class="copy small" type="button" data-text="Tomorrow, Day 4: how strangers learned to trust products. Follow Joseph Digba.">Copy</button></div></div>
+<div class="copybox"><div class="copybox-head"><span class="label">Caption (Instagram, TikTok, LinkedIn)</span><span class="meta">46 words</span><button class="copy" type="button">Copy</button></div><pre class="copytext">Over 600 years ago, goldsmiths had to stamp their own mark.
+
+From then on, a mark told you who made it and what to expect.
+
+Your name does the same job today. Swipe through, then try today&#x27;s action.
+
+What do people expect from you every time?</pre></div>
+<h2>Text post: Facebook</h2>
+<p class="meta-line">Type: Teach one idea · Hook type: Detail</p>
+<div class="copybox"><div class="copybox-head"><span class="label">Text post: Facebook</span><span class="meta">217 words</span><button class="copy" type="button">Copy</button></div><pre class="copytext">In 1363, English goldsmiths had to stamp their own mark.
+That rule turned a mark into a promise.
+
+Yesterday we saw the first brands. A mark that said &quot;this is mine&quot;.
+
+By the 1300s, the mark had a new job.
+
+In 1300, an English law said silver had to meet a set standard. It was tested, then stamped with a leopard&#x27;s head.
+
+In 1363, a new rule went further. Each goldsmith had to put his own mark on his work too.
+
+So when a buyer saw the marks, they knew the silver was good and who made it. If something went wrong, they knew whose door to knock on.
+
+From then on, the mark was a promise.
+
+Picture a seamstress in your area whose stitches people in your area know. You see the finish on a kaba and you know who sewed it. You also know what to expect if you take your cloth to her.
+
+Your name works the same way. Each time people deal with you, they learn what to expect next time.
+
+Today&#x27;s action: write down what people expect every time they deal with you. If you&#x27;re not sure, ask two people who&#x27;ve worked with you.
+
+Tomorrow, Day 4: how strangers learned to trust products.
+
+What do you want people to expect from you?</pre></div>
+<h2>Verify before approving</h2>
+<ol><li><strong>The seamstress.</strong> An "imagine" picture, not a real person. If you know a real one (your area, your church), name the place and it gets stronger.</li><li><strong>"Over 600 years ago"</strong> (carousel caption): 1363 to 2026 is 663 years. Correct.</li></ol></section>
+<section id="day-04" data-nav="Day 4: How strangers learned to trust products"><header class="sec-head"><h1>Day 4: How strangers learned to trust products</h1><span class="chip done">approved 4 Dec</span></header><p class="meta-line">Thu 10 Dec 2026 · Series 1, Brand Foundation · Status: approved 4 Dec</p>
+<ul><li>Reel: TikTok, Instagram Reels, Facebook Reels</li><li>Carousel: Instagram, TikTok photo mode, LinkedIn (PDF)</li><li>Text post: Facebook (LinkedIn gets the carousel today)</li><li>Reader's action: list what a stranger sees of you before they meet you</li></ul>
+<h2>Facts used (checked 23 Nov 2026)</h2>
+<div class="tablewrap"><table><thead><tr><th>Fact</th><th>Source</th><th>Use it like this</th></tr></thead><tbody><tr><td data-col="fact">Britain's Trade Marks Registration Act 1875 let makers register their marks for the first time. Registration opened on 1 January 1876</td><td data-col="source">UK Intellectual Property Office blog, Jan 2026; GOV.UK</td><td data-col="use it like this">"In 1875 Britain passed a law to register marks. It opened on 1 January 1876"</td></tr><tr><td data-col="fact">Bass Brewery's red triangle became UK trade mark number 1 on that first day, and it's still registered</td><td data-col="source">UK Intellectual Property Office blog, Jan 2026; GOV.UK</td><td data-col="use it like this">"Trade mark number 1 is a red triangle on a beer label"</td></tr></tbody></table></div>
+<p>Not used on purpose: the story of a Bass worker queuing all night to be first. Historians say there's no proof of it.</p>
+<h2>Reel: script guide</h2>
+<p>A guide, not a script to read word for word.</p>
+<p><strong>Board before you start:</strong> "DAY 4 / 21" in the corner.</p>
+<div class="steps"><div class="step"><div class="step-head"><strong>Hook</strong><span class="time">0 to 3 s</span></div><p class="say">"Britain's trade mark number 1 is a red triangle on a beer label."</p><div class="board"><span>Board</span>Draw a triangle. Write "No. 1"</div></div><div class="step"><div class="step-head"><strong>Before factories</strong><span class="time">3 to 15 s</span></div><p class="say">Before factories, you mostly bought from people you knew. The baker down the road. You knew their face.</p><div class="board"><span>Board</span>Draw a small shop with a person in it</div></div><div class="step"><div class="step-head"><strong>Then factories</strong><span class="time">15 to 30 s</span></div><p class="say">Factories made goods in large numbers and sent them far away. The buyer and the maker didn't meet. Buyers needed a way to trust someone they couldn't see.</p><div class="board"><span>Board</span>Draw a factory, a long arrow, a buyer at the end</div></div><div class="step"><div class="step-head"><strong>The law</strong><span class="time">30 to 45 s</span></div><p class="say">In 1875, Britain passed a law to register marks. On 1 January 1876, Bass Brewery's red triangle became number 1. It's still registered today.</p><div class="board"><span>Board</span>Write "1 Jan 1876"</div></div><div class="step"><div class="step-head"><strong>Local picture</strong><span class="time">45 to 60 s</span></div><p class="say">"Picture buying from a hawker in traffic. You haven't met her. What makes you pick one pack over another? The name on it, and what you've heard about that name."</p><div class="board"><span>Board</span>Draw a car window and a hand with a pack</div></div><div class="step"><div class="step-head"><strong>Try this today</strong><span class="time">60 to 75 s</span></div><p class="say">"People meet your name before they meet you. List what a stranger sees first: a referral, your profile, a post someone shared."</p><div class="board"><span>Board</span>Write "Before they meet me: ____"</div></div><div class="step"><div class="step-head"><strong>Next step</strong><span class="time">75 to 85 s</span></div><p class="say">"Follow. Tomorrow, Day 5: when brands started selling feelings."</p></div></div>
+<div class="copybox"><div class="copybox-head"><span class="label">Caption (TikTok, Instagram, Facebook Reels)</span><span class="meta">25 words</span><button class="copy" type="button">Copy</button></div><pre class="copytext">Day 4 of 21. Trade mark number 1 is a red triangle from 1876. What does a stranger see of you before they meet you?</pre></div>
+<h2>Carousel: 9 slides</h2>
+<div class="slides-bar"><button class="copy" type="button" data-text="Slide 1: How strangers learned to trust products. (Small: Brand Foundation · Day 4 of 21)
+
+Slide 2: Before factories, you mostly bought from people you knew. You knew the baker&#x27;s face.
+
+Slide 3: Then factories made goods in large numbers and sent them far away. The buyer and the maker didn&#x27;t meet.
+
+Slide 4: Buyers needed a way to trust a maker they couldn&#x27;t see.
+
+Slide 5: 1875: Britain passed a law to register trade marks. It opened on 1 January 1876.
+
+Slide 6: Trade mark number 1: Bass Brewery&#x27;s red triangle. It&#x27;s still registered today.
+
+Slide 7: It&#x27;s the same for you. People meet your name before they meet you.
+
+Slide 8: Try this today: list what a stranger sees of you first. A referral, your profile, a post someone shared.
+
+Slide 9: Tomorrow, Day 5: when brands started selling feelings. Follow Joseph Digba.">Copy all slides</button></div><div class="slides"><div class="slide"><span class="num">1</span><p>How strangers learned to trust products. (Small: Brand Foundation · Day 4 of 21)</p><button class="copy small" type="button" data-text="How strangers learned to trust products. (Small: Brand Foundation · Day 4 of 21)">Copy</button></div><div class="slide"><span class="num">2</span><p>Before factories, you mostly bought from people you knew. You knew the baker's face.</p><button class="copy small" type="button" data-text="Before factories, you mostly bought from people you knew. You knew the baker&#x27;s face.">Copy</button></div><div class="slide"><span class="num">3</span><p>Then factories made goods in large numbers and sent them far away. The buyer and the maker didn't meet.</p><button class="copy small" type="button" data-text="Then factories made goods in large numbers and sent them far away. The buyer and the maker didn&#x27;t meet.">Copy</button></div><div class="slide"><span class="num">4</span><p>Buyers needed a way to trust a maker they couldn't see.</p><button class="copy small" type="button" data-text="Buyers needed a way to trust a maker they couldn&#x27;t see.">Copy</button></div><div class="slide"><span class="num">5</span><p>1875: Britain passed a law to register trade marks. It opened on 1 January 1876.</p><button class="copy small" type="button" data-text="1875: Britain passed a law to register trade marks. It opened on 1 January 1876.">Copy</button></div><div class="slide"><span class="num">6</span><p>Trade mark number 1: Bass Brewery's red triangle. It's still registered today.</p><button class="copy small" type="button" data-text="Trade mark number 1: Bass Brewery&#x27;s red triangle. It&#x27;s still registered today.">Copy</button></div><div class="slide"><span class="num">7</span><p>It's the same for you. People meet your name before they meet you.</p><button class="copy small" type="button" data-text="It&#x27;s the same for you. People meet your name before they meet you.">Copy</button></div><div class="slide"><span class="num">8</span><p>Try this today: list what a stranger sees of you first. A referral, your profile, a post someone shared.</p><button class="copy small" type="button" data-text="Try this today: list what a stranger sees of you first. A referral, your profile, a post someone shared.">Copy</button></div><div class="slide"><span class="num">9</span><p>Tomorrow, Day 5: when brands started selling feelings. Follow Joseph Digba.</p><button class="copy small" type="button" data-text="Tomorrow, Day 5: when brands started selling feelings. Follow Joseph Digba.">Copy</button></div></div>
+<div class="copybox"><div class="copybox-head"><span class="label">Caption (Instagram, TikTok, LinkedIn)</span><span class="meta">53 words</span><button class="copy" type="button">Copy</button></div><pre class="copytext">Factories meant buyers no longer met the makers.
+A mark on the pack had to earn their trust.
+
+Britain registered its first trade mark in 1876. It&#x27;s still in use.
+
+Your name does that job for you now. Swipe through, then try today&#x27;s action.
+
+What makes you trust a brand you haven&#x27;t tried?</pre></div>
+<h2>Text post: Facebook</h2>
+<p class="meta-line">Type: Teach one idea · Hook type: Detail</p>
+<div class="copybox"><div class="copybox-head"><span class="label">Text post: Facebook</span><span class="meta">205 words</span><button class="copy" type="button">Copy</button></div><pre class="copytext">The UK&#x27;s first trade mark is a red triangle on a beer label.
+It was registered on 1 January 1876.
+
+Before factories, you mostly bought from people you knew. You knew the baker&#x27;s face, so you knew what you were getting.
+
+Then factories started making goods in large numbers and sending them far away. The buyer and the maker didn&#x27;t meet.
+
+Buyers needed a way to trust a maker they couldn&#x27;t see. The mark on the pack did that job.
+
+In 1875, Britain passed a law that let makers register their marks. Registration opened on 1 January 1876, and Bass Brewery&#x27;s red triangle became number 1. It&#x27;s still registered today.
+
+Picture buying from a hawker in traffic. You haven&#x27;t met her, and you may not see her again. What makes you pick one pack over another? The name on it, and what you&#x27;ve heard about that name.
+
+People meet your name the same way, before they meet you. A friend&#x27;s referral, or your LinkedIn profile.
+
+Today&#x27;s action: list what a stranger sees of you before you ever meet. Start with what comes first.
+
+Tomorrow, Day 5: when brands started selling feelings.
+
+Tell me in the comments: what makes you trust a brand you haven&#x27;t tried?</pre></div>
+<h2>Verify before approving</h2>
+<ol><li><strong>Beer.</strong> Bass is a beer brand. If you'd rather not mention alcohol on your page, say "a red triangle on a label from 1876" and leave out what it was for.</li><li><strong>The hawker.</strong> An "imagine" picture, not a real event.</li></ol></section>
+<section id="day-05" data-nav="Day 5: When brands started selling feelings"><header class="sec-head"><h1>Day 5: When brands started selling feelings</h1><span class="chip done">approved 4 Dec</span></header><p class="meta-line">Fri 11 Dec 2026 · Series 1, Brand Foundation · Status: approved 4 Dec</p>
+<ul><li>Reel: TikTok, Instagram Reels, Facebook Reels</li><li>Text post: LinkedIn and Facebook (no carousel today)</li><li>Reader's action: write the one feeling you want people to leave with</li></ul>
+<h2>Facts used (checked 23 Nov 2026)</h2>
+<div class="tablewrap"><table><thead><tr><th>Fact</th><th>Source</th><th>Use it like this</th></tr></thead><tbody><tr><td data-col="fact">Nike's "Just Do It" line started in 1988, written by Dan Wieden of the agency Wieden+Kennedy</td><td data-col="source">NPR, Oct 2022; Mediavillage</td><td data-col="use it like this">"In 1988, Nike started using 'Just Do It'"</td></tr><tr><td data-col="fact">The first "Just Do It" TV ad showed Walt Stack, a San Francisco runner then in his 80s</td><td data-col="source">Mediavillage; NPR</td><td data-col="use it like this">"The first ad showed a runner in his 80s"</td></tr><tr><td data-col="fact">Joseph's definition: "Your brand is how people feel when they encounter you"</td><td data-col="source">Story Bible, waakye seller answer [confirmed]</td><td data-col="use it like this">His own words</td></tr></tbody></table></div>
+<p>Not used on purpose: the story that the line came from a prisoner's last words. It's widely repeated but I found no primary source.</p>
+<h2>Reel: script guide</h2>
+<p>A guide, not a script to read word for word.</p>
+<p><strong>Board before you start:</strong> "DAY 5 / 21" in the corner.</p>
+<div class="steps"><div class="step"><div class="step-head"><strong>Hook</strong><span class="time">0 to 3 s</span></div><p class="say">"In 1988, Nike made an ad with a runner in his 80s. It said almost nothing about the shoes."</p><div class="board"><span>Board</span>Write "1988"</div></div><div class="step"><div class="step-head"><strong>The ad</strong><span class="time">3 to 20 s</span></div><p class="say">It showed him running in San Francisco and ended with three words: Just Do It. Nike sells shoes. The ad was about a feeling: you can get out there at any age.</p><div class="board"><span>Board</span>Draw a stick runner. Write "Just Do It"</div></div><div class="step"><div class="step-head"><strong>Recap of the week</strong><span class="time">20 to 35 s</span></div><p class="say">Days 2 to 4 were about marks. Whose it is. Who made it. Can I trust it. Then brands went further. They started selling how you feel.</p><div class="board"><span>Board</span>Draw 3 boxes, then an arrow to a heart</div></div><div class="step"><div class="step-head"><strong>Your definition</strong><span class="time">35 to 55 s</span></div><p class="say">"Your logo is the mark. Your brand is how people feel when they deal with you. How you serve them, how you look, how you present yourself."</p><div class="board"><span>Board</span>Write "Logo = mark" and "Brand = feeling"</div></div><div class="step"><div class="step-head"><strong>Try this today</strong><span class="time">55 to 70 s</span></div><p class="say">"Write the one feeling you want people to leave with after they deal with you. One word is enough."</p><div class="board"><span>Board</span>Write "They leave feeling ____"</div></div><div class="step"><div class="step-head"><strong>Next step</strong><span class="time">70 to 80 s</span></div><p class="say">"Follow. Tomorrow, Day 6: how personal brands began."</p></div></div>
+<div class="copybox"><div class="copybox-head"><span class="label">Caption (TikTok, Instagram, Facebook Reels)</span><span class="meta">23 words</span><button class="copy" type="button">Copy</button></div><pre class="copytext">Day 5 of 21. Nike sells shoes. Its most famous ad was about a feeling. What feeling do people leave your work with?</pre></div>
+<h2>Text post: LinkedIn and Facebook</h2>
+<p class="meta-line">Type: Teach one idea · Hook type: Detail</p>
+<div class="copybox"><div class="copybox-head"><span class="label">Text post: LinkedIn and Facebook</span><span class="meta">184 words</span><button class="copy" type="button">Copy</button></div><pre class="copytext">In 1988, Nike ran an ad with a runner in his 80s.
+It said almost nothing about the shoes.
+
+It showed him out running in San Francisco and ended with three words: Just Do It.
+
+Nike sells shoes. The ad was about a feeling: you can get out there and move at any age.
+
+This week we&#x27;ve followed brands as marks. A mark to say whose it is. A mark to say who made it. A mark to help a stranger trust a product.
+
+Then brands went further. They started selling how you feel.
+
+I tell people: &quot;Your brand is how people feel when they encounter you.&quot; Your logo is only the mark. The way you serve people and present yourself forms a picture of you in their head.
+
+That feeling decides if they come back or stay away.
+
+Today&#x27;s action: write the one feeling you want people to leave with after they deal with you. One word is enough. Safe, or clear on what to do next.
+
+Tomorrow, Day 6: how personal brands began.
+
+What feeling do people leave your work with today?</pre></div>
+<h2>Verify before approving</h2>
+<ol><li><strong>Nike.</strong> Fine to name: it's a well-known public campaign, and you're describing it, not using their logo. Don't show the swoosh in the video.</li><li><strong>"You can get out there and move at any age."</strong> My reading of the ad, not Nike's words. It's fair, but it's an opinion.</li></ol></section>
+<section id="day-06" data-nav="Day 6: How personal brands began"><header class="sec-head"><h1>Day 6: How personal brands began</h1><span class="chip done">approved 4 Dec</span></header><p class="meta-line">Sat 12 Dec 2026 · Series 1, Brand Foundation · Status: approved 4 Dec</p>
+<ul><li>Reel: TikTok, Instagram Reels, Facebook Reels</li><li>Carousel: Instagram, TikTok photo mode, LinkedIn (PDF)</li><li>Text post: Facebook (LinkedIn gets the carousel today)</li><li>Reader's action: search your own name and write down what comes up</li></ul>
+<h2>Facts used (checked 23 Nov 2026)</h2>
+<div class="tablewrap"><table><thead><tr><th>Fact</th><th>Source</th><th>Use it like this</th></tr></thead><tbody><tr><td data-col="fact">Tom Peters wrote "The Brand Called You" for Fast Company magazine in 1997 (August/September issue)</td><td data-col="source">strategy+business; tompeters.com</td><td data-col="use it like this">"In 1997, Tom Peters wrote 'The Brand Called You'"</td></tr><tr><td data-col="fact">His point: you are the head of marketing for your own name ("head marketer for the brand called You")</td><td data-col="source">tompeters.com</td><td data-col="use it like this">Paraphrase, credit him</td></tr><tr><td data-col="fact">Many credit the article with starting personal branding</td><td data-col="source">tompeters.com; strategy+business</td><td data-col="use it like this">"Many people say that article started personal branding." Don't say "the first"</td></tr><tr><td data-col="fact">Joseph posted every design in his old students' group "to get myself visible". An old schoolmate asked him for a UI/UX designer; he found one through his design communities; then he was connected to old students at the University of Ghana who needed designs for a fireside chat</td><td data-col="source">Story Bible, "How he got into Konnected Minds" [confirmed]</td><td data-col="use it like this">His own story. The schoolmate is not named</td></tr></tbody></table></div>
+<h2>Reel: script guide</h2>
+<p>A guide, not a script to read word for word.</p>
+<p><strong>Board before you start:</strong> "DAY 6 / 21" in the corner.</p>
+<div class="steps"><div class="step"><div class="step-head"><strong>Hook</strong><span class="time">0 to 3 s</span></div><p class="say">"In 1997, a business writer told workers to treat their name like a brand."</p><div class="board"><span>Board</span>Write "1997"</div></div><div class="step"><div class="step-head"><strong>The article</strong><span class="time">3 to 20 s</span></div><p class="say">Tom Peters wrote "The Brand Called You" in Fast Company. His point: you're the head of marketing for your own name. Many people say that article started personal branding.</p><div class="board"><span>Board</span>Write "The Brand Called You"</div></div><div class="step"><div class="step-head"><strong>The internet</strong><span class="time">20 to 35 s</span></div><p class="say">Then the internet gave anyone a stage. Before, only companies could pay to be seen. Now a teacher or a banker can post and be found.</p><div class="board"><span>Board</span>Draw a phone with a small person inside</div></div><div class="step"><div class="step-head"><strong>Your story</strong><span class="time">35 to 55 s</span></div><p class="say">After school you posted every design in your old students' group so people would see you. A schoolmate saw them and asked for help. That led to your next jobs.</p><div class="board"><span>Board</span>Draw a chat bubble with a small design inside</div></div><div class="step"><div class="step-head"><strong>Try this today</strong><span class="time">55 to 70 s</span></div><p class="say">"Search your full name. Write down what comes up. Is that what you want to be known for?"</p><div class="board"><span>Board</span>Draw a search bar with "your name"</div></div><div class="step"><div class="step-head"><strong>Next step</strong><span class="time">70 to 80 s</span></div><p class="say">"Follow. Tomorrow, Day 7: AI can make your logo. Where branding goes next."</p></div></div>
+<div class="copybox"><div class="copybox-head"><span class="label">Caption (TikTok, Instagram, Facebook Reels)</span><span class="meta">16 words</span><button class="copy" type="button">Copy</button></div><pre class="copytext">Day 6 of 21. Your name is already online. What comes up when someone searches it?</pre></div>
+<h2>Carousel: 9 slides</h2>
+<div class="slides-bar"><button class="copy" type="button" data-text="Slide 1: How personal brands began. (Small: Brand Foundation · Day 6 of 21)
+
+Slide 2: 1997: Tom Peters wrote &quot;The Brand Called You&quot; for Fast Company magazine.
+
+Slide 3: His idea: you&#x27;re the head of marketing for your own name.
+
+Slide 4: Many people say that article started personal branding.
+
+Slide 5: Then the internet gave anyone a stage. A teacher or a banker can post and be found, without paying for ads.
+
+Slide 6: Some of my first jobs came from posting my work in my old students&#x27; group.
+
+Slide 7: Your name is already online. What do people find when they search it?
+
+Slide 8: Try this today: search your full name. Write down what comes up. Is it what you want to be known for?
+
+Slide 9: Tomorrow, Day 7: AI can make your logo. Where branding goes next. Follow Joseph Digba.">Copy all slides</button></div><div class="slides"><div class="slide"><span class="num">1</span><p>How personal brands began. (Small: Brand Foundation · Day 6 of 21)</p><button class="copy small" type="button" data-text="How personal brands began. (Small: Brand Foundation · Day 6 of 21)">Copy</button></div><div class="slide"><span class="num">2</span><p>1997: Tom Peters wrote "The Brand Called You" for Fast Company magazine.</p><button class="copy small" type="button" data-text="1997: Tom Peters wrote &quot;The Brand Called You&quot; for Fast Company magazine.">Copy</button></div><div class="slide"><span class="num">3</span><p>His idea: you're the head of marketing for your own name.</p><button class="copy small" type="button" data-text="His idea: you&#x27;re the head of marketing for your own name.">Copy</button></div><div class="slide"><span class="num">4</span><p>Many people say that article started personal branding.</p><button class="copy small" type="button" data-text="Many people say that article started personal branding.">Copy</button></div><div class="slide"><span class="num">5</span><p>Then the internet gave anyone a stage. A teacher or a banker can post and be found, without paying for ads.</p><button class="copy small" type="button" data-text="Then the internet gave anyone a stage. A teacher or a banker can post and be found, without paying for ads.">Copy</button></div><div class="slide"><span class="num">6</span><p>Some of my first jobs came from posting my work in my old students' group.</p><button class="copy small" type="button" data-text="Some of my first jobs came from posting my work in my old students&#x27; group.">Copy</button></div><div class="slide"><span class="num">7</span><p>Your name is already online. What do people find when they search it?</p><button class="copy small" type="button" data-text="Your name is already online. What do people find when they search it?">Copy</button></div><div class="slide"><span class="num">8</span><p>Try this today: search your full name. Write down what comes up. Is it what you want to be known for?</p><button class="copy small" type="button" data-text="Try this today: search your full name. Write down what comes up. Is it what you want to be known for?">Copy</button></div><div class="slide"><span class="num">9</span><p>Tomorrow, Day 7: AI can make your logo. Where branding goes next. Follow Joseph Digba.</p><button class="copy small" type="button" data-text="Tomorrow, Day 7: AI can make your logo. Where branding goes next. Follow Joseph Digba.">Copy</button></div></div>
+<div class="copybox"><div class="copybox-head"><span class="label">Caption (Instagram, TikTok, LinkedIn)</span><span class="meta">46 words</span><button class="copy" type="button">Copy</button></div><pre class="copytext">In 1997, Tom Peters said your name is a brand.
+The internet made that true for anyone.
+
+Some of my first jobs came from posting my work where people could see it.
+
+Swipe through, then try today&#x27;s action.
+
+What came up when you searched your name?</pre></div>
+<h2>Text post: Facebook</h2>
+<p class="meta-line">Type: Story to lesson · Hook type: Detail</p>
+<div class="copybox"><div class="copybox-head"><span class="label">Text post: Facebook</span><span class="meta">211 words</span><button class="copy" type="button">Copy</button></div><pre class="copytext">In 1997, Tom Peters wrote &quot;The Brand Called You&quot;.
+He told workers to treat their own name like a brand.
+
+It ran in Fast Company magazine. His point: you are the head of marketing for your own name. Many people say that article started personal branding.
+
+Then the internet made it possible for anyone. Before, only companies could pay to be seen. Now a teacher or a banker can post and be found.
+
+Some of my first jobs came this way.
+
+After school, I posted every design I made in our old students&#x27; group. I wanted people to see me.
+
+An old schoolmate saw the posts and asked if I knew a UI/UX designer. I found him one through my design communities. Then he connected me to old students at the University of Ghana who needed designs for a fireside chat.
+
+If I&#x27;d kept those designs on my phone, those jobs wouldn&#x27;t have come.
+
+Your name is already online. What matters is what people find when they search it.
+
+Today&#x27;s action: search your full name on Google. Write down what comes up. Is that what you want to be known for?
+
+Tomorrow, Day 7: AI can make your logo. Where branding goes next.
+
+What came up when you searched your name?</pre></div>
+<h2>Verify before approving</h2>
+<ol><li><strong>"After school."</strong> The Story Bible says you posted the designs "after school". Is that after SHS? If yes, say "After SHS".</li><li><strong>The schoolmate is Emmanuel.</strong> Not named here either. If he OKs Day 1, you can name him here too, or keep both unnamed so readers don't connect them.</li></ol></section>
+<section id="day-07" data-nav="Day 7: AI can make your logo. Where branding goes next"><header class="sec-head"><h1>Day 7: AI can make your logo. Where branding goes next</h1><span class="chip done">approved 4 Dec</span></header><p class="meta-line">Sun 13 Dec 2026 · Series 1, Brand Foundation · Status: approved 4 Dec</p>
+<ul><li>Reel: TikTok, Instagram Reels, Facebook Reels</li><li>Text post: LinkedIn and Facebook (no carousel today)</li><li>Reader's action: ask an AI tool to write a post about your work, then mark what it got wrong</li></ul>
+<h2>Facts used</h2>
+<p>All from the Story Bible [confirmed]:</p>
+<ul><li>"AI can generate logo for you, pick colors for you. But who are you?" (Ghana branding answer)</li><li>"They can feed their strategy into the AI system. And then AI will now know who they are." "That's my pain point. That's what I want to eliminate." (Ghana branding answer)</li><li>He learned HTML and CSS, then moved to building with AI: "Why don't I use AI to do it and then focus on design?"</li></ul>
+<h2>Reel: script guide</h2>
+<p>A guide, not a script to read word for word.</p>
+<p><strong>Board before you start:</strong> "DAY 7 / 21" in the corner.</p>
+<div class="steps"><div class="step"><div class="step-head"><strong>Hook</strong><span class="time">0 to 3 s</span></div><p class="say">"AI can design your logo and pick your colours. Ask it who you are, and it has no answer."</p><div class="board"><span>Board</span>Write "AI: logo ✓ colours ✓ who are you? ?"</div></div><div class="step"><div class="step-head"><strong>You use it too</strong><span class="time">3 to 15 s</span></div><p class="say">You're not against AI. You learned HTML and CSS, then started building websites with AI doing the code, so you can focus on design.</p><div class="board"><span>Board</span>Draw a laptop</div></div><div class="step"><div class="step-head"><strong>The gap</strong><span class="time">15 to 35 s</span></div><p class="say">AI can make the look. It doesn't know who you serve, how you talk to them, or why people should pick you. That's strategy, and it has to come from you.</p><div class="board"><span>Board</span>Draw a house: roof labelled "AI can do this", empty foundation labelled "only you"</div></div><div class="step"><div class="step-head"><strong>Where it's going</strong><span class="time">35 to 55 s</span></div><p class="say">When you know your strategy, you can feed it into AI, and then it knows who you are. Anyone can make visuals now, so knowing who you are matters more.</p><div class="board"><span>Board</span>Arrow from "strategy" into the laptop</div></div><div class="step"><div class="step-head"><strong>Try this today</strong><span class="time">55 to 70 s</span></div><p class="say">"Ask an AI tool to write a short post about your work. Then mark every line that's generic or wrong. That's what your strategy has to fill."</p><div class="board"><span>Board</span>Write "AI got wrong: ____"</div></div><div class="step"><div class="step-head"><strong>Next step</strong><span class="time">70 to 80 s</span></div><p class="say">"That's week one done. Follow. Tomorrow, Day 8: a logo plus 3 colours is not a brand."</p></div></div>
+<div class="copybox"><div class="copybox-head"><span class="label">Caption (TikTok, Instagram, Facebook Reels)</span><span class="meta">28 words</span><button class="copy" type="button">Copy</button></div><pre class="copytext">Day 7 of 21. AI can make the look. It can&#x27;t tell anyone who you are. Ask it to write about your work. What did it get wrong?</pre></div>
+<h2>Text post: LinkedIn and Facebook</h2>
+<p class="meta-line">Type: Contrarian view · Hook type: Claim</p>
+<div class="copybox"><div class="copybox-head"><span class="label">Text post: LinkedIn and Facebook</span><span class="meta">212 words</span><button class="copy" type="button">Copy</button></div><pre class="copytext">AI can design your logo and pick your colours.
+Ask it who you are, and it has no answer.
+
+For six days we&#x27;ve followed branding from hot irons to the internet. Today, where it&#x27;s going.
+
+I use AI in my own work. I learned HTML and CSS, then moved to building websites with AI writing the code. It frees me to focus on design.
+
+So I&#x27;m not against it. But I can see what it misses.
+
+AI can make the look. It doesn&#x27;t know who you serve, how you talk to them, or why people should pick you over the next person. That&#x27;s strategy, and it has to come from you.
+
+Once you know those answers, AI gets useful. You can feed your strategy into it, and then it knows who you are. Helping experts get to that point is the work I want to do.
+
+Anyone can make good visuals now. So knowing who you are counts for more now.
+
+Today&#x27;s action: ask an AI tool to write a short post about your work. Then mark every line that&#x27;s generic or wrong about you. Your strategy has to fill those gaps.
+
+Tomorrow, Day 8: a logo plus 3 colours is not a brand.
+
+What did the AI get wrong about you?</pre></div>
+<h2>Verify before approving</h2>
+<ol><li><strong>New action for Day 7.</strong> The plan said "Write what makes your way different", but Day 14 is all about that. I changed it to the AI test so the two days don't repeat. OK?</li><li><strong>Day 8 overlap.</strong> Your approved Day 8 post also says "AI can make one and pick your colours in a minute." When I prepare Day 8, I'll cut that line so the same point isn't made two days running.</li><li><strong>"Building websites with AI."</strong> True for Munar Energy. The post doesn't name the client.</li></ol></section>
+<section id="day-08" data-nav="Day 8: A logo plus 3 colours is not a brand"><header class="sec-head"><h1>Day 8: A logo plus 3 colours is not a brand</h1><span class="chip done">approved 4 Dec</span></header><p class="meta-line">Mon 14 Dec 2026 · Series 1, Brand Foundation · Status: approved 4 Dec</p>
+<ul><li>Reel: TikTok, Instagram Reels, Facebook Reels</li><li>Text post: LinkedIn and Facebook (no carousel today)</li><li>Reader's action: cover your logo. What still tells people it's you?</li></ul>
+<h2>Facts used</h2>
+<p>All from the Story Bible [confirmed], Ghana branding answer:</p>
+<ul><li>"Once they get logo plus 3 colors, they are good to go. They think they are branded."</li><li>Coca-Cola: the bottle shape alone, or the stripe on a design with no words, tells you who it is.</li><li>"Even if you take the logo off, your brand should still be recognizable."</li></ul>
+<h2>This is your approved post, trimmed</h2>
+<p>Your approved test post (21 Nov) covered four ideas. Three of them now have their own day, so I cut them here to avoid saying the same thing twice in one week:</p>
+<ul><li>"AI can make one and pick your colours" is now Day 7.</li><li>The house picture is now Day 11.</li><li>"Ages 18 to 35 is too broad" is now Day 12.</li></ul>
+<p>What's left is the logo and the Coca-Cola bottle, plus one new line on how Coca-Cola got there, from your own answer. Approve the trimmed version or tell me to keep the original.</p>
+<h2>Reel: script guide</h2>
+<p>A guide, not a script to read word for word.</p>
+<p><strong>Board before you start:</strong> "DAY 8 / 21" in the corner.</p>
+<div class="steps"><div class="step"><div class="step-head"><strong>Hook</strong><span class="time">0 to 3 s</span></div><p class="say">"Your logo is not your brand."</p><div class="board"><span>Board</span>Write "LOGO ≠ BRAND"</div></div><div class="step"><div class="step-head"><strong>What people think</strong><span class="time">3 to 15 s</span></div><p class="say">Most business owners get a logo and 3 colours and think they're branded. Then they post flyers for every holiday and call it branding.</p><div class="board"><span>Board</span>Draw a logo circle and 3 colour dots. Tick next to them</div></div><div class="step"><div class="step-head"><strong>The picture</strong><span class="time">15 to 35 s</span></div><p class="say">"Picture a Coca-Cola bottle with no label and no red. You still know it's Coca-Cola. The shape tells you."</p><div class="board"><span>Board</span>Draw a simple bottle outline. No label, no logo</div></div><div class="step"><div class="step-head"><strong>How they got there</strong><span class="time">35 to 50 s</span></div><p class="say">They kept the same shape, the same stripe and the same look for years. That's a brand system. Take the logo off, and people still know it's you.</p><div class="board"><span>Board</span>Draw a wavy stripe next to the bottle</div></div><div class="step"><div class="step-head"><strong>Try this today</strong><span class="time">50 to 65 s</span></div><p class="say">"Cover your logo on your flyer, your page or your shop front. What still tells people it's you?"</p><div class="board"><span>Board</span>Cover the logo circle with your hand or a sticky note</div></div><div class="step"><div class="step-head"><strong>Next step</strong><span class="time">65 to 75 s</span></div><p class="say">"Follow. Tomorrow, Day 9: brand and branding are not the same thing."</p></div></div>
+<div class="copybox"><div class="copybox-head"><span class="label">Caption (TikTok, Instagram, Facebook Reels)</span><span class="meta">17 words</span><button class="copy" type="button">Copy</button></div><pre class="copytext">Day 8 of 21. If someone covered your logo today, what would still tell people it&#x27;s you?</pre></div>
+<h2>Text post: LinkedIn and Facebook</h2>
+<p class="meta-line">Type: Teach one idea · Hook type: Claim</p>
+<div class="copybox"><div class="copybox-head"><span class="label">Text post: LinkedIn and Facebook</span><span class="meta">148 words</span><button class="copy" type="button">Copy</button></div><pre class="copytext">Most business owners I meet think they&#x27;re branded.
+They have a logo and 3 colours. Done.
+
+Then they post flyers for every holiday and call it branding.
+
+A logo and colours are the easy part. Anyone can get them now, so they can&#x27;t be what sets you apart.
+
+Picture a Coca-Cola bottle with no label and no red.
+You still know it&#x27;s Coca-Cola. The shape tells you.
+
+Coca-Cola got there by using the same shape, the same stripe and the same look, again and again. That&#x27;s a brand system.
+
+A strong brand works like that. Take the logo off, and people still know it&#x27;s you.
+
+Today&#x27;s action: cover your logo on your flyer, your page or your shop front. Then look at what&#x27;s left.
+
+Tomorrow, Day 9: brand and branding are not the same thing.
+
+If someone covered your logo today, what would still tell people it&#x27;s you?</pre></div>
+<h2>Verify before approving</h2>
+<ol><li><strong>Trimmed approved post.</strong> Approved by Joseph, 1 Dec.</li><li><strong>Coca-Cola in the video.</strong> Draw a plain bottle outline. Don't draw their logo or write their name in their script.</li></ol></section>
+<section id="day-09" data-nav="Day 9: Brand vs branding"><header class="sec-head"><h1>Day 9: Brand vs branding</h1><span class="chip done">approved 4 Dec</span></header><p class="meta-line">Tue 15 Dec 2026 · Series 1, Brand Foundation · Status: approved 4 Dec</p>
+<ul><li>Reel: TikTok, Instagram Reels, Facebook Reels</li><li>Carousel: Instagram, TikTok photo mode, LinkedIn (PDF)</li><li>Text post: Facebook (LinkedIn gets the carousel today)</li><li>Reader's action: ask 3 customers how they'd describe you to a friend</li></ul>
+<h2>Facts used</h2>
+<ul><li>Your definition [confirmed, Ghana branding answer]: brand is the feeling people get when they deal with you, what they say about you when you're not around, your reputation. Branding is how you show up and how people recognise you. "Brand is emotional, branding is physical, visual."</li><li>The two waakye sellers, Auntie Ama and Auntie Mansa, from the opening of <em>Beyond the Paint Job</em> (your own story, retold in your voice). It's an "imagine" scene, not a real event.</li></ul>
+<p>The two rice shops are kept for Day 18, so the same picture isn't used twice.</p>
+<h2>Reel: script guide</h2>
+<p>A guide, not a script to read word for word.</p>
+<p><strong>Board before you start:</strong> "DAY 9 / 21" in the corner. Split the board down the middle.</p>
+<div class="steps"><div class="step"><div class="step-head"><strong>Hook</strong><span class="time">0 to 3 s</span></div><p class="say">"Brand and branding are not the same thing."</p><div class="board"><span>Board</span>Write "BRAND" on the left, "BRANDING" on the right</div></div><div class="step"><div class="step-head"><strong>Brand</strong><span class="time">3 to 15 s</span></div><p class="say">Your brand is the feeling people get when they deal with you. What they say about you when you're not in the room.</p><div class="board"><span>Board</span>Under "Brand": draw a heart and a speech bubble</div></div><div class="step"><div class="step-head"><strong>Branding</strong><span class="time">15 to 25 s</span></div><p class="say">Branding is how you show up. Your logo, your colours, your look. How people recognise you.</p><div class="board"><span>Board</span>Under "Branding": draw an eye and a logo circle</div></div><div class="step"><div class="step-head"><strong>The short version</strong><span class="time">25 to 30 s</span></div><p class="say">"Brand is emotional. Branding is physical."</p><div class="board"><span>Board</span>Underline both words</div></div><div class="step"><div class="step-head"><strong>The picture</strong><span class="time">30 to 55 s</span></div><p class="say">"Picture two waakye sellers side by side. Same food. Auntie Ama greets you with a smile, remembers your name and packs it so no oil spills. Auntie Mansa frowns and hands it over without a word. Ama has a queue. Mansa's pot is still full."</p><div class="board"><span>Board</span>Draw two pots. A queue of stick people at one</div></div><div class="step"><div class="step-head"><strong>Try this today</strong><span class="time">55 to 70 s</span></div><p class="say">"Ask three customers how they'd describe you to a friend. Their words are your brand."</p><div class="board"><span>Board</span>Write "3 customers. Their words = your brand"</div></div><div class="step"><div class="step-head"><strong>Next step</strong><span class="time">70 to 80 s</span></div><p class="say">"Follow. Tomorrow, Day 10: what we get wrong about branding in Ghana."</p></div></div>
+<div class="copybox"><div class="copybox-head"><span class="label">Caption (TikTok, Instagram, Facebook Reels)</span><span class="meta">16 words</span><button class="copy" type="button">Copy</button></div><pre class="copytext">Day 9 of 21. Brand is emotional. Branding is physical. Which one are you working on?</pre></div>
+<h2>Carousel: 9 slides</h2>
+<div class="slides-bar"><button class="copy" type="button" data-text="Slide 1: Brand and branding are not the same thing. (Small: Brand Foundation · Day 9 of 21)
+
+Slide 2: Your brand is the feeling people get when they deal with you.
+
+Slide 3: It&#x27;s what they say about you when you&#x27;re not in the room.
+
+Slide 4: Branding is how you show up. Your logo, colours and look. How people recognise you.
+
+Slide 5: Brand is emotional. Branding is physical.
+
+Slide 6: Picture two waakye sellers. Same food. Auntie Ama smiles, remembers your name and packs it so no oil spills.
+
+Slide 7: Auntie Mansa frowns and hands it over without a word. Ama has the queue.
+
+Slide 8: Try this today: ask 3 customers how they&#x27;d describe you to a friend. Their words are your brand.
+
+Slide 9: Tomorrow, Day 10: what we get wrong about branding in Ghana. Follow Joseph Digba.">Copy all slides</button></div><div class="slides"><div class="slide"><span class="num">1</span><p>Brand and branding are not the same thing. (Small: Brand Foundation · Day 9 of 21)</p><button class="copy small" type="button" data-text="Brand and branding are not the same thing. (Small: Brand Foundation · Day 9 of 21)">Copy</button></div><div class="slide"><span class="num">2</span><p>Your brand is the feeling people get when they deal with you.</p><button class="copy small" type="button" data-text="Your brand is the feeling people get when they deal with you.">Copy</button></div><div class="slide"><span class="num">3</span><p>It's what they say about you when you're not in the room.</p><button class="copy small" type="button" data-text="It&#x27;s what they say about you when you&#x27;re not in the room.">Copy</button></div><div class="slide"><span class="num">4</span><p>Branding is how you show up. Your logo, colours and look. How people recognise you.</p><button class="copy small" type="button" data-text="Branding is how you show up. Your logo, colours and look. How people recognise you.">Copy</button></div><div class="slide"><span class="num">5</span><p>Brand is emotional. Branding is physical.</p><button class="copy small" type="button" data-text="Brand is emotional. Branding is physical.">Copy</button></div><div class="slide"><span class="num">6</span><p>Picture two waakye sellers. Same food. Auntie Ama smiles, remembers your name and packs it so no oil spills.</p><button class="copy small" type="button" data-text="Picture two waakye sellers. Same food. Auntie Ama smiles, remembers your name and packs it so no oil spills.">Copy</button></div><div class="slide"><span class="num">7</span><p>Auntie Mansa frowns and hands it over without a word. Ama has the queue.</p><button class="copy small" type="button" data-text="Auntie Mansa frowns and hands it over without a word. Ama has the queue.">Copy</button></div><div class="slide"><span class="num">8</span><p>Try this today: ask 3 customers how they'd describe you to a friend. Their words are your brand.</p><button class="copy small" type="button" data-text="Try this today: ask 3 customers how they&#x27;d describe you to a friend. Their words are your brand.">Copy</button></div><div class="slide"><span class="num">9</span><p>Tomorrow, Day 10: what we get wrong about branding in Ghana. Follow Joseph Digba.</p><button class="copy small" type="button" data-text="Tomorrow, Day 10: what we get wrong about branding in Ghana. Follow Joseph Digba.">Copy</button></div></div>
+<div class="copybox"><div class="copybox-head"><span class="label">Caption (Instagram, TikTok, LinkedIn)</span><span class="meta">34 words</span><button class="copy" type="button">Copy</button></div><pre class="copytext">Brand is emotional. Branding is physical.
+
+You can buy branding. A brand is earned, one customer at a time.
+
+Swipe through, then try today&#x27;s action.
+
+How would your customers describe you to a friend?</pre></div>
+<h2>Text post: Facebook</h2>
+<p class="meta-line">Type: Teach one idea · Hook type: Local</p>
+<div class="copybox"><div class="copybox-head"><span class="label">Text post: Facebook</span><span class="meta">177 words</span><button class="copy" type="button">Copy</button></div><pre class="copytext">Picture two waakye sellers on the same street.
+Same food. One has a queue, the other a full pot.
+
+Auntie Ama greets you with a smile. She remembers your name and packs your food so no oil spills on your clothes.
+
+Auntie Mansa frowns, drops the food in a thin bag and hands it over without a word.
+
+Their waakye could taste the same. People still queue at Ama&#x27;s.
+
+Ama and Mansa show you the gap between brand and branding.
+
+Your brand is the feeling people get when they deal with you. It&#x27;s what they say about you when you&#x27;re not in the room.
+
+Branding is how you show up. Your logo, your colours, your look. How people recognise you.
+
+Brand is emotional. Branding is physical.
+
+You can pay a designer for branding. Your brand comes from how you treat people, every day.
+
+Today&#x27;s action: ask three customers how they&#x27;d describe you to a friend. Write down their exact words.
+
+Tomorrow, Day 10: what we get wrong about branding in Ghana.
+
+How would your customers describe you?</pre></div>
+<h2>Verify before approving</h2>
+<ol><li><strong>Book story.</strong> Approved by Joseph, 1 Dec. OK to use Auntie Ama and Auntie Mansa now.</li></ol></section>
+<section id="day-10" data-nav="Day 10: Branding in Ghana: what we get wrong"><header class="sec-head"><h1>Day 10: Branding in Ghana: what we get wrong</h1><span class="chip done">approved 4 Dec</span></header><p class="meta-line">Wed 16 Dec 2026 · Series 1, Brand Foundation · Status: approved 4 Dec</p>
+<ul><li>Reel: TikTok, Instagram Reels, Facebook Reels</li><li>Text post: LinkedIn and Facebook (no carousel today)</li><li>Reader's action: list what you spent on looks this year, and what you spent on getting clear</li></ul>
+<h2>Facts used</h2>
+<p>All from the Story Bible [confirmed]:</p>
+<ul><li>"Most people think when they are starting a business, the first thing they think they need is logo, which is wrong." (Ghana branding answer)</li><li>Clients ask: "I want a flyer, I want a logo, how much is it?" What they may need is clarity in their message. "If your visual is nice but your messaging is not clear, you'll miss your audience." (Contrarian answer)</li><li>"They might be wasting money on visuals. Meanwhile, their messaging is not clear." (Contrarian answer)</li></ul>
+<p>The DM story (people leave when he asks questions) is kept for Day 14.</p>
+<h2>Reel: script guide</h2>
+<p>A guide, not a script to read word for word.</p>
+<p><strong>Board before you start:</strong> "DAY 10 / 21" in the corner.</p>
+<div class="steps"><div class="step"><div class="step-head"><strong>Hook</strong><span class="time">0 to 3 s</span></div><p class="say">"'I want a logo. How much is it?' That's the message I get most."</p><div class="board"><span>Board</span>Write the quote in a chat bubble</div></div><div class="step"><div class="step-head"><strong>Mistake 1</strong><span class="time">3 to 20 s</span></div><p class="say">When many people in Ghana start a business, the first thing they think they need is a logo. They start with the look.</p><div class="board"><span>Board</span>Write "1. Logo first"</div></div><div class="step"><div class="step-head"><strong>Mistake 2</strong><span class="time">20 to 40 s</span></div><p class="say">They spend on flyers and visuals while their message isn't clear. Who is it for? Why should they buy? If your visual is nice but your message isn't clear, you'll miss your audience.</p><div class="board"><span>Board</span>Write "2. Looks before clarity"</div></div><div class="step"><div class="step-head"><strong>What they need</strong><span class="time">40 to 55 s</span></div><p class="say">They know what they want. They don't always know what they need. Often what they need is clarity.</p><div class="board"><span>Board</span>Write "Want: logo. Need: clarity"</div></div><div class="step"><div class="step-head"><strong>Try this today</strong><span class="time">55 to 70 s</span></div><p class="say">"Look back at this year. List what you spent on looks. Then list what you spent on getting clear about who you serve."</p><div class="board"><span>Board</span>Draw two columns: "Looks" and "Clarity"</div></div><div class="step"><div class="step-head"><strong>Next step</strong><span class="time">70 to 80 s</span></div><p class="say">"Follow. Tomorrow, Day 11: think of your brand like a house."</p></div></div>
+<div class="copybox"><div class="copybox-head"><span class="label">Caption (TikTok, Instagram, Facebook Reels)</span><span class="meta">19 words</span><button class="copy" type="button">Copy</button></div><pre class="copytext">Day 10 of 21. &quot;I want a logo. How much is it?&quot; What most people need first is clarity.</pre></div>
+<h2>Text post: LinkedIn and Facebook</h2>
+<p class="meta-line">Type: Contrarian view · Hook type: Moment</p>
+<div class="copybox"><div class="copybox-head"><span class="label">Text post: LinkedIn and Facebook</span><span class="meta">183 words</span><button class="copy" type="button">Copy</button></div><pre class="copytext">&quot;I want a flyer. I want a logo. How much is it?&quot;
+Most people start a chat with me this way.
+
+When many people in Ghana start a business, the first thing they think they need is a logo. So they start with the look.
+
+Then they spend on flyers and designs while their message is still unclear. They haven&#x27;t decided who it&#x27;s for, or why anyone should pick them.
+
+If your visual is nice but your message isn&#x27;t clear, you&#x27;ll miss your audience. You pay for the design and still don&#x27;t reach the right people.
+
+People know what they want. What they need can be something else. Often it&#x27;s clarity, and a new logo won&#x27;t give them that.
+
+I&#x27;d rather tell someone they don&#x27;t need a logo yet than sell them one that won&#x27;t help.
+
+Today&#x27;s action: look back at this year. List what you spent on looks. Then list what you spent on getting clear about who you serve and what you say to them.
+
+Tomorrow, Day 11: think of your brand like a house.
+
+Which list is longer for you?</pre></div>
+<h2>Verify before approving</h2>
+<ol><li><strong>"Most people start a chat with me this way."</strong> True to your DM story ("the first thing they ask is my pricing"). OK?</li></ol>
+<p>Changed 1 Dec: removed "a designer who only answers 'how much'". You now send your price first (Day 14), so that line would have pointed at you.</p>
+<ol><li><strong>"I'd rather tell someone they don't need a logo yet."</strong> From your contrarian answer: "I can tell you that you don't need the logo. And it's fine if you don't work with me." Rewritten shorter.</li></ol></section>
+<section id="day-11" data-nav="Day 11: Your brand is a house"><header class="sec-head"><h1>Day 11: Your brand is a house</h1><span class="chip done">approved 4 Dec</span></header><p class="meta-line">Thu 17 Dec 2026 · Series 1, Brand Foundation · Status: approved 4 Dec</p>
+<ul><li>Reel: TikTok, Instagram Reels, Facebook Reels</li><li>Carousel: Instagram, TikTok photo mode, LinkedIn (PDF)</li><li>Text post: Facebook (LinkedIn gets the carousel today)</li><li>Reader's action: draw your brand house and mark the part that's missing</li></ul>
+<h2>Facts used</h2>
+<p>All from the Story Bible [confirmed]:</p>
+<ul><li>"Brand strategy is like the foundation. Visual identity is your roofing, and then your product... is the items in the room." Without the foundation, "people will see you, they will admire you, they'll come. But over time... you collapse." "You only overspend." (Ghana branding answer)</li><li>"You're building castles in the air... building on the sand." (Contrarian answer)</li><li>How his view changed: 2023 "make it look nice"; 2024 to 2025 a problem solver making the message clear; 2026 "strategy wins". (Contrarian answer)</li></ul>
+<h2>Reel: script guide</h2>
+<p>A guide, not a script to read word for word.</p>
+<p><strong>Board before you start:</strong> "DAY 11 / 21" in the corner.</p>
+<div class="steps"><div class="step"><div class="step-head"><strong>Hook</strong><span class="time">0 to 3 s</span></div><p class="say">"Most people build their brand the way you'd never build a house. Roof first."</p><div class="board"><span>Board</span>Draw a roof floating in the air</div></div><div class="step"><div class="step-head"><strong>Foundation</strong><span class="time">3 to 15 s</span></div><p class="say">Strategy is the foundation. Who you serve, where you're going, how you're different.</p><div class="board"><span>Board</span>Draw the foundation under it. Write "Strategy"</div></div><div class="step"><div class="step-head"><strong>Roof</strong><span class="time">15 to 22 s</span></div><p class="say">Visual identity is the roof. Your logo, colours and look.</p><div class="board"><span>Board</span>Write "Visual identity" on the roof</div></div><div class="step"><div class="step-head"><strong>Rooms</strong><span class="time">22 to 30 s</span></div><p class="say">What you sell is in the rooms. Your products and services.</p><div class="board"><span>Board</span>Draw walls and a door. Write "What you sell"</div></div><div class="step"><div class="step-head"><strong>Why it matters</strong><span class="time">30 to 50 s</span></div><p class="say">With only a roof, it works for a while. People see you, admire you, come in. When demand grows, it cracks. You overspend and still miss the right people. You're building on sand.</p><div class="board"><span>Board</span>Rub out the foundation. Draw a crack down the wall</div></div><div class="step"><div class="step-head"><strong>Your story</strong><span class="time">50 to 60 s</span></div><p class="say">In 2023 you wanted designs to look nice. By 2026, you start every job with strategy.</p><div class="board"><span>Board</span>Write "2023 → 2026"</div></div><div class="step"><div class="step-head"><strong>Try this today</strong><span class="time">60 to 72 s</span></div><p class="say">"Draw your house. Write what you have in each part. Mark what's missing."</p><div class="board"><span>Board</span>Circle the empty foundation</div></div><div class="step"><div class="step-head"><strong>Next step</strong><span class="time">72 to 80 s</span></div><p class="say">"Follow. Tomorrow, Day 12: '18 to 35' is not an audience."</p></div></div>
+<div class="copybox"><div class="copybox-head"><span class="label">Caption (TikTok, Instagram, Facebook Reels)</span><span class="meta">20 words</span><button class="copy" type="button">Copy</button></div><pre class="copytext">Day 11 of 21. Strategy is the foundation. Visual identity is the roof. Which part of your house is missing?</pre></div>
+<h2>Carousel: 9 slides</h2>
+<div class="slides-bar"><button class="copy" type="button" data-text="Slide 1: Your brand is a house. (Small: Brand Foundation · Day 11 of 21)
+
+Slide 2: The foundation is strategy. Who you serve, where you&#x27;re going, how you&#x27;re different.
+
+Slide 3: The roof is your visual identity. Your logo, colours and look.
+
+Slide 4: The rooms hold what you sell. Your products and services.
+
+Slide 5: Most people build the roof first.
+
+Slide 6: It works for a while. People see you, admire you and come in.
+
+Slide 7: When demand grows, a house with no foundation cracks. You overspend and still miss the right people.
+
+Slide 8: Try this today: draw your house. Write what you have in each part. Mark what&#x27;s missing.
+
+Slide 9: Tomorrow, Day 12: &quot;18 to 35&quot; is not an audience. Follow Joseph Digba.">Copy all slides</button></div><div class="slides"><div class="slide"><span class="num">1</span><p>Your brand is a house. (Small: Brand Foundation · Day 11 of 21)</p><button class="copy small" type="button" data-text="Your brand is a house. (Small: Brand Foundation · Day 11 of 21)">Copy</button></div><div class="slide"><span class="num">2</span><p>The foundation is strategy. Who you serve, where you're going, how you're different.</p><button class="copy small" type="button" data-text="The foundation is strategy. Who you serve, where you&#x27;re going, how you&#x27;re different.">Copy</button></div><div class="slide"><span class="num">3</span><p>The roof is your visual identity. Your logo, colours and look.</p><button class="copy small" type="button" data-text="The roof is your visual identity. Your logo, colours and look.">Copy</button></div><div class="slide"><span class="num">4</span><p>The rooms hold what you sell. Your products and services.</p><button class="copy small" type="button" data-text="The rooms hold what you sell. Your products and services.">Copy</button></div><div class="slide"><span class="num">5</span><p>Most people build the roof first.</p><button class="copy small" type="button" data-text="Most people build the roof first.">Copy</button></div><div class="slide"><span class="num">6</span><p>It works for a while. People see you, admire you and come in.</p><button class="copy small" type="button" data-text="It works for a while. People see you, admire you and come in.">Copy</button></div><div class="slide"><span class="num">7</span><p>When demand grows, a house with no foundation cracks. You overspend and still miss the right people.</p><button class="copy small" type="button" data-text="When demand grows, a house with no foundation cracks. You overspend and still miss the right people.">Copy</button></div><div class="slide"><span class="num">8</span><p>Try this today: draw your house. Write what you have in each part. Mark what's missing.</p><button class="copy small" type="button" data-text="Try this today: draw your house. Write what you have in each part. Mark what&#x27;s missing.">Copy</button></div><div class="slide"><span class="num">9</span><p>Tomorrow, Day 12: "18 to 35" is not an audience. Follow Joseph Digba.</p><button class="copy small" type="button" data-text="Tomorrow, Day 12: &quot;18 to 35&quot; is not an audience. Follow Joseph Digba.">Copy</button></div></div>
+<div class="copybox"><div class="copybox-head"><span class="label">Caption (Instagram, TikTok, LinkedIn)</span><span class="meta">34 words</span><button class="copy" type="button">Copy</button></div><pre class="copytext">This is how I explain branding to every client.
+
+Strategy at the bottom. The look on top. What you sell inside.
+
+Swipe through, then draw your own house.
+
+Which part is missing for you?</pre></div>
+<h2>Text post: Facebook</h2>
+<p class="meta-line">Type: Story to lesson · Hook type: Detail</p>
+<div class="copybox"><div class="copybox-head"><span class="label">Text post: Facebook</span><span class="meta">162 words</span><button class="copy" type="button">Copy</button></div><pre class="copytext">In 2023, I wanted my designs to look nice.
+In 2026, I start every job with strategy.
+
+Between those years, I learned that design is problem solving. A design has to make the message clear and get people to act.
+
+Now I explain branding like a house.
+
+Strategy is the foundation. Who you serve, where you&#x27;re going, how you&#x27;re different.
+
+Visual identity is the roof. Your logo, colours and look.
+
+Your products and services are what&#x27;s in the room.
+
+Most people build the roof first. It can work for a while. People see you, admire you and come in.
+
+When demand grows, a house with no foundation cracks. You can&#x27;t reach the right people, and you overspend trying.
+
+Without strategy, you&#x27;re building on sand.
+
+Today&#x27;s action: draw a simple house. In each part, write what you have today. Then mark the part that&#x27;s missing.
+
+Tomorrow, Day 12: why &quot;18 to 35&quot; is not an audience.
+
+Which part of your house is missing?</pre></div>
+<h2>Verify before approving</h2>
+<ol><li><strong>"How I explain branding to every client"</strong> (carousel caption). True? If not every client, say "how I explain branding to clients".</li><li><strong>Reel hook.</strong> "The way you'd never build a house" is fine to say out loud, but it's an absolute. Say it your way.</li></ol></section>
+<section id="day-12" data-nav="Day 12: &quot;18 to 35&quot; is not an audience"><header class="sec-head"><h1>Day 12: "18 to 35" is not an audience</h1><span class="chip done">approved 4 Dec</span></header><p class="meta-line">Fri 18 Dec 2026 · Series 1, Brand Foundation · Status: approved 4 Dec</p>
+<ul><li>Reel: TikTok, Instagram Reels, Facebook Reels</li><li>Text post: LinkedIn and Facebook (no carousel today)</li><li>Reader's action: describe one person you serve in 3 lines</li></ul>
+<h2>Facts used</h2>
+<p>All from the Story Bible [confirmed]:</p>
+<ul><li>"People with the ages of 18 to 35 are my customers. Come on, that's so broad." (Ghana branding answer)</li><li>"You are clear on who you are talking to. You can mention them by name. You can speak to their pain point." (Dream client answer)</li><li>His own main group: experienced professionals aged 30 to 50 (30 to 45 is the highest priority): established consultants, coaches, industry experts and educators, for example a bank manager. 46 to 55 is selective. [confirmed by Joseph in chat, 1 Dec 2026]</li><li>Their problem: knowledge with no structure, "today they are posting about this, tomorrow they are posting about that". What they want: to be the voice in their field and earn from their knowledge over time. (Dream client answer; Brand Bible decision 5)</li></ul>
+<h2>Reel: script guide</h2>
+<p>A guide, not a script to read word for word.</p>
+<p><strong>Board before you start:</strong> "DAY 12 / 21" in the corner.</p>
+<div class="steps"><div class="step"><div class="step-head"><strong>Hook</strong><span class="time">0 to 3 s</span></div><p class="say">"'My customers are 18 to 35.' Come on. That's so broad."</p><div class="board"><span>Board</span>Write "18 to 35" and cross it out</div></div><div class="step"><div class="step-head"><strong>Why</strong><span class="time">3 to 20 s</span></div><p class="say">An 18-year-old student and a 35-year-old mother of two don't want the same things. Talk to both and your message goes vague.</p><div class="board"><span>Board</span>Draw two very different stick people</div></div><div class="step"><div class="step-head"><strong>The fix</strong><span class="time">20 to 30 s</span></div><p class="say">When you know exactly who you're talking to, you can call them by name and speak to their pain.</p><div class="board"><span>Board</span>Circle one stick person</div></div><div class="step"><div class="step-head"><strong>Your own example</strong><span class="time">30 to 55 s</span></div><p class="say">You did this for your own brand. Job: an experienced professional, 30 to 50. A consultant, a coach, a bank manager. Problem: years of knowledge, no structure. Want: to be the voice in their field and earn from it over time. Your age range is wide too. The job, the problem and the want are what make it narrow.</p><div class="board"><span>Board</span>Write "Job / Problem / Want" with your three answers</div></div><div class="step"><div class="step-head"><strong>Try this today</strong><span class="time">55 to 70 s</span></div><p class="say">"Describe one person you serve in three lines. Their job, their problem, what they want."</p><div class="board"><span>Board</span>Leave "Job / Problem / Want" with blanks</div></div><div class="step"><div class="step-head"><strong>Next step</strong><span class="time">70 to 80 s</span></div><p class="say">"Follow. Tomorrow, Day 13: what people already ask you for."</p></div></div>
+<div class="copybox"><div class="copybox-head"><span class="label">Caption (TikTok, Instagram, Facebook Reels)</span><span class="meta">20 words</span><button class="copy" type="button">Copy</button></div><pre class="copytext">Day 12 of 21. &quot;18 to 35&quot; is not an audience. Who is the one person your business is for?</pre></div>
+<h2>Text post: LinkedIn and Facebook</h2>
+<p class="meta-line">Type: Teach one idea · Hook type: Moment</p>
+<div class="copybox"><div class="copybox-head"><span class="label">Text post: LinkedIn and Facebook</span><span class="meta">205 words</span><button class="copy" type="button">Copy</button></div><pre class="copytext">&quot;Ages 18 to 35 are my customers.&quot;
+I hear this from a lot of business owners.
+
+Come on. That&#x27;s so broad.
+
+An 18-year-old student and a 35-year-old mother of two don&#x27;t want the same things. They don&#x27;t worry about the same problems. Talk to both at once, and your message goes vague.
+
+When you know exactly who you&#x27;re talking to, you can call them by name and speak to their pain.
+
+I had to do this for my own brand. Here&#x27;s mine in three lines.
+
+Job: an experienced professional, 30 to 50. A consultant, a coach, a bank manager.
+
+Problem: years of knowledge, but no structure. Posting about one thing today and another tomorrow.
+
+Want: to be known as the voice in their field, and to earn from that knowledge over time.
+
+Yes, 30 to 50 is wide too. Age alone doesn&#x27;t narrow it. The job, the problem and the want do.
+
+Anyone can still learn from my posts. But I write them for that one person.
+
+Today&#x27;s action: describe one person you serve in three lines. Their job, their problem and what they want.
+
+Tomorrow, Day 13: what people already ask you for.
+
+Who&#x27;s your one person? Share your three lines in the comments.</pre></div>
+<h2>Verify before approving</h2>
+<ol><li><strong>Age range.</strong> Settled 1 Dec: 30 to 50 primary, 30 to 45 highest. The post now admits 30 to 50 is wide and says job, problem and want are what narrow it. That heads off "yours is broad too" in the comments.</li><li><strong>Showing your own audience in public.</strong> This tells your ideal clients you're writing for them. That's the point, but check you're happy with it.</li></ol></section>
+<section id="day-13" data-nav="Day 13: What do people already ask you for?"><header class="sec-head"><h1>Day 13: What do people already ask you for?</h1><span class="chip done">approved 4 Dec</span></header><p class="meta-line">Sat 19 Dec 2026 · Series 1, Brand Foundation · Status: approved 4 Dec</p>
+<ul><li>Reel: TikTok, Instagram Reels, Facebook Reels</li><li>Carousel: Instagram, TikTok photo mode, LinkedIn (PDF)</li><li>Text post: Facebook (LinkedIn gets the carousel today)</li><li>Reader's action: write down the last 5 questions people asked you</li></ul>
+<h2>Facts used</h2>
+<p>All from the Story Bible [confirmed]:</p>
+<ul><li>"Honestly, what people know me for is graphic design. That's what I've been positioning for all this while." (What people ask answer)</li><li>"What I want to be known for is branding. Brand strategy, that's it. Then design should be the second thing." (What people ask answer)</li><li>His audience posts scattered: "Today they are posting about this, tomorrow they are posting about that." (Dream client answer)</li></ul>
+<p>The bank manager asked about loans is an "imagine" example.</p>
+<h2>Reel: script guide</h2>
+<p>A guide, not a script to read word for word.</p>
+<p><strong>Board before you start:</strong> "DAY 13 / 21" in the corner.</p>
+<div class="steps"><div class="step"><div class="step-head"><strong>Hook</strong><span class="time">0 to 3 s</span></div><p class="say">"People don't call me for brand strategy yet. They call me for graphic design."</p><div class="board"><span>Board</span>Write "They ask: design"</div></div><div class="step"><div class="step-head"><strong>Your honesty</strong><span class="time">3 to 20 s</span></div><p class="say">That's what you showed people for years. Now you want to lead with strategy, design second. So you start from where you are and steer.</p><div class="board"><span>Board</span>Draw an arrow from "design" to "strategy"</div></div><div class="step"><div class="step-head"><strong>The lesson</strong><span class="time">20 to 35 s</span></div><p class="say">What people ask you for shows where your brand stands today. It's your starting point.</p><div class="board"><span>Board</span>Write "Their questions = where you stand"</div></div><div class="step"><div class="step-head"><strong>Finding topics</strong><span class="time">35 to 55 s</span></div><p class="say">If you don't know what to post about, look at your messages. "Picture a bank manager whose friends keep asking how to get a loan approved. That's a topic."</p><div class="board"><span>Board</span>Draw a phone with 3 chat bubbles</div></div><div class="step"><div class="step-head"><strong>Try this today</strong><span class="time">55 to 70 s</span></div><p class="say">"Write down the last 5 questions people asked you. Circle the ones that keep coming back."</p><div class="board"><span>Board</span>Write 1 to 5, circle two</div></div><div class="step"><div class="step-head"><strong>Next step</strong><span class="time">70 to 80 s</span></div><p class="say">"Follow. Tomorrow, Day 14: what makes you different."</p></div></div>
+<div class="copybox"><div class="copybox-head"><span class="label">Caption (TikTok, Instagram, Facebook Reels)</span><span class="meta">19 words</span><button class="copy" type="button">Copy</button></div><pre class="copytext">Day 13 of 21. Your next post is already in your messages. What do people ask you for most?</pre></div>
+<h2>Carousel: 9 slides</h2>
+<div class="slides-bar"><button class="copy" type="button" data-text="Slide 1: What do people already ask you for? (Small: Brand Foundation · Day 13 of 21)
+
+Slide 2: People call me for graphic design. It&#x27;s what I showed them for years.
+
+Slide 3: I want to lead with brand strategy. So I start from where I am, and steer.
+
+Slide 4: What people ask you for shows where your brand stands today.
+
+Slide 5: If you don&#x27;t know what to post about, look at your messages.
+
+Slide 6: The questions people keep asking you are the topics they want from you.
+
+Slide 7: Picture a bank manager whose friends keep asking how to get a loan approved. That&#x27;s a topic.
+
+Slide 8: Try this today: write down the last 5 questions people asked you. Circle the ones that keep coming back.
+
+Slide 9: Tomorrow, Day 14: what makes you different. Follow Joseph Digba.">Copy all slides</button></div><div class="slides"><div class="slide"><span class="num">1</span><p>What do people already ask you for? (Small: Brand Foundation · Day 13 of 21)</p><button class="copy small" type="button" data-text="What do people already ask you for? (Small: Brand Foundation · Day 13 of 21)">Copy</button></div><div class="slide"><span class="num">2</span><p>People call me for graphic design. It's what I showed them for years.</p><button class="copy small" type="button" data-text="People call me for graphic design. It&#x27;s what I showed them for years.">Copy</button></div><div class="slide"><span class="num">3</span><p>I want to lead with brand strategy. So I start from where I am, and steer.</p><button class="copy small" type="button" data-text="I want to lead with brand strategy. So I start from where I am, and steer.">Copy</button></div><div class="slide"><span class="num">4</span><p>What people ask you for shows where your brand stands today.</p><button class="copy small" type="button" data-text="What people ask you for shows where your brand stands today.">Copy</button></div><div class="slide"><span class="num">5</span><p>If you don't know what to post about, look at your messages.</p><button class="copy small" type="button" data-text="If you don&#x27;t know what to post about, look at your messages.">Copy</button></div><div class="slide"><span class="num">6</span><p>The questions people keep asking you are the topics they want from you.</p><button class="copy small" type="button" data-text="The questions people keep asking you are the topics they want from you.">Copy</button></div><div class="slide"><span class="num">7</span><p>Picture a bank manager whose friends keep asking how to get a loan approved. That's a topic.</p><button class="copy small" type="button" data-text="Picture a bank manager whose friends keep asking how to get a loan approved. That&#x27;s a topic.">Copy</button></div><div class="slide"><span class="num">8</span><p>Try this today: write down the last 5 questions people asked you. Circle the ones that keep coming back.</p><button class="copy small" type="button" data-text="Try this today: write down the last 5 questions people asked you. Circle the ones that keep coming back.">Copy</button></div><div class="slide"><span class="num">9</span><p>Tomorrow, Day 14: what makes you different. Follow Joseph Digba.</p><button class="copy small" type="button" data-text="Tomorrow, Day 14: what makes you different. Follow Joseph Digba.">Copy</button></div></div>
+<div class="copybox"><div class="copybox-head"><span class="label">Caption (Instagram, TikTok, LinkedIn)</span><span class="meta">43 words</span><button class="copy" type="button">Copy</button></div><pre class="copytext">People know me for design. I want to be known for strategy.
+
+The questions people ask you show where you stand today, and what they want to hear from you.
+
+Swipe through, then check your messages.
+
+What do people ask you for most?</pre></div>
+<h2>Text post: Facebook</h2>
+<p class="meta-line">Type: Story to lesson · Hook type: Admission</p>
+<div class="copybox"><div class="copybox-head"><span class="label">Text post: Facebook</span><span class="meta">165 words</span><button class="copy" type="button">Copy</button></div><pre class="copytext">People don&#x27;t call me for brand strategy yet.
+They call me for graphic design.
+
+Honestly, that&#x27;s what I&#x27;ve been known for. It&#x27;s what I showed people for years.
+
+Now I want to lead with brand strategy, with design second. So I&#x27;m starting from where I am and steering.
+
+That taught me something. What people ask you for shows where your brand stands today. It&#x27;s your starting point.
+
+A lot of experts don&#x27;t know what to post about. Today it&#x27;s one thing, tomorrow it&#x27;s another.
+
+The answer is often in their messages. The questions people keep asking you are the topics they want from you.
+
+Picture a bank manager whose friends keep asking how to get a loan approved. That&#x27;s a topic, and people already want the answer.
+
+Today&#x27;s action: write down the last 5 questions people asked you. At work, at church, on WhatsApp. Circle the ones that keep coming back.
+
+Tomorrow, Day 14: what makes you different.
+
+What do people ask you for most?</pre></div>
+<h2>Verify before approving</h2>
+<ol><li><strong>Saying you're known for design.</strong> Honest, and it shows your shift. Happy to say it in public?</li></ol></section>
+<section id="day-14" data-nav="Day 14: What makes you different"><header class="sec-head"><h1>Day 14: What makes you different</h1><span class="chip done">approved 4 Dec</span></header><p class="meta-line">Sun 20 Dec 2026 · Series 1, Brand Foundation · Status: approved 4 Dec</p>
+<ul><li>Reel: TikTok, Instagram Reels, Facebook Reels</li><li>Text post: LinkedIn and Facebook (no carousel today)</li><li>Reader's action: finish the sentence "Unlike most ___, I ___", then check if a stranger could see it on your page today</li></ul>
+<h2>Facts used</h2>
+<ul><li>The old way [confirmed, Story Bible]: "When people enter my DM, the first thing they ask is my pricing." When he asked about their business and the purpose of the design, many left. (Contrarian answer)</li><li>The new way [confirmed by Joseph in chat, 1 Dec 2026]: he now sends his price. If they leave, they can't afford him. "That's the filter."</li><li>What he saw next [confirmed, same]: people have to see the value in his work before they value his pricing. His fix: present his work from the strategy side, share what he knows, and educate.</li><li>Most designers ask how a design should look. He asks what it's for. (Contrarian answer; kept as the root of his difference)</li></ul>
+<h2>Reel: script guide</h2>
+<p>A guide, not a script to read word for word.</p>
+<p><strong>Board before you start:</strong> "DAY 14 / 21" in the corner.</p>
+<div class="steps"><div class="step"><div class="step-head"><strong>Hook</strong><span class="time">0 to 3 s</span></div><p class="say">"When people DM me, the first thing they ask is my price."</p><div class="board"><span>Board</span>Draw a chat bubble with "How much?"</div></div><div class="step"><div class="step-head"><strong>The old way</strong><span class="time">3 to 15 s</span></div><p class="say">You used to answer with questions about their business and what the design was for. They wanted a number. Many people left.</p><div class="board"><span>Board</span>Write "Before: questions. They left"</div></div><div class="step"><div class="step-head"><strong>The filter</strong><span class="time">15 to 25 s</span></div><p class="say">Now you send your price. If they leave, they can't afford you yet, and that's fine. The price is your filter.</p><div class="board"><span>Board</span>Draw a funnel</div></div><div class="step"><div class="step-head"><strong>What you saw</strong><span class="time">25 to 40 s</span></div><p class="say">A filter isn't the full answer. People only pay well for value they can see. If all they've seen is a nice flyer, your price looks high.</p><div class="board"><span>Board</span>Write "Value they can see"</div></div><div class="step"><div class="step-head"><strong>The fix</strong><span class="time">40 to 55 s</span></div><p class="say">So you show the thinking behind the work. What a design is for, and why it looks the way it does. And you teach what you know, like this series.</p><div class="board"><span>Board</span>Write "Show how you think" and underline it</div></div><div class="step"><div class="step-head"><strong>Try this today</strong><span class="time">55 to 70 s</span></div><p class="say">"Finish this sentence: Unlike most blank, I blank. Then check: could a stranger see that on your page today? Mine: unlike most designers, I show the thinking behind the design, so you see the value before the price."</p><div class="board"><span>Board</span>Write "Unlike most ___, I ___"</div></div><div class="step"><div class="step-head"><strong>Next step</strong><span class="time">70 to 80 s</span></div><p class="say">"Follow. Tomorrow, Day 15: go deep before you go wide."</p></div></div>
+<div class="copybox"><div class="copybox-head"><span class="label">Caption (TikTok, Instagram, Facebook Reels)</span><span class="meta">22 words</span><button class="copy" type="button">Copy</button></div><pre class="copytext">Day 14 of 21. A difference people can&#x27;t see won&#x27;t help you. Unlike most ___, I ___. How would you finish it?</pre></div>
+<h2>Text post: LinkedIn and Facebook</h2>
+<p class="meta-line">Type: Story to lesson · Hook type: Admission</p>
+<div class="copybox"><div class="copybox-head"><span class="label">Text post: LinkedIn and Facebook</span><span class="meta">213 words</span><button class="copy" type="button">Copy</button></div><pre class="copytext">When people DM me, the first thing they ask is my price.
+I used to answer with questions. Many people left.
+
+I&#x27;d ask about their business and what the design was for. They wanted a number.
+
+Now I send my price. If they leave, they can&#x27;t afford me yet, and that&#x27;s fine. The price is my filter.
+
+But I knew a filter wasn&#x27;t the full answer. People only pay well for value they can see. If all they&#x27;ve seen from me is a nice flyer, my price looks high.
+
+So I changed what I show. Along with the finished design, I share the thinking behind it: what it&#x27;s meant to do, and why it looks the way it does. And I teach what I know in plain English, like this series.
+
+Most designers show what they make. I want people to see how I think before they see my price.
+
+A difference people can&#x27;t see won&#x27;t help you.
+
+Today&#x27;s action: finish this sentence.
+&quot;Unlike most ___, I ___.&quot;
+Then check: could a stranger see that on your page today?
+
+Mine: &quot;Unlike most designers, I show the thinking behind the design, so you see the value before the price.&quot;
+
+Tomorrow, Day 15: go deep before you go wide.
+
+How would you finish the sentence?</pre></div>
+<h2>Verify before approving</h2>
+<ol><li><strong>"They can't afford me yet."</strong> You said "they can't afford me". I added "yet" so it reads as an open door, not a closed one. Keep it, or say it your way?</li><li><strong>"Like this series."</strong> Says out loud that the series is part of your fix. Honest, and it tells people why you're posting. OK?</li><li><strong>Your sentence.</strong> "Unlike most designers, I show the thinking behind the design, so you see the value before the price." Does it sound like you?</li></ol></section>
+<section id="day-15" data-nav="Day 15: Go deep before you go wide"><header class="sec-head"><h1>Day 15: Go deep before you go wide</h1><span class="chip done">approved 4 Dec</span></header><p class="meta-line">Mon 21 Dec 2026 · Series 1, Brand Foundation · Status: approved 4 Dec</p>
+<ul><li>Reel: TikTok, Instagram Reels, Facebook Reels</li><li>Text post: LinkedIn and Facebook (no carousel today)</li><li>Reader's action: pick the one thing you'll be known for first</li></ul>
+<h2>Facts used</h2>
+<p>All from the Story Bible [confirmed]:</p>
+<ul><li>On the walk home from the studio, his friend told him: "Go deep before you go wide." Get "crazily good" at one thing, be known for it, then add skills that complement it. (Deep before wide; friend unnamed, same as Day 1)</li><li>"I want them to know me for one thing and that is brand strategy." The rest "will just be upsells". (Beliefs: be known for one thing)</li><li>What he does: design, websites (HTML, CSS, then AI-assisted coding), and plans for AI automation as an upsell. Known first for strategy, then design, then website and online presence. (What people ask; Building websites)</li></ul>
+<p>The bank manager is a "picture" example, not a real person.</p>
+<h2>Reel: script guide</h2>
+<p>A guide, not a script to read word for word.</p>
+<p><strong>Board before you start:</strong> "DAY 15 / 21" in the corner.</p>
+<div class="steps"><div class="step"><div class="step-head"><strong>Hook</strong><span class="time">0 to 3 s</span></div><p class="say">"A friend told me: go deep before you go wide."</p><div class="board"><span>Board</span>Write "DEEP before WIDE"</div></div><div class="step"><div class="step-head"><strong>What it means</strong><span class="time">3 to 15 s</span></div><p class="say">Get crazily good at one thing. Be known for it. Then add the skills that support it.</p><div class="board"><span>Board</span>Draw a narrow, deep hole</div></div><div class="step"><div class="step-head"><strong>Your own shift</strong><span class="time">15 to 30 s</span></div><p class="say">You do design, strategy, websites and AI tools. Lead with all of them and people remember none. So you picked brand strategy first. The rest comes after.</p><div class="board"><span>Board</span>Write "Strategy first" with small arrows to "design", "websites"</div></div><div class="step"><div class="step-head"><strong>The picture</strong><span class="time">30 to 50 s</span></div><p class="say">"Picture a bank manager posting about budgeting, investing, loans, pensions. That's wide. Now picture her posting only about getting small businesses loan-ready. That's deep. People start to remember her."</p><div class="board"><span>Board</span>Draw a wide shallow line, then a deep one</div></div><div class="step"><div class="step-head"><strong>Try this today</strong><span class="time">50 to 65 s</span></div><p class="say">"Look at your sentence from Day 1. Pick the one thing you'll be known for first. Cross out the rest, for now."</p><div class="board"><span>Board</span>Write "1 thing. For now."</div></div><div class="step"><div class="step-head"><strong>Next step</strong><span class="time">65 to 75 s</span></div><p class="say">"Follow. Tomorrow, Day 16: say what you do in one sentence."</p></div></div>
+<div class="copybox"><div class="copybox-head"><span class="label">Caption (TikTok, Instagram, Facebook Reels)</span><span class="meta">21 words</span><button class="copy" type="button">Copy</button></div><pre class="copytext">Day 15 of 21. Go deep before you go wide. What&#x27;s the one thing you want to be known for first?</pre></div>
+<h2>Text post: LinkedIn and Facebook</h2>
+<p class="meta-line">Type: Story to lesson · Hook type: Moment</p>
+<div class="copybox"><div class="copybox-head"><span class="label">Text post: LinkedIn and Facebook</span><span class="meta">184 words</span><button class="copy" type="button">Copy</button></div><pre class="copytext">&quot;Go deep before you go wide.&quot;
+A friend told me this on the walk home from work.
+
+Get crazily good at one thing. Be known for it. Then add the skills that support it.
+
+I needed to hear it. I do design, strategy, websites and AI tools. If I lead with all of them, people remember none.
+
+So I picked one. I want to be known for brand strategy first. Design, websites and the rest come after, as extras.
+
+The same goes for you.
+
+Picture a bank manager who posts about money in general. Budgeting, investing, loans, pensions. That&#x27;s wide, and people can&#x27;t say what she&#x27;s known for.
+
+Now picture her posting only about getting small businesses ready for a loan. That&#x27;s deep. People start to remember her for it. Once they do, she can widen.
+
+Deep is where you start. Wide comes later.
+
+Today&#x27;s action: look at the sentence you wrote on Day 1. Pick the one thing you&#x27;ll be known for first. Cross out the rest, for now.
+
+Tomorrow, Day 16: say what you do in one sentence.
+
+What&#x27;s your one thing?</pre></div>
+<h2>Verify before approving</h2>
+<ol><li><strong>"Design, strategy, websites and AI tools."</strong> Your list of what you do today. Is "AI tools" right, or should it say something else (automation, AI workflows)?</li><li><strong>"If I lead with all of them, people remember none."</strong> My line, built from your "I want them to know me for one thing". OK?</li><li><strong>Same friend as Day 1.</strong> Still unnamed until Emmanuel says yes.</li></ol></section>
+<section id="day-16" data-nav="Day 16: Say what you do in one sentence"><header class="sec-head"><h1>Day 16: Say what you do in one sentence</h1><span class="chip done">approved 4 Dec</span></header><p class="meta-line">Tue 22 Dec 2026 · Series 1, Brand Foundation · Status: approved 4 Dec</p>
+<ul><li>Reel: TikTok, Instagram Reels, Facebook Reels</li><li>Carousel: Instagram, TikTok photo mode, LinkedIn (PDF)</li><li>Text post: Facebook (LinkedIn gets the carousel today)</li><li>Reader's action: write your one-line introduction with the formula</li></ul>
+<h2>Facts used</h2>
+<ul><li>His own sentence: "I help experts build a brand around what they know, so they can help more people and grow their income over time." (Playbook, short version; Brand Bible)</li><li>Day 1 promised: "We'll sharpen it together by Day 16." Today keeps that promise.</li></ul>
+<p>The formula "I help [who] [do what], so they can [what changes]" is a common copywriting pattern, not anyone's named framework, so it needs no credit. The bank manager is a "picture" example.</p>
+<h2>Reel: script guide</h2>
+<p>A guide, not a script to read word for word.</p>
+<p><strong>Board before you start:</strong> "DAY 16 / 21" in the corner.</p>
+<div class="steps"><div class="step"><div class="step-head"><strong>Hook</strong><span class="time">0 to 3 s</span></div><p class="say">"Most people answer 'What do you do?' with a job title."</p><div class="board"><span>Board</span>Write "I'm a banker." and cross it out</div></div><div class="step"><div class="step-head"><strong>Why it's weak</strong><span class="time">3 to 12 s</span></div><p class="say">A title tells people your job. It doesn't tell them why to remember you or who to send your way.</p><div class="board"><span>Board</span>Write "Title = job only"</div></div><div class="step"><div class="step-head"><strong>The formula</strong><span class="time">12 to 25 s</span></div><p class="say">One sentence can do it. I help who, do what, so they can what changes.</p><div class="board"><span>Board</span>Write "I help ___ ___, so they can ___"</div></div><div class="step"><div class="step-head"><strong>Your own</strong><span class="time">25 to 35 s</span></div><p class="say">"Mine: I help experts build a brand around what they know, so they can help more people and grow their income over time."</p><div class="board"><span>Board</span>Fill the blanks with short words: "experts / build a brand / grow"</div></div><div class="step"><div class="step-head"><strong>The picture</strong><span class="time">35 to 50 s</span></div><p class="say">"Picture a bank manager. 'I'm a banker' becomes 'I help small business owners get ready for a loan, so they walk into the bank prepared.'"</p><div class="board"><span>Board</span>Write the two lines, old one crossed</div></div><div class="step"><div class="step-head"><strong>Try this today</strong><span class="time">50 to 65 s</span></div><p class="say">"Take your one thing from yesterday and write your sentence. Say it out loud. If you run out of breath, cut words."</p><div class="board"><span>Board</span>Circle the formula</div></div><div class="step"><div class="step-head"><strong>Next step</strong><span class="time">65 to 75 s</span></div><p class="say">"Follow. Tomorrow, Day 17: your profile is your shop front."</p></div></div>
+<div class="copybox"><div class="copybox-head"><span class="label">Caption (TikTok, Instagram, Facebook Reels)</span><span class="meta">23 words</span><button class="copy" type="button">Copy</button></div><pre class="copytext">Day 16 of 21. I help ___ ___, so they can ___. Write yours in the comments and I&#x27;ll help you sharpen it.</pre></div>
+<h2>Carousel: 9 slides</h2>
+<div class="slides-bar"><button class="copy" type="button" data-text="Slide 1: Say what you do in one sentence. (Small: Brand Foundation · Day 16 of 21)
+
+Slide 2: Most people answer &quot;What do you do?&quot; with a job title.
+
+Slide 3: A title tells people your job. It doesn&#x27;t tell them who to send your way.
+
+Slide 4: Use this: I help [who] [do what], so they can [what changes].
+
+Slide 5: Mine: I help experts build a brand around what they know, so they can help more people and grow their income over time.
+
+Slide 6: Picture a bank manager. &quot;I&#x27;m a banker&quot; becomes &quot;I help small business owners get ready for a loan, so they walk into the bank prepared.&quot;
+
+Slide 7: Check it: a stranger could repeat it after hearing it once, and it names the people you help.
+
+Slide 8: Try this today: write your sentence. Say it out loud. If you run out of breath, cut words.
+
+Slide 9: Tomorrow, Day 17: your profile is your shop front. Follow Joseph Digba.">Copy all slides</button></div><div class="slides"><div class="slide"><span class="num">1</span><p>Say what you do in one sentence. (Small: Brand Foundation · Day 16 of 21)</p><button class="copy small" type="button" data-text="Say what you do in one sentence. (Small: Brand Foundation · Day 16 of 21)">Copy</button></div><div class="slide"><span class="num">2</span><p>Most people answer "What do you do?" with a job title.</p><button class="copy small" type="button" data-text="Most people answer &quot;What do you do?&quot; with a job title.">Copy</button></div><div class="slide"><span class="num">3</span><p>A title tells people your job. It doesn't tell them who to send your way.</p><button class="copy small" type="button" data-text="A title tells people your job. It doesn&#x27;t tell them who to send your way.">Copy</button></div><div class="slide"><span class="num">4</span><p>Use this: I help [who] [do what], so they can [what changes].</p><button class="copy small" type="button" data-text="Use this: I help [who] [do what], so they can [what changes].">Copy</button></div><div class="slide"><span class="num">5</span><p>Mine: I help experts build a brand around what they know, so they can help more people and grow their income over time.</p><button class="copy small" type="button" data-text="Mine: I help experts build a brand around what they know, so they can help more people and grow their income over time.">Copy</button></div><div class="slide"><span class="num">6</span><p>Picture a bank manager. "I'm a banker" becomes "I help small business owners get ready for a loan, so they walk into the bank prepared."</p><button class="copy small" type="button" data-text="Picture a bank manager. &quot;I&#x27;m a banker&quot; becomes &quot;I help small business owners get ready for a loan, so they walk into the bank prepared.&quot;">Copy</button></div><div class="slide"><span class="num">7</span><p>Check it: a stranger could repeat it after hearing it once, and it names the people you help.</p><button class="copy small" type="button" data-text="Check it: a stranger could repeat it after hearing it once, and it names the people you help.">Copy</button></div><div class="slide"><span class="num">8</span><p>Try this today: write your sentence. Say it out loud. If you run out of breath, cut words.</p><button class="copy small" type="button" data-text="Try this today: write your sentence. Say it out loud. If you run out of breath, cut words.">Copy</button></div><div class="slide"><span class="num">9</span><p>Tomorrow, Day 17: your profile is your shop front. Follow Joseph Digba.</p><button class="copy small" type="button" data-text="Tomorrow, Day 17: your profile is your shop front. Follow Joseph Digba.">Copy</button></div></div>
+<div class="copybox"><div class="copybox-head"><span class="label">Caption (Instagram, TikTok, LinkedIn)</span><span class="meta">34 words</span><button class="copy" type="button">Copy</button></div><pre class="copytext">A job title says what you are.
+One sentence says who you help.
+
+Swipe through and use the formula. Then write yours in the comments and I&#x27;ll help you sharpen it.
+
+What&#x27;s your sentence?</pre></div>
+<h2>Text post: Facebook</h2>
+<p class="meta-line">Type: Teach one idea · Hook type: Moment</p>
+<div class="copybox"><div class="copybox-head"><span class="label">Text post: Facebook</span><span class="meta">199 words</span><button class="copy" type="button">Copy</button></div><pre class="copytext">Most people answer &quot;What do you do?&quot; with a job title.
+&quot;I&#x27;m a banker.&quot; &quot;I&#x27;m a designer.&quot;
+
+A title tells people your job. It doesn&#x27;t tell them why to remember you, or who to send your way.
+
+One sentence can do that. Use this:
+
+I help [who] [do what], so they can [what changes].
+
+Mine: &quot;I help experts build a brand around what they know, so they can help more people and grow their income over time.&quot;
+
+Picture a bank manager. &quot;I&#x27;m a banker&quot; becomes &quot;I help small business owners get ready for a loan, so they walk into the bank prepared.&quot;
+
+Now people know who she helps. They know who to send her.
+
+Before you use yours, check two things: a stranger could repeat it after hearing it once, and it names the people you help.
+
+On Day 1 I said we&#x27;d sharpen your sentence by today. Here&#x27;s the day.
+
+Today&#x27;s action: take your one thing from Day 15 and write your sentence with the formula. Say it out loud. If you run out of breath, cut words.
+
+Tomorrow, Day 17: your profile is your shop front.
+
+Write your sentence in the comments. I&#x27;ll help you sharpen it.</pre></div>
+<h2>Verify before approving</h2>
+<ol><li><strong>Your sentence.</strong> It's the playbook's short version. Is that the one you want to say in public, or do you want to change it first (for example to name brand strategy)?</li><li><strong>"I'll help you sharpen it."</strong> A promise to reply to comments on Day 16. Can you make time for that on 22 Dec?</li></ol></section>
+<section id="day-17" data-nav="Day 17: Your profile is your shop front"><header class="sec-head"><h1>Day 17: Your profile is your shop front</h1><span class="chip done">approved 4 Dec</span></header><p class="meta-line">Wed 23 Dec 2026 · Series 1, Brand Foundation · Status: approved 4 Dec</p>
+<ul><li>Reel: TikTok, Instagram Reels, Facebook Reels</li><li>Carousel: Instagram, TikTok photo mode, LinkedIn (PDF)</li><li>Text post: Facebook (LinkedIn gets the carousel today)</li><li>Reader's action: rewrite your headline using your sentence from Day 16</li></ul>
+<h2>Facts used</h2>
+<ul><li>Playbook: the problem experts face is building "trust with people who do not know them yet". The profile is where strangers start.</li><li>Day 4's action was to list what a stranger sees of you before they meet you. Today is the fix.</li></ul>
+<p>The market shops and the bank manager are "picture" examples, not real events. On LinkedIn your headline shows next to every comment you write; on Facebook the bio sits under your name.</p>
+<h2>Reel: script guide</h2>
+<p>A guide, not a script to read word for word.</p>
+<p><strong>Board before you start:</strong> "DAY 17 / 21" in the corner.</p>
+<div class="steps"><div class="step"><div class="step-head"><strong>Hook</strong><span class="time">0 to 3 s</span></div><p class="say">"Your profile is your shop front."</p><div class="board"><span>Board</span>Draw a shop with a signboard</div></div><div class="step"><div class="step-head"><strong>The picture</strong><span class="time">3 to 20 s</span></div><p class="say">"Picture two shops in the market. One has a clear signboard and the goods neatly arranged. The other has no sign and the door half closed. You walk into the first one before anyone says a word."</p><div class="board"><span>Board</span>Draw a second shop with no sign</div></div><div class="step"><div class="step-head"><strong>The lesson</strong><span class="time">20 to 30 s</span></div><p class="say">Strangers look at your profile before they ever talk to you. They decide there.</p><div class="board"><span>Board</span>Write "They decide here" with an arrow to the sign</div></div><div class="step"><div class="step-head"><strong>Four places</strong><span class="time">30 to 45 s</span></div><p class="say">Check your photo, your headline, your about section and your pinned post. Start with the headline.</p><div class="board"><span>Board</span>Write "Photo / Headline / About / Pinned" and circle "Headline"</div></div><div class="step"><div class="step-head"><strong>The picture, again</strong><span class="time">45 to 55 s</span></div><p class="say">"'Bank Manager at Accra Branch' becomes 'I help small business owners get loan-ready, Bank Manager.'"</p><div class="board"><span>Board</span>Write both, old one crossed</div></div><div class="step"><div class="step-head"><strong>Try this today</strong><span class="time">55 to 68 s</span></div><p class="say">"Rewrite your headline using your sentence from yesterday."</p><div class="board"><span>Board</span>Write "Headline = Day 16 sentence"</div></div><div class="step"><div class="step-head"><strong>Next step</strong><span class="time">68 to 78 s</span></div><p class="say">"Follow. Tomorrow, Day 18: make them leave smiling."</p></div></div>
+<div class="copybox"><div class="copybox-head"><span class="label">Caption (TikTok, Instagram, Facebook Reels)</span><span class="meta">17 words</span><button class="copy" type="button">Copy</button></div><pre class="copytext">Day 17 of 21. Strangers decide at your shop front. What does your headline say right now?</pre></div>
+<h2>Carousel: 9 slides</h2>
+<div class="slides-bar"><button class="copy" type="button" data-text="Slide 1: Your profile is your shop front. (Small: Brand Foundation · Day 17 of 21)
+
+Slide 2: Picture two shops in the market. One has a clear signboard. The other has none, and the door is half closed.
+
+Slide 3: You walk into the first one before anyone says a word.
+
+Slide 4: Strangers do the same with your profile. They decide before they talk to you.
+
+Slide 5: Check four places: your photo, your headline, your about section, your pinned post.
+
+Slide 6: Start with the headline. On LinkedIn it shows next to every comment you write.
+
+Slide 7: &quot;Bank Manager at Accra Branch&quot; becomes &quot;I help small business owners get loan-ready, Bank Manager&quot;.
+
+Slide 8: Try this today: rewrite your headline using your sentence from Day 16.
+
+Slide 9: Tomorrow, Day 18: make them leave smiling. Follow Joseph Digba.">Copy all slides</button></div><div class="slides"><div class="slide"><span class="num">1</span><p>Your profile is your shop front. (Small: Brand Foundation · Day 17 of 21)</p><button class="copy small" type="button" data-text="Your profile is your shop front. (Small: Brand Foundation · Day 17 of 21)">Copy</button></div><div class="slide"><span class="num">2</span><p>Picture two shops in the market. One has a clear signboard. The other has none, and the door is half closed.</p><button class="copy small" type="button" data-text="Picture two shops in the market. One has a clear signboard. The other has none, and the door is half closed.">Copy</button></div><div class="slide"><span class="num">3</span><p>You walk into the first one before anyone says a word.</p><button class="copy small" type="button" data-text="You walk into the first one before anyone says a word.">Copy</button></div><div class="slide"><span class="num">4</span><p>Strangers do the same with your profile. They decide before they talk to you.</p><button class="copy small" type="button" data-text="Strangers do the same with your profile. They decide before they talk to you.">Copy</button></div><div class="slide"><span class="num">5</span><p>Check four places: your photo, your headline, your about section, your pinned post.</p><button class="copy small" type="button" data-text="Check four places: your photo, your headline, your about section, your pinned post.">Copy</button></div><div class="slide"><span class="num">6</span><p>Start with the headline. On LinkedIn it shows next to every comment you write.</p><button class="copy small" type="button" data-text="Start with the headline. On LinkedIn it shows next to every comment you write.">Copy</button></div><div class="slide"><span class="num">7</span><p>"Bank Manager at Accra Branch" becomes "I help small business owners get loan-ready, Bank Manager".</p><button class="copy small" type="button" data-text="&quot;Bank Manager at Accra Branch&quot; becomes &quot;I help small business owners get loan-ready, Bank Manager&quot;.">Copy</button></div><div class="slide"><span class="num">8</span><p>Try this today: rewrite your headline using your sentence from Day 16.</p><button class="copy small" type="button" data-text="Try this today: rewrite your headline using your sentence from Day 16.">Copy</button></div><div class="slide"><span class="num">9</span><p>Tomorrow, Day 18: make them leave smiling. Follow Joseph Digba.</p><button class="copy small" type="button" data-text="Tomorrow, Day 18: make them leave smiling. Follow Joseph Digba.">Copy</button></div></div>
+<div class="copybox"><div class="copybox-head"><span class="label">Caption (Instagram, TikTok, LinkedIn)</span><span class="meta">33 words</span><button class="copy" type="button">Copy</button></div><pre class="copytext">People decide about you at your profile.
+They do it before they send a message.
+
+Swipe through, then fix the first thing they see: your headline.
+
+Paste your new headline in the comments.</pre></div>
+<h2>Text post: Facebook</h2>
+<p class="meta-line">Type: Teach one idea · Hook type: Local</p>
+<div class="copybox"><div class="copybox-head"><span class="label">Text post: Facebook</span><span class="meta">211 words</span><button class="copy" type="button">Copy</button></div><pre class="copytext">Picture walking through the market looking for a shop.
+One has a clear signboard. The other has none.
+
+The first has its name up, the goods neatly arranged, and someone at the door. The second has its door half closed. There&#x27;s no way to tell what they sell.
+
+You walk into the first one. You haven&#x27;t met anyone yet, but you&#x27;ve already decided.
+
+Your profile is your shop front. Strangers look at it before they ever talk to you.
+
+On Day 4 you listed what a stranger sees of you. Today, fix the first thing they see.
+
+Check four places:
+1. Your photo. A clear face, good light, looking at the camera.
+2. Your headline. Who you help and how, along with your job title.
+3. Your about section. Your Day 16 sentence, then a few lines on how you help.
+4. Your pinned or featured post. Your best piece of thinking.
+
+Start with the headline. On LinkedIn it shows next to every comment you write.
+
+Picture a bank manager. &quot;Bank Manager at Accra Branch&quot; becomes &quot;I help small business owners get loan-ready | Bank Manager&quot;.
+
+Today&#x27;s action: rewrite your headline using your sentence from Day 16.
+
+Tomorrow, Day 18: make them leave smiling.
+
+Paste your new headline in the comments.</pre></div>
+<h2>Verify before approving</h2>
+<ol><li><strong>Your own headline.</strong> The production plan has you updating your LinkedIn headline and banner on Fri 4 Dec. If it's done by then, I can add "Here's mine" with your new headline as slide 7 and in the post. Real proof beats the picture.</li><li><strong>Four places.</strong> Photo, headline, about, pinned post. Anything you'd add or drop?</li></ol></section>
+<section id="day-18" data-nav="Day 18: Make them leave smiling"><header class="sec-head"><h1>Day 18: Make them leave smiling</h1><span class="chip done">approved 4 Dec</span></header><p class="meta-line">Thu 24 Dec 2026 · Series 1, Brand Foundation · Status: approved 4 Dec</p>
+<ul><li>Reel: TikTok, Instagram Reels, Facebook Reels</li><li>Text post: LinkedIn and Facebook (no carousel today)</li><li>Reader's action: name one moment where your customers feel ignored</li></ul>
+<h2>Facts used</h2>
+<p>All from the Story Bible [confirmed]:</p>
+<ul><li>The two rice shops: a teaching parable from his waakye-seller answer. Illustration only, never told as something that happened to him. (Story bank; transcript session-05 q3)</li><li>"Your brand is how people feel when they encounter you." (Beliefs)</li><li>"Ask yourself, would they recommend me?" "Make them leave smiling, not frowning." (Beliefs)</li><li>"Everything just looked like you are coming to beg them to buy." "You that has come to buy something, you should still go and look for change. Come on." (Beliefs)</li></ul>
+<p>Christmas Eve fits: people are out shopping, so the picture lands.</p>
+<h2>Reel: script guide</h2>
+<p>A guide, not a script to read word for word.</p>
+<p><strong>Board before you start:</strong> "DAY 18 / 21" in the corner. Split the board down the middle.</p>
+<div class="steps"><div class="step"><div class="step-head"><strong>Hook</strong><span class="time">0 to 3 s</span></div><p class="say">"Two shops sell the same rice. You only go back to one."</p><div class="board"><span>Board</span>Draw two shop fronts</div></div><div class="step"><div class="step-head"><strong>Shop 1</strong><span class="time">3 to 18 s</span></div><p class="say">"Picture this. You stand there a long time without a greeting. They take your money and you carry the bag home on your head."</p><div class="board"><span>Board</span>Under shop 1: a sad face and a bag on a head</div></div><div class="step"><div class="step-head"><strong>Shop 2</strong><span class="time">18 to 35 s</span></div><p class="say">"Next shop. A lady smiles and offers you a seat. She takes your list and asks how you'll get it home. She calls a motorbike and gives you a receipt."</p><div class="board"><span>Board</span>Under shop 2: a smile, a chair, a motorbike</div></div><div class="step"><div class="step-head"><strong>The lesson</strong><span class="time">35 to 48 s</span></div><p class="say">Same rice. The difference is how they made you feel. Your brand is how you make people feel.</p><div class="board"><span>Board</span>Write "Same rice. Different feeling"</div></div><div class="step"><div class="step-head"><strong>The question</strong><span class="time">48 to 55 s</span></div><p class="say">After every customer, ask yourself: would they recommend me?</p><div class="board"><span>Board</span>Write "Would they recommend me?"</div></div><div class="step"><div class="step-head"><strong>Try this today</strong><span class="time">55 to 68 s</span></div><p class="say">"Name one moment where your customers feel ignored. A late reply, a long wait. Fix that one first."</p><div class="board"><span>Board</span>Write "1 moment. Fix it."</div></div><div class="step"><div class="step-head"><strong>Next step</strong><span class="time">68 to 78 s</span></div><p class="say">"Make them leave smiling, not frowning. Follow. Tomorrow, Day 19: choose 3 pillars."</p><div class="board"><span>Board</span>Draw a big smile</div></div></div>
+<div class="copybox"><div class="copybox-head"><span class="label">Caption (TikTok, Instagram, Facebook Reels)</span><span class="meta">13 words</span><button class="copy" type="button">Copy</button></div><pre class="copytext">Day 18 of 21. Same rice, different feeling. Would your customers recommend you?</pre></div>
+<h2>Text post: LinkedIn and Facebook</h2>
+<p class="meta-line">Type: Teach one idea · Hook type: Local</p>
+<div class="copybox"><div class="copybox-head"><span class="label">Text post: LinkedIn and Facebook</span><span class="meta">233 words</span><button class="copy" type="button">Copy</button></div><pre class="copytext">Picture going to buy rice at a shop.
+You stand there a long time without a greeting.
+
+Finally you say what you want. They take your money, and you carry the bag on your head all the way home.
+
+Next time you try a different shop. A lady smiles and offers you a seat. She writes down your list and they bring it all out. She asks how you&#x27;ll get it home and offers to call a motorbike. Then she gives you a receipt.
+
+Both shops sell the same rice. You go back to the second one.
+
+The second shop made you feel seen. The first made you feel like you came to beg them to sell to you.
+
+A lot of businesses here still do this. You come to buy, and they expect you to go and look for change. Come on.
+
+Your brand is how you make people feel. So after every customer, ask yourself: would they recommend me?
+
+For an expert, the shop is your DMs, your emails and your calls. A slow reply or no greeting can send someone away frowning, however good your work is.
+
+Make them leave smiling, not frowning.
+
+Today&#x27;s action: name one moment where your customers feel ignored. A late reply, a long wait. Fix that one first.
+
+Tomorrow, Day 19: choose 3 pillars for your posts.
+
+Where have you felt ignored as a customer?</pre></div>
+<h2>Verify before approving</h2>
+<ol><li><strong>"Come on."</strong> Your own words from the voice note. Keep it? It sounds like you.</li><li><strong>"A lot of businesses here."</strong> Your view of Ghanaian customer service. It's a criticism, posted on Christmas Eve. Comfortable with it?</li></ol></section>
+<section id="day-19" data-nav="Day 19: Choose 3 pillars"><header class="sec-head"><h1>Day 19: Choose 3 pillars</h1><span class="chip done">approved 4 Dec</span></header><p class="meta-line">Fri 25 Dec 2026 (Christmas Day) · Series 1, Brand Foundation · Status: approved 4 Dec</p>
+<ul><li>Reel: TikTok, Instagram Reels, Facebook Reels</li><li>Carousel: Instagram, TikTok photo mode, LinkedIn (PDF)</li><li>Text post: Facebook (LinkedIn gets the carousel today)</li><li>Reader's action: choose 3 topics you'll post about</li></ul>
+<h2>Facts used</h2>
+<ul><li>His audience posts scattered: "Today they are posting about this, tomorrow they are posting about that." [confirmed, Dream client answer]</li><li>His own three pillars, settled with Joseph on 21 Nov: Brand Strategy in Plain English, Brand Breakdown, Notes from the Ground. (<code>content-engine.md</code>)</li><li>From his book's Weekly Activation Loop: keep it small and consistent, one great piece beats five channels you abandon. Used as an idea, in his own words.</li></ul>
+<p>The bank manager is a "picture" example. Schedule this one ahead: it goes out on Christmas Day.</p>
+<h2>Reel: script guide</h2>
+<p>A guide, not a script to read word for word.</p>
+<p><strong>Board before you start:</strong> "DAY 19 / 21" in the corner.</p>
+<div class="steps"><div class="step"><div class="step-head"><strong>Hook</strong><span class="time">0 to 3 s</span></div><p class="say">"Today it's one topic. Tomorrow, something else."</p><div class="board"><span>Board</span>Draw scattered dots all over the board</div></div><div class="step"><div class="step-head"><strong>The problem</strong><span class="time">3 to 12 s</span></div><p class="say">People can't tell what you stand for, so they don't remember you.</p><div class="board"><span>Board</span>Write "?" over the dots</div></div><div class="step"><div class="step-head"><strong>The fix</strong><span class="time">12 to 22 s</span></div><p class="say">Pick 3 pillars. Topics you come back to again and again. Everything you post fits under one.</p><div class="board"><span>Board</span>Draw 3 pillars holding up a roof</div></div><div class="step"><div class="step-head"><strong>How to choose</strong><span class="time">22 to 38 s</span></div><p class="say">One: what you teach. Two: what you show, real examples. Three: who you are, your story.</p><div class="board"><span>Board</span>Label the pillars "Teach / Show / Story"</div></div><div class="step"><div class="step-head"><strong>Your own</strong><span class="time">38 to 52 s</span></div><p class="say">"Mine: brand strategy in plain English. Brand breakdowns. And notes from the ground, my own story building KraitiveSon."</p><div class="board"><span>Board</span>Write your three under the pillars</div></div><div class="step"><div class="step-head"><strong>Try this today</strong><span class="time">52 to 65 s</span></div><p class="say">"Choose 3 topics you'll post about. Each should support your one thing from Day 15."</p><div class="board"><span>Board</span>Draw the roof as "1 thing"</div></div><div class="step"><div class="step-head"><strong>Next step</strong><span class="time">65 to 75 s</span></div><p class="say">"Follow. Tomorrow, Day 20: from knowledge to income, over time."</p></div></div>
+<div class="copybox"><div class="copybox-head"><span class="label">Caption (TikTok, Instagram, Facebook Reels)</span><span class="meta">12 words</span><button class="copy" type="button">Copy</button></div><pre class="copytext">Day 19 of 21. Stop posting scattered. What are your 3 pillars?</pre></div>
+<h2>Carousel: 9 slides</h2>
+<div class="slides-bar"><button class="copy" type="button" data-text="Slide 1: Stop posting scattered. Choose 3 pillars. (Small: Brand Foundation · Day 19 of 21)
+
+Slide 2: Today it&#x27;s one topic. Tomorrow, something else. People can&#x27;t tell what you stand for.
+
+Slide 3: A pillar is a topic you come back to again and again. Pick 3.
+
+Slide 4: Pillar 1, Teach: the knowledge people come to you for.
+
+Slide 5: Pillar 2, Show: real examples, your work, other people&#x27;s work explained.
+
+Slide 6: Pillar 3, Story: your path, your lessons, how you got here.
+
+Slide 7: Mine: brand strategy in plain English. Brand breakdowns. Notes from the ground.
+
+Slide 8: Try this today: choose 3 topics you&#x27;ll post about. Each should support your one thing from Day 15.
+
+Slide 9: Tomorrow, Day 20: from knowledge to income, over time. Follow Joseph Digba.">Copy all slides</button></div><div class="slides"><div class="slide"><span class="num">1</span><p>Stop posting scattered. Choose 3 pillars. (Small: Brand Foundation · Day 19 of 21)</p><button class="copy small" type="button" data-text="Stop posting scattered. Choose 3 pillars. (Small: Brand Foundation · Day 19 of 21)">Copy</button></div><div class="slide"><span class="num">2</span><p>Today it's one topic. Tomorrow, something else. People can't tell what you stand for.</p><button class="copy small" type="button" data-text="Today it&#x27;s one topic. Tomorrow, something else. People can&#x27;t tell what you stand for.">Copy</button></div><div class="slide"><span class="num">3</span><p>A pillar is a topic you come back to again and again. Pick 3.</p><button class="copy small" type="button" data-text="A pillar is a topic you come back to again and again. Pick 3.">Copy</button></div><div class="slide"><span class="num">4</span><p>Pillar 1, Teach: the knowledge people come to you for.</p><button class="copy small" type="button" data-text="Pillar 1, Teach: the knowledge people come to you for.">Copy</button></div><div class="slide"><span class="num">5</span><p>Pillar 2, Show: real examples, your work, other people's work explained.</p><button class="copy small" type="button" data-text="Pillar 2, Show: real examples, your work, other people&#x27;s work explained.">Copy</button></div><div class="slide"><span class="num">6</span><p>Pillar 3, Story: your path, your lessons, how you got here.</p><button class="copy small" type="button" data-text="Pillar 3, Story: your path, your lessons, how you got here.">Copy</button></div><div class="slide"><span class="num">7</span><p>Mine: brand strategy in plain English. Brand breakdowns. Notes from the ground.</p><button class="copy small" type="button" data-text="Mine: brand strategy in plain English. Brand breakdowns. Notes from the ground.">Copy</button></div><div class="slide"><span class="num">8</span><p>Try this today: choose 3 topics you'll post about. Each should support your one thing from Day 15.</p><button class="copy small" type="button" data-text="Try this today: choose 3 topics you&#x27;ll post about. Each should support your one thing from Day 15.">Copy</button></div><div class="slide"><span class="num">9</span><p>Tomorrow, Day 20: from knowledge to income, over time. Follow Joseph Digba.</p><button class="copy small" type="button" data-text="Tomorrow, Day 20: from knowledge to income, over time. Follow Joseph Digba.">Copy</button></div></div>
+<div class="copybox"><div class="copybox-head"><span class="label">Caption (Instagram, TikTok, LinkedIn)</span><span class="meta">34 words</span><button class="copy" type="button">Copy</button></div><pre class="copytext">Scattered posts are hard to remember.
+Three pillars fix that.
+
+They give you a reason to show up every week without starting from zero. Swipe through, then choose yours.
+
+What are your 3 pillars?</pre></div>
+<h2>Text post: Facebook</h2>
+<p class="meta-line">Type: Teach one idea · Hook type: Moment</p>
+<div class="copybox"><div class="copybox-head"><span class="label">Text post: Facebook</span><span class="meta">202 words</span><button class="copy" type="button">Copy</button></div><pre class="copytext">A lot of experts post like this.
+Today it&#x27;s one topic. Tomorrow, something else.
+
+People can&#x27;t tell what you stand for, so they don&#x27;t remember you.
+
+Pillars fix that. A pillar is a topic you come back to again and again. Pick 3, and everything you post fits under one of them.
+
+A simple way to choose:
+1. Teach: the knowledge people come to you for.
+2. Show: real examples, your work, other people&#x27;s work explained.
+3. Story: your path, your lessons, how you got here.
+
+Mine:
+1. Brand strategy in plain English.
+2. Brand breakdowns: what real brands do well or badly, and the lesson.
+3. Notes from the ground: my own story and what I&#x27;m learning as I build KraitiveSon.
+
+Picture a bank manager. Her three could be getting a small business loan-ready, the questions business owners ask her most, and her own path in banking.
+
+Keep it small. Three pillars and a rhythm you can hold beat ten topics you drop after a month.
+
+Today&#x27;s action: choose 3 topics you&#x27;ll post about. Check them against your one thing from Day 15. Each should support it.
+
+Tomorrow, Day 20: from knowledge to income, over time.
+
+What are your 3 pillars?</pre></div>
+<h2>Verify before approving</h2>
+<ol><li><strong>Christmas Day.</strong> Want a short first line for the day, such as "Merry Christmas. If you're reading this today, thank you"? I've left it out so the post works even if the date moves.</li><li><strong>Your pillars in public.</strong> Naming them tells people what to expect from you in January. OK?</li></ol></section>
+<section id="day-20" data-nav="Day 20: From knowledge to income, over time"><header class="sec-head"><h1>Day 20: From knowledge to income, over time</h1><span class="chip done">approved 4 Dec</span></header><p class="meta-line">Sat 26 Dec 2026 · Series 1, Brand Foundation · Status: approved 4 Dec</p>
+<ul><li>Reel: TikTok, Instagram Reels, Facebook Reels</li><li>Text post: LinkedIn and Facebook (no carousel today)</li><li>Reader's action: list one way people could pay for what you know</li></ul>
+<h2>Facts used</h2>
+<p>All from the Story Bible [confirmed]:</p>
+<ul><li>He worked three months unpaid (August to November 2025) with a team he wanted to learn from, and then they started paying him. "What am I giving out? Not what am I getting." (Story bank; Konnected Minds is not named, see verify)</li><li>He gave value with no terms to an early client and was never paid in full. "I was so focused on value, I was vulnerable." Client and amount stay private. (Mistakes)</li><li>His rule now: value first, with terms. Every client gets a contract, and at least half is paid before he starts. (Beliefs; Eastgate lesson)</li><li>What his audience wants: to earn over time from courses, books, webinars and events. (Audience)</li></ul>
+<p>The bank manager is a "picture" example. The playbook promise: no specific income, no quick results.</p>
+<h2>Reel: script guide</h2>
+<p>A guide, not a script to read word for word.</p>
+<p><strong>Board before you start:</strong> "DAY 20 / 21" in the corner.</p>
+<div class="steps"><div class="step"><div class="step-head"><strong>Hook</strong><span class="time">0 to 3 s</span></div><p class="say">"I once worked three months without pay. It paid off."</p><div class="board"><span>Board</span>Write "3 months. 0 cedis."</div></div><div class="step"><div class="step-head"><strong>The other side</strong><span class="time">3 to 15 s</span></div><p class="say">You also gave value with no terms to a client and weren't paid in full. "I was so focused on value, I was vulnerable."</p><div class="board"><span>Board</span>Write "No terms = vulnerable"</div></div><div class="step"><div class="step-head"><strong>The rule</strong><span class="time">15 to 22 s</span></div><p class="say">So now: value first, with terms.</p><div class="board"><span>Board</span>Write "VALUE FIRST, WITH TERMS" big</div></div><div class="step"><div class="step-head"><strong>For them</strong><span class="time">22 to 35 s</span></div><p class="say">Give your knowledge freely in your posts. When someone wants your time for their own problem, that's paid work, with clear terms.</p><div class="board"><span>Board</span>Draw a line: "Free: posts" / "Paid: your time"</div></div><div class="step"><div class="step-head"><strong>The steps</strong><span class="time">35 to 50 s</span></div><p class="say">Income grows in steps. Free posts. Then a small paid thing, like a workshop or a guide. Later a bigger offer, like a course or coaching.</p><div class="board"><span>Board</span>Draw 3 steps going up</div></div><div class="step"><div class="step-head"><strong>Try this today</strong><span class="time">50 to 63 s</span></div><p class="say">"List one way people could pay for what you know. Start small."</p><div class="board"><span>Board</span>Write "1 small offer" on the first paid step</div></div><div class="step"><div class="step-head"><strong>Next step</strong><span class="time">63 to 75 s</span></div><p class="say">"Follow. Tomorrow, Day 21: your free Brand Foundation Workbook."</p></div></div>
+<div class="copybox"><div class="copybox-head"><span class="label">Caption (TikTok, Instagram, Facebook Reels)</span><span class="meta">14 words</span><button class="copy" type="button">Copy</button></div><pre class="copytext">Day 20 of 21. Value first, with terms. What could people pay you for?</pre></div>
+<h2>Text post: LinkedIn and Facebook</h2>
+<p class="meta-line">Type: Story to lesson · Hook type: Admission</p>
+<div class="copybox"><div class="copybox-head"><span class="label">Text post: LinkedIn and Facebook</span><span class="meta">244 words</span><button class="copy" type="button">Copy</button></div><pre class="copytext">In 2025 I worked three months without pay.
+It turned out to be one of my best decisions.
+
+I wanted to learn from the team, so I asked what I could give, not what I could get. After three months they started paying me.
+
+I&#x27;ve also seen the other side. I once gave a client a lot of value with no clear terms, and I didn&#x27;t get paid in full. I was so focused on value, I was vulnerable.
+
+So my rule now is value first, with terms. Every client gets a contract, and at least half is paid before I start.
+
+The same rule helps you turn what you know into income.
+
+Give your knowledge freely in your posts. People learn to trust you that way.
+
+When someone wants your time for their own problem, it&#x27;s paid work, with clear terms.
+
+Income from knowledge grows in steps:
+1. Free posts that teach.
+2. A small paid offer: a guide, a workshop, a one-hour session.
+3. A bigger offer: a course, coaching or consulting.
+
+Picture a bank manager. Free posts on getting loan-ready. Then a paid workshop for small business owners. Later, a short course.
+
+None of this happens in a week. It builds as people trust you, and trust starts with a clear brand.
+
+Today&#x27;s action: list one way people could pay for what you know. Start small.
+
+Tomorrow, Day 21: your free Brand Foundation Workbook.
+
+What would your first paid offer be?</pre></div>
+<h2>Verify before approving</h2>
+<ol><li><strong>The three unpaid months.</strong> The team isn't named. Even unnamed, people who know you will link it to Konnected Minds. Check with Derrick, or cut the first story and open with the client lesson.</li><li><strong>The unpaid client.</strong> No name, no amount, only the lesson. OK to share?</li><li><strong>"At least half is paid before I start."</strong> Your current terms, in public. Happy to show them?</li><li><strong>"Asked what I could give, not what I could get."</strong> Built from your "What am I giving out? Not what am I getting." OK?</li></ol></section>
+<section id="day-21" data-nav="Day 21: Your Brand Foundation Workbook"><header class="sec-head"><h1>Day 21: Your Brand Foundation Workbook</h1><span class="chip done">approved 4 Dec, waiting for the workbook</span></header><p class="meta-line">Sun 27 Dec 2026 · Series 1, Brand Foundation · Status: approved 4 Dec, waiting for the workbook</p>
+<ul><li>Reel: TikTok, Instagram Reels, Facebook Reels</li><li>Carousel: Instagram, TikTok photo mode, LinkedIn (PDF)</li><li>Text post: Facebook (LinkedIn gets the carousel today)</li><li>Reader's action: get the workbook and finish it</li></ul>
+<h2>Facts used</h2>
+<ul><li>Day 1 asked: "What do you want to be known for?" and promised all 21 actions in a free workbook on Day 21.</li><li>The workbook: the 21 daily actions plus the book's four exercises, free. (<code>content-engine.md</code>)</li><li>January: pillar posts Mon, Wed and Fri from 4 Jan; Series 2 from 18 Jan. (<code>content-calendar.md</code>)</li></ul>
+<p><strong>Not settled yet:</strong> how people get the workbook (comment keyword or email). This draft uses a comment keyword, WORKBOOK. If you pick email, I'll swap the lines marked in verify.</p>
+<h2>Reel: script guide</h2>
+<p>A guide, not a script to read word for word.</p>
+<p><strong>Board before you start:</strong> "DAY 21 / 21" in the corner. Hold the printed workbook if it's ready.</p>
+<div class="steps"><div class="step"><div class="step-head"><strong>Hook</strong><span class="time">0 to 3 s</span></div><p class="say">"21 days ago I asked you one question."</p><div class="board"><span>Board</span>Write "Day 1: What do you want to be known for?"</div></div><div class="step"><div class="step-head"><strong>Week 1</strong><span class="time">3 to 13 s</span></div><p class="say">Week 1, where branding came from. From marks burned on cattle to AI.</p><div class="board"><span>Board</span>Write "Week 1: Where it began"</div></div><div class="step"><div class="step-head"><strong>Week 2</strong><span class="time">13 to 23 s</span></div><p class="say">Week 2, what branding is today. Brand vs branding, the house, one clear person.</p><div class="board"><span>Board</span>Write "Week 2: What it is"</div></div><div class="step"><div class="step-head"><strong>Week 3</strong><span class="time">23 to 35 s</span></div><p class="say">Week 3, your own foundation. Your one thing, your sentence, your profile, your pillars.</p><div class="board"><span>Board</span>Write "Week 3: Yours"</div></div><div class="step"><div class="step-head"><strong>The workbook</strong><span class="time">35 to 50 s</span></div><p class="say">Every day ended with one action. All 21 are in one free workbook, with space to write. If you did them, it pulls them together. If you missed some, start there.</p><div class="board"><span>Board</span>Hold up the workbook, or draw it</div></div><div class="step"><div class="step-head"><strong>How to get it</strong><span class="time">50 to 60 s</span></div><p class="say">"Comment WORKBOOK and I'll send it to you."</p><div class="board"><span>Board</span>Write "Comment: WORKBOOK"</div></div><div class="step"><div class="step-head"><strong>Thank you</strong><span class="time">60 to 75 s</span></div><p class="say">"Thank you for showing up for 21 days. In January I'm back three times a week. Follow so you don't miss it."</p><div class="board"><span>Board</span>Draw a tick next to "21 / 21"</div></div></div>
+<div class="copybox"><div class="copybox-head"><span class="label">Caption (TikTok, Instagram, Facebook Reels)</span><span class="meta">19 words</span><button class="copy" type="button">Copy</button></div><pre class="copytext">Day 21 of 21. All 21 actions in one free workbook. Comment WORKBOOK and I&#x27;ll send it to you.</pre></div>
+<h2>Carousel: 9 slides</h2>
+<div class="slides-bar"><button class="copy" type="button" data-text="Slide 1: Your Brand Foundation Workbook. Free. (Small: Brand Foundation · Day 21 of 21)
+
+Slide 2: 21 days ago I asked you one question: what do you want to be known for?
+
+Slide 3: Week 1: where branding came from. From marks burned on cattle to AI.
+
+Slide 4: Week 2: what branding is today. Brand vs branding, the brand house, one clear person to serve.
+
+Slide 5: Week 3: your own foundation. Your one thing, your sentence, your profile, your pillars.
+
+Slide 6: Every day ended with one action. All 21 are now in one free workbook, with space to write.
+
+Slide 7: If you did the actions, it pulls them together. If you missed some, start there.
+
+Slide 8: Comment WORKBOOK and I&#x27;ll send it to you.
+
+Slide 9: Thank you for 21 days. More in January. Follow Joseph Digba.">Copy all slides</button></div><div class="slides"><div class="slide"><span class="num">1</span><p>Your Brand Foundation Workbook. Free. (Small: Brand Foundation · Day 21 of 21)</p><button class="copy small" type="button" data-text="Your Brand Foundation Workbook. Free. (Small: Brand Foundation · Day 21 of 21)">Copy</button></div><div class="slide"><span class="num">2</span><p>21 days ago I asked you one question: what do you want to be known for?</p><button class="copy small" type="button" data-text="21 days ago I asked you one question: what do you want to be known for?">Copy</button></div><div class="slide"><span class="num">3</span><p>Week 1: where branding came from. From marks burned on cattle to AI.</p><button class="copy small" type="button" data-text="Week 1: where branding came from. From marks burned on cattle to AI.">Copy</button></div><div class="slide"><span class="num">4</span><p>Week 2: what branding is today. Brand vs branding, the brand house, one clear person to serve.</p><button class="copy small" type="button" data-text="Week 2: what branding is today. Brand vs branding, the brand house, one clear person to serve.">Copy</button></div><div class="slide"><span class="num">5</span><p>Week 3: your own foundation. Your one thing, your sentence, your profile, your pillars.</p><button class="copy small" type="button" data-text="Week 3: your own foundation. Your one thing, your sentence, your profile, your pillars.">Copy</button></div><div class="slide"><span class="num">6</span><p>Every day ended with one action. All 21 are now in one free workbook, with space to write.</p><button class="copy small" type="button" data-text="Every day ended with one action. All 21 are now in one free workbook, with space to write.">Copy</button></div><div class="slide"><span class="num">7</span><p>If you did the actions, it pulls them together. If you missed some, start there.</p><button class="copy small" type="button" data-text="If you did the actions, it pulls them together. If you missed some, start there.">Copy</button></div><div class="slide"><span class="num">8</span><p>Comment WORKBOOK and I'll send it to you.</p><button class="copy small" type="button" data-text="Comment WORKBOOK and I&#x27;ll send it to you.">Copy</button></div><div class="slide"><span class="num">9</span><p>Thank you for 21 days. More in January. Follow Joseph Digba.</p><button class="copy small" type="button" data-text="Thank you for 21 days. More in January. Follow Joseph Digba.">Copy</button></div></div>
+<div class="copybox"><div class="copybox-head"><span class="label">Caption (Instagram, TikTok, LinkedIn)</span><span class="meta">27 words</span><button class="copy" type="button">Copy</button></div><pre class="copytext">21 days, 21 actions, one free workbook.
+
+Swipe for a quick look back.
+Then comment WORKBOOK and I&#x27;ll send it to you.
+
+Which day helped you most?</pre></div>
+<h2>Text post: Facebook</h2>
+<p class="meta-line">Type: Teach one idea · Hook type: Moment</p>
+<div class="copybox"><div class="copybox-head"><span class="label">Text post: Facebook</span><span class="meta">182 words</span><button class="copy" type="button">Copy</button></div><pre class="copytext">21 days ago I asked you one question.
+What do you want to be known for?
+
+Since then we&#x27;ve covered a lot.
+
+Week 1: where branding came from. From marks burned on cattle to makers&#x27; marks, trademarks, feelings, personal brands and AI.
+
+Week 2: what branding is today. Brand vs branding, the brand house, one clear person to serve, and what makes you different.
+
+Week 3: your own foundation. Your one thing, your sentence, your profile, how people feel, your pillars, and the slow road to income.
+
+Every day ended with one action. I&#x27;ve put all 21 in one free workbook, with space to write your answers.
+
+If you did the actions, the workbook pulls them together in one place. If you missed some, it&#x27;s a good place to start.
+
+To get it, comment WORKBOOK and I&#x27;ll send it to you.
+
+Thank you for showing up for 21 days.
+
+In January I&#x27;m back three times a week: brand strategy in plain English, brand breakdowns and notes from the ground. A new series follows later in the month.
+
+Which day helped you most?</pre></div>
+<h2>Verify before approving</h2>
+<ol><li><strong>Workbook delivery.</strong> Comment keyword or email? Decide by Mon 14 Dec (calendar). If email, change "comment WORKBOOK and I'll send it to you" in the reel, caption, slide 8 and post to your sign-up link.</li><li><strong>The workbook must exist.</strong> Due Wed 23 Dec. Don't approve this day until it's designed.</li><li><strong>"A new series follows later in the month."</strong> Series 2 is planned for 18 Jan but not written yet, so I kept the date out. Name it if you're sure.</li><li><strong>Replies.</strong> Every comment needs a reply and a workbook, over a holiday weekend. Scheduling help, or a DM auto-reply, would save you here.</li></ol></section>
+</main>
+</div>
+<script>
+function show(id) {
+  id = id || (location.hash || "#calendar").slice(1);
+  const target = document.getElementById(id) ? id : "calendar";
+  document.querySelectorAll("section").forEach(s => s.classList.toggle("show", s.id === target));
+  document.querySelectorAll("nav a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + target));
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", () => show());
+window.addEventListener("popstate", () => show());
+// Switch sections on click too, so it works where the hash can't change
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a) return;
+  e.preventDefault();
+  const id = a.getAttribute("href").slice(1);
+  try { history.pushState(null, "", "#" + id); } catch (err) {}
+  show(id);
+});
+show();
+
+function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+  const ta = document.createElement("textarea");
+  ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); } finally { document.body.removeChild(ta); }
+  return Promise.resolve();
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("button.copy");
+  if (!b) return;
+  const text = b.dataset.text ?? b.closest(".copybox").querySelector(".copytext").innerText;
+  copyText(text).then(() => {
+    const old = b.textContent;
+    b.textContent = "Copied"; b.classList.add("done");
+    setTimeout(() => { b.textContent = old; b.classList.remove("done"); }, 1400);
+  });
+});
+</script>
+</body>
+</html>

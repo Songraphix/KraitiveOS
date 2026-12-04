@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /*FONTS*/
+      /* Family A tokens — EDITING_STYLE_GUIDE.md §4.1 */
+      :root {
+        --bg: #ecebe7;
+        --ink: #111111;
+        --muted: #8a8a8a;
+        --accent: #d9542b;
+        --line: #1a1a1a;
+        --card: #ffffff;
+        --shadow-card: 0 20px 60px rgba(60, 40, 20, 0.12);
+        --font-sans: "Inter Tight", "Inter", sans-serif;
+        --font-hand: "Caveat", cursive;
+        --font-mono: "JetBrains Mono", monospace;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--bg);
+              font-family: var(--font-sans); color: var(--ink); }
+      /* camera: zoom around the screen centre, pan the world underneath (independent eases) */
+      #zoom { position: absolute; inset: 0; transform-origin: 540px 960px; }
+      #pan { position: absolute; left: 0; top: 0; width: 1px; height: 1px; }
+      .page { position: absolute; width: 1080px; height: 1920px; }
+      #wires { position: absolute; left: 0; top: 0; overflow: visible; }
+
+      .kicker { position: absolute; top: 262px; width: 100%; text-align: center; font-size: 44px;
+                font-weight: 500; color: var(--muted); }
+      .heading { position: absolute; top: 318px; width: 100%; text-align: center; font-size: 120px;
+                 font-weight: 700; letter-spacing: -0.04em; line-height: 1.1; }
+      .heading span, .hand span { display: inline-block; white-space: pre; }
+      .uline { position: absolute; top: 462px; height: 34px; overflow: visible; }
+      .draw { fill: none; stroke-linecap: round; stroke-linejoin: round; opacity: 0;
+              stroke-dasharray: 1; stroke-dashoffset: 1; }
+
+      .card { position: absolute; background: var(--card); border-radius: 28px; box-shadow: var(--shadow-card); }
+
+      /* hook prompt */
+      #prompt { left: 90px; top: 800px; width: 900px; height: 150px; border-radius: 75px; display: flex;
+                align-items: center; padding: 0 140px 0 56px; font-size: 46px; font-weight: 500; }
+      #prompt .ph { color: #a5a29b; }
+      #prompt .typed span { display: none; }
+      #prompt .caret { display: inline-block; width: 4px; height: 52px; margin-left: 4px; background: var(--accent); }
+      #send { position: absolute; right: 22px; top: 22px; width: 106px; height: 106px; border-radius: 53px;
+              background: var(--accent); }
+      #send svg { position: absolute; inset: 0; }
+      .ring { position: absolute; border: 6px solid var(--accent); border-radius: 50%; opacity: 0; }
+      .tile { position: absolute; border-radius: 34px; background: var(--accent);
+              box-shadow: 0 16px 40px rgba(217, 84, 43, 0.28); opacity: 0; }
+      .tile svg { position: absolute; inset: 0; }
+
+      /* step 1 doc */
+      #doc { left: 150px; top: 600px; width: 780px; height: 600px; padding: 56px 60px; opacity: 0; }
+      #doc .fname { font-family: var(--font-mono); font-size: 30px; color: var(--muted); margin-bottom: 40px; }
+      #doc .ln { font-size: 40px; font-weight: 500; line-height: 1.75; opacity: 0; }
+      #doc .ln b { color: var(--accent); font-weight: 600; }
+
+      /* step 2 diagram */
+      .box { position: absolute; width: 430px; height: 236px; }
+      .box > svg.frame { position: absolute; inset: -6px; overflow: visible; }
+      .box .ico { position: absolute; left: 34px; top: 66px; width: 104px; height: 104px; overflow: visible; }
+      .box .name { position: absolute; left: 156px; top: 54px; font-size: 40px; font-weight: 600;
+                   letter-spacing: -0.02em; opacity: 0; }
+      .hand { position: absolute; left: 160px; top: 104px; font-family: var(--font-hand); font-size: 76px;
+              color: var(--accent); line-height: 1; }
+      .hand span { opacity: 0; }
+      #videos { position: absolute; top: 1268px; width: 100%; text-align: center; font-size: 78px;
+                font-weight: 600; letter-spacing: -0.03em; opacity: 0; }
+
+      /* step 3 comment + DM */
+      #bar { left: 70px; top: 640px; width: 940px; height: 140px; border-radius: 70px; display: flex;
+             align-items: center; padding: 0 150px 0 130px; font-size: 48px; font-weight: 600; opacity: 0; }
+      #bar .avatar { position: absolute; left: 28px; top: 28px; width: 84px; height: 84px; border-radius: 42px;
+                     background: #d8d3c9; }
+      #bar .ph { color: #a5a29b; font-weight: 500; }
+      #bar .typed span { display: none; color: var(--accent); }
+      #bar .send2 { position: absolute; right: 24px; top: 24px; width: 92px; height: 92px; border-radius: 46px;
+                    background: var(--accent); }
+      #dm { left: 120px; top: 880px; width: 840px; height: 190px; border-radius: 40px; display: flex;
+            align-items: center; gap: 30px; padding: 0 44px; opacity: 0; }
+      #dm .mini { position: relative; width: 104px; height: 104px; border-radius: 26px; background: var(--accent);
+                  flex: none; }
+      #dm .mini svg { position: absolute; inset: 0; }
+      #dm .t1 { font-size: 30px; color: var(--muted); font-weight: 500; }
+      #dm .t2 { font-size: 46px; font-weight: 600; letter-spacing: -0.02em; }
+
+      /* captions: one word per state, screen space [01] */
+      #captions { position: absolute; left: 0; top: 1452px; width: 1080px; height: 120px; }
+      .cap { position: absolute; left: 0; top: 0; width: 100%; text-align: center; font-size: 66px;
+             font-weight: 600; letter-spacing: -0.02em; opacity: 0; }
+      .cap.accent { color: var(--accent); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="__DURATION__" data-width="1080"
+         data-height="1920" data-motion-blur="on">
+      <div id="zoom" class="clip" data-start="0" data-duration="__DURATION__" data-track-index="0">
+        <div id="pan"></div>
+      </div>
+      <div id="captions" class="clip" data-start="0" data-duration="__DURATION__" data-track-index="1"></div>
+      <audio id="mix" src="assets/mix.wav" data-start="0" data-duration="__DURATION__" data-volume="1"></audio>
+    </div>
+    <script>
+      const PLAN = /*PLAN*/null;
+      const F = 1 / 30;
+      const NS = "http://www.w3.org/2000/svg";
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s, r = document) => r.querySelector(s);
+      const el = (tag, attrs = {}, parent) => {
+        const e = tag.startsWith("svg:") ? document.createElementNS(NS, tag.slice(4)) : document.createElement(tag);
+        for (const [k, v] of Object.entries(attrs)) k === "html" ? (e.innerHTML = v) : e.setAttribute(k, v);
+        if (parent) parent.appendChild(e);
+        return e;
+      };
+      const pan = $("#pan");
+      const [N0, N1, N2, N3] = PLAN.nodes;
+      const page = (n) => el("div", { class: "page", style: `left:${n[0] - 540}px;top:${n[1] - 960}px` }, pan);
+
+      // ---------------------------------------------------------------- presets (EDITING_STYLE_GUIDE.md §5)
+      const blurIn = (target, t, o = {}) => tl.fromTo(target,
+        { opacity: 0, filter: `blur(${o.blur ?? 10}px)`, y: o.y ?? 8, scale: o.scale ?? 1 },
+        { opacity: 1, filter: "blur(0px)", y: 0, scale: 1, duration: (o.f ?? 6) * F, ease: o.ease ?? "sine.out",
+          stagger: (o.stagger ?? 0) * F }, t);
+      const splitChars = (node) => {
+        const s = node.textContent; node.textContent = "";
+        return [...s].map((c) => el("span", { html: c === " " ? "&nbsp;" : c }, node));
+      };
+      const charBlurIn = (node, t, stagger = 1, f = 6) =>
+        blurIn(splitChars(node), t, { blur: 12, y: 3, f, stagger, ease: "sine.out" });
+      const drawPath = (p, t, f, ease = "power1.inOut", from = 1) => {
+        tl.set(p, { opacity: 1, strokeDashoffset: from }, t);
+        tl.to(p, { strokeDashoffset: 0, duration: f * F, ease }, t);
+      };
+      // hwUnderline: stub (~18 %) on the keyword, then draw 11 f sine.out from +7 f [08]
+      const underline = (p, t) => { tl.set(p, { opacity: 1, strokeDashoffset: 0.82 }, t);
+        tl.to(p, { strokeDashoffset: 0, duration: 11 * F, ease: "sine.out" }, t + 7 * F); };
+      const scalePop = (target, t, f = 8) => tl.fromTo(target,
+        { opacity: 0, scale: 0.7, filter: "blur(8px)" },
+        { opacity: 1, scale: 1, filter: "blur(0px)", duration: f * F, ease: "back.out(1.4)" }, t);
+      const cardIn = (target, t) => tl.fromTo(target,
+        { opacity: 0, scale: 0.95, filter: "blur(12px)" },
+        { opacity: 1, scale: 1, filter: "blur(0px)", duration: 10 * F, ease: "power2.out" }, t);
+      const tapRing = (ring, t) => tl.fromTo(ring, { scale: 0.6, opacity: 0 },
+        { keyframes: [{ opacity: 0.35, scale: 0.85, duration: 2 * F }, { opacity: 0, scale: 1, duration: 3 * F }],
+          ease: "power1.out" }, t);
+      // canvasTravel ≈31 f: zoom-out 15 f sine.inOut, pan 24 f power2.inOut (+3 f), zoom-in 16 f (+15 f) [01]
+      const travel = (t, to) => {
+        tl.to("#zoom", { scale: 0.55, duration: 15 * F, ease: "sine.inOut" }, t);
+        tl.to("#pan", { x: 540 - to[0], y: 960 - to[1], duration: 24 * F, ease: "power2.inOut" }, t + 3 * F);
+        tl.to("#zoom", { scale: 1, duration: 16 * F, ease: "sine.inOut" }, t + 15 * F);
+      };
+      const svg = (parent, w, h, cls, style = "") =>
+        el("svg:svg", { width: w, height: h, viewBox: `0 0 ${w} ${h}`, class: cls, style }, parent);
+      const path = (parent, d, stroke, width, cls = "draw") =>
+        el("svg:path", { d, stroke, "stroke-width": width, class: cls, pathLength: 1 }, parent);
+      const starburst = (parent, size, rays = 12) => {
+        const s = svg(parent, size, size, "", "position:absolute;inset:0");
+        const c = size / 2;
+        for (let i = 0; i < rays; i++) {
+          const a = (i / rays) * Math.PI * 2, r0 = size * 0.1, r1 = size * (i % 2 ? 0.3 : 0.36);
+          el("svg:line", { x1: c + r0 * Math.cos(a), y1: c + r0 * Math.sin(a), x2: c + r1 * Math.cos(a),
+            y2: c + r1 * Math.sin(a), stroke: "#fff", "stroke-width": size * 0.055, "stroke-linecap": "round" }, s);
+        }
+        return s;
+      };
+      const header = (pg, kicker, heading, ulineW) => {
+        const k = el("div", { class: "kicker", html: kicker }, pg);
+        const h = el("div", { class: "heading", html: heading }, pg);
+        const u = svg(pg, ulineW, 34, "uline", `left:${540 - ulineW / 2}px`);
+        const up = path(u, `M6 22 C ${ulineW * 0.3} 12, ${ulineW * 0.62} 10, ${ulineW - 6} 16`, "var(--accent)", 9);
+        return { k, h, up };
+      };
+      const headerIn = (hd, p) => {
+        blurIn(hd.k, p.kicker, { f: 6 });
+        charBlurIn(hd.h, p.heading, 1, 6);
+        underline(hd.up, p.underline);
+      };
+
+      // ---------------------------------------------------------------- connectors between steps
+      const W = svg(pan, 2400, 5200, "", "position:absolute;left:0;top:0;overflow:visible");
+      const wires = [];
+      for (let i = 0; i < 3; i++) {
+        const a = PLAN.nodes[i], b = PLAN.nodes[i + 1];
+        const x0 = a[0], y0 = a[1] + 520, x1 = b[0], y1 = b[1] - 830;
+        const p = path(W, `M${x0} ${y0} C ${x0} ${y0 + 260}, ${x1} ${y1 - 260}, ${x1} ${y1}`, "#2a2a2a", 3);
+        const g = el("svg:g", { opacity: 0 }, W);
+        el("svg:circle", { cx: x1, cy: y1 + 34, r: 34, fill: "#111" }, g);
+        const tx = el("svg:text", { x: x1, y: y1 + 46, "text-anchor": "middle", fill: "#fff",
+          "font-family": "JetBrains Mono, monospace", "font-size": 32, "font-weight": 600 }, g);
+        tx.textContent = `0${i + 1}`;
+        wires.push({ p, g });
+      }
+      PLAN.travels.forEach((t, i) => {
+        drawPath(wires[i].p, t - 2 * F, 12, "power1.inOut");
+        tl.fromTo(wires[i].g, { opacity: 0, scale: 0.6, transformOrigin: "50% 50%" },
+          { opacity: 1, scale: 1, duration: 6 * F, ease: "back.out(1.6)" }, t + 10 * F);
+        travel(t, PLAN.nodes[i + 1]);
+      });
+
+      // ---------------------------------------------------------------- hook: prompt typed with the voice
+      {
+        const p = PLAN.hook, pg = page(N0);
+        const card = el("div", { class: "card", id: "prompt" }, pg);
+        const ph = el("span", { class: "ph", html: "Ask Claude…" }, card);
+        const typed = el("span", { class: "typed" }, card);
+        el("span", { class: "caret" }, card);
+        const send = el("div", { id: "send" }, card);
+        const ss = svg(send, 106, 106, "");
+        el("svg:path", { d: "M53 74 V34 M37 49 L53 33 L69 49", stroke: "#fff", "stroke-width": 8,
+          fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" }, ss);
+        const ring = el("div", { class: "ring", style: "right:-6px;top:-6px;width:162px;height:162px" }, card);
+        const tile = el("div", { class: "tile", style: "left:465px;top:560px;width:150px;height:150px" }, pg);
+        starburst(tile, 150);
+        cardIn(card, p.card);
+        tl.set(ph, { display: "none" }, p.type_start);
+        [...p.prompt].forEach((c, i) => {
+          const s = el("span", { html: c === " " ? "&nbsp;" : c }, typed);
+          tl.set(s, { display: "inline" }, p.type_start + i / p.type_cps);
+        });
+        tapRing(ring, p.send);
+        tl.to(send, { scale: 0.9, duration: 2 * F, yoyo: true, repeat: 1, ease: "power1.out" }, p.send);
+        scalePop(tile, p.tile, 8);
+      }
+
+      // ---------------------------------------------------------------- step 1: the script
+      {
+        const p = PLAN.n1, pg = page(N1);
+        const hd = header(pg, "step 1", "the script", 520);
+        headerIn(hd, p);
+        const doc = el("div", { class: "card", id: "doc" }, pg);
+        el("div", { class: "fname", html: "reel.md" }, doc);
+        const lines = ["<b>hook</b> — think claude can't edit?", "<b>step 1</b> — write the script",
+                       "<b>step 2</b> — the tools", "<b>step 3</b> — comment EDIT"]
+          .map((h) => el("div", { class: "ln", html: h }, doc));
+        cardIn(doc, p.card);
+        blurIn(lines, p.lines, { f: 6, blur: 10, y: 8, stagger: 3 });
+      }
+
+      // ---------------------------------------------------------------- step 2: the tools (target look)
+      {
+        const p = PLAN.n2, pg = page(N2);
+        const hd = header(pg, "step 2", "the tools", 470);
+        headerIn(hd, p);
+        const tools = [
+          { name: "HyperFrames", label: "motion", x: 80, y: 470,
+            ico: ["M14 86 C 44 86, 52 22, 90 20", "M6 80 h14 v14 h-14 z", "M84 13 h14 v14 h-14 z"] },
+          { name: "FFmpeg", label: "cuts", x: 570, y: 470,
+            ico: ["M40 74 L 78 12", "M64 74 L 26 12", "M42 86 m -12 0 a 12 12 0 1 0 24 0 a 12 12 0 1 0 -24 0",
+                  "M70 86 m -12 0 a 12 12 0 1 0 24 0 a 12 12 0 1 0 -24 0"] },
+          { name: "Whisper", label: "captions", x: 80, y: 1000,
+            ico: ["M14 50 v8 M26 40 v28 M38 30 v48 M50 44 v20 M62 26 v56 M74 38 v32 M86 48 v12", "M10 96 H 92"] },
+          { name: "yt-dlp", label: "download", x: 570, y: 1000,
+            ico: ["M52 10 V 66", "M32 48 L 52 68 L 72 48", "M12 66 V 92 H 92 V 66"] },
+        ];
+        tools.forEach((tool, i) => {
+          const box = el("div", { class: "box", style: `left:${tool.x}px;top:${tool.y}px` }, pg);
+          const fr = svg(box, 442, 248, "frame");
+          // sketchy double pass, dashed; revealed with a clip wipe (never dashoffset on a dashed stroke)
+          el("svg:rect", { x: 6, y: 6, width: 430, height: 236, rx: 38, fill: "none", stroke: "#1a1a1a",
+            "stroke-width": 3, "stroke-dasharray": "14 10" }, fr);
+          el("svg:rect", { x: 8, y: 4, width: 429, height: 237, rx: 40, fill: "none", stroke: "#1a1a1a",
+            "stroke-width": 1.5, "stroke-dasharray": "12 12", opacity: 0.35 }, fr);
+          const ico = svg(box, 104, 104, "ico");
+          const icoPaths = tool.ico.map((d) => path(ico, d, "#1a1a1a", 4));
+          const name = el("div", { class: "name", html: tool.name }, box);
+          const label = el("div", { class: "hand", html: tool.label }, box);
+          const t = p.boxes[i];
+          tl.fromTo(fr, { clipPath: "inset(0% 100% 0% 0%)" },
+            { clipPath: "inset(0% 0% 0% 0%)", duration: 12 * F, ease: "power1.inOut" }, t);
+          icoPaths.forEach((ip, j) => drawPath(ip, t + (4 + 2 * j) * F, 10, "power1.inOut"));
+          blurIn(name, t + 6 * F, { f: 6 });
+          charBlurIn(label, p.labels[i], 2, 6);
+        });
+        // Claude tile in the middle, arrows land in it
+        const tile = el("div", { class: "tile", style: "left:465px;top:780px;width:150px;height:150px" }, pg);
+        starburst(tile, 150);
+        const A = svg(pg, 1080, 1920, "", "position:absolute;left:0;top:0;overflow:visible");
+        const arrows = [
+          { d: "M300 716 C 296 770, 330 818, 440 836", head: ["M440 836 l -26 -18", "M440 836 l -30 10"] },
+          { d: "M780 716 C 784 770, 750 818, 640 836", head: ["M640 836 l 26 -18", "M640 836 l 30 10"] },
+          { d: "M300 988 C 296 934, 330 890, 440 874", head: ["M440 874 l -30 -10", "M440 874 l -26 18"] },
+          { d: "M780 988 C 784 934, 750 890, 640 874", head: ["M640 874 l 30 -10", "M640 874 l 26 18"] },
+        ];
+        arrows.forEach((a, i) => {
+          const t = p.arrows[i];
+          drawPath(path(A, a.d, "#1a1a1a", 4), t, 12, "power2.out");
+          a.head.forEach((h, j) => drawPath(path(A, h, "#1a1a1a", 4), t + (12 + 3 * j) * F, 3, "power1.out"));
+        });
+        scalePop(tile, p.tile, 8);
+        tl.to(tile, { scale: 1.06, duration: 3 * F, yoyo: true, repeat: 1, ease: "power1.out" }, p.arrows[3] + 12 * F);
+        const vids = el("div", { id: "videos", html: "videos" }, pg);
+        blurIn(vids, p.videos, { f: 6 });
+      }
+
+      // ---------------------------------------------------------------- step 3: comment keyword CTA
+      {
+        const p = PLAN.n3, pg = page(N3);
+        const hd = header(pg, "step 3", "comment", 500);
+        headerIn(hd, p);
+        const bar = el("div", { class: "card", id: "bar" }, pg);
+        el("div", { class: "avatar" }, bar);
+        const ph = el("span", { class: "ph", html: "Add a comment…" }, bar);
+        const typed = el("span", { class: "typed" }, bar);
+        const send = el("div", { class: "send2" }, bar);
+        const ss = svg(send, 92, 92, "");
+        el("svg:path", { d: "M30 46 H62 M48 32 L62 46 L48 60", stroke: "#fff", "stroke-width": 7, fill: "none",
+          "stroke-linecap": "round", "stroke-linejoin": "round" }, ss);
+        const ring = el("div", { class: "ring", style: "right:-10px;top:-10px;width:160px;height:160px" }, bar);
+        cardIn(bar, p.bar);
+        tl.set(ph, { display: "none" }, p.type_start);
+        [...p.word].forEach((c, i) => {
+          const s = el("span", { html: c }, typed);
+          tl.set(s, { display: "inline" }, p.type_start + i * p.type_frames_per_char * F);
+        });
+        tapRing(ring, p.send);
+        const dm = el("div", { class: "card", id: "dm" }, pg);
+        const mini = el("div", { class: "mini" }, dm);
+        starburst(mini, 104);
+        el("div", { html: '<div class="t1">Claude · now</div><div class="t2">Sent you the workflow ✓</div>' }, dm);
+        tl.fromTo(dm, { opacity: 0, y: 40, scale: 0.94, filter: "blur(10px)" },
+          { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 10 * F, ease: "back.out(1.2)" }, p.dm);
+      }
+
+      // ---------------------------------------------------------------- captions: one word per state
+      {
+        const box = $("#captions");
+        PLAN.captions.forEach(([t, w], i) => {
+          const c = el("div", { class: "cap" + (PLAN.accent_words.includes(w) ? " accent" : ""), html: w }, box);
+          const next = i + 1 < PLAN.captions.length ? PLAN.captions[i + 1][0] : PLAN.captions_end;
+          // the blur-in must finish before the next word replaces it, or the tween outlives the hide
+          tl.fromTo(c, { opacity: 0, filter: "blur(8px)", y: 6 },
+            { opacity: 1, filter: "blur(0px)", y: 0, duration: Math.min(4 * F, (next - t) * 0.8), ease: "sine.out" }, t);
+          tl.set(c, { opacity: 0 }, next);
+        });
+      }
+
+      tl.set({}, {}, PLAN.duration);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

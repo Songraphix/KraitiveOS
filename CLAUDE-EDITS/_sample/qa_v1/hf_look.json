@@ -1,0 +1,13 @@
+{
+ "ok": true,
+ "video": "/Users/editor/Movies/CLAUDE-EDITS/_sample/project/renders/sample_v1.mp4",
+ "start": 0,
+ "end": 17,
+ "frames": 34,
+ "luma": 229.2,
+ "contrast": 22.3,
+ "saturation": 0.029,
+ "bw_share": 0.03,
+ "warmth": 6.6,
+ "_meta": { "version": "0.9.79", "latestVersion": "0.9.83", "updateAvailable": true, "checkedAt": "2026-11-23T01:51:38.670Z" }
+}

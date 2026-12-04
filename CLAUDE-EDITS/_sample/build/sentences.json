@@ -1,0 +1,52 @@
+[
+ {
+  "clip": "s01.wav",
+  "start": 0.0,
+  "end": 1.269
+ },
+ {
+  "clip": "s02.wav",
+  "start": 1.369,
+  "end": 1.956
+ },
+ {
+  "clip": "s03.wav",
+  "start": 2.136,
+  "end": 4.659
+ },
+ {
+  "clip": "s04.wav",
+  "start": 4.839,
+  "end": 5.763
+ },
+ {
+  "clip": "s05.wav",
+  "start": 5.863,
+  "end": 6.873
+ },
+ {
+  "clip": "s06.wav",
+  "start": 6.973,
+  "end": 8.097
+ },
+ {
+  "clip": "s07.wav",
+  "start": 8.197,
+  "end": 9.079
+ },
+ {
+  "clip": "s08.wav",
+  "start": 9.179,
+  "end": 10.63
+ },
+ {
+  "clip": "s09.wav",
+  "start": 10.73,
+  "end": 11.692
+ },
+ {
+  "clip": "s10.wav",
+  "start": 11.872,
+  "end": 14.02
+ }
+]

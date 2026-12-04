@@ -22,7 +22,7 @@ description: "Kraitive Son brand positioning, Joseph Digba's background, mentors
 - Emmanuel Donkor — advised Joseph to focus on one skill and build a personal brand before an agency; described as the best conversation he's had
 - Mrs. Elizabeth Acheampong — ongoing client who became a mentor figure
 - Emmanuel Ekweolu — referenced in LinkedIn content
-- Pascal Breyan's book *Think Different* is credited as a mindset turning point
+- Pascal Brenya's book *Think Differently* is credited as a mindset turning point
 
 ## Current state
 

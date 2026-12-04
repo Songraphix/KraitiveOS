@@ -1,0 +1,325 @@
+{
+ "frames": 510,
+ "seconds": 17.0,
+ "hf_cut_frames": [],
+ "shot_length": {
+  "count": 1,
+  "mean": 17.0,
+  "median": 17.0,
+  "min": 17.0,
+  "max": 17.0
+ },
+ "cuts_per_minute": 0.0,
+ "shots": [
+  {
+   "start": 0.0,
+   "end": 17.0,
+   "seconds": 17.0,
+   "mean_diff": 0.63,
+   "mean_luma": 229.6,
+   "blur_frames": [
+    3.5,
+    3.533,
+    3.567,
+    3.633,
+    3.667,
+    4.5,
+    4.533,
+    4.567,
+    4.6,
+    4.633,
+    4.667,
+    4.7,
+    4.733,
+    4.767,
+    4.8,
+    4.833,
+    4.867,
+    4.9,
+    4.933,
+    4.967,
+    5.0,
+    5.033,
+    13.833,
+    13.867,
+    13.9,
+    13.933,
+    13.967,
+    14.0,
+    14.033,
+    14.067
+   ]
+  }
+ ],
+ "moves": [
+  {
+   "kind": "zoom",
+   "start": 2.7,
+   "end": 3.267,
+   "frames": 17,
+   "start_frame": 81,
+   "total": -0.47326,
+   "amount": "-37.7%",
+   "peak_rate_at": 0.62,
+   "closest_ease": "power1.inOut / sine.inOut",
+   "ease_rmse": 0.036,
+   "settle_back_pct": 69.7,
+   "anchor": [
+    0.42,
+    0.45
+   ]
+  },
+  {
+   "kind": "pan_x",
+   "start": 2.867,
+   "end": 3.633,
+   "frames": 23,
+   "start_frame": 86,
+   "total": -398.94,
+   "amount": "-399px",
+   "peak_rate_at": 0.45,
+   "closest_ease": "power1.inOut / sine.inOut",
+   "ease_rmse": 0.037,
+   "settle_back_pct": 0
+  },
+  {
+   "kind": "pan_y",
+   "start": 2.867,
+   "end": 3.767,
+   "frames": 27,
+   "start_frame": 86,
+   "total": -484.61,
+   "amount": "-485px",
+   "peak_rate_at": 0.38,
+   "closest_ease": "power1.inOut / sine.inOut",
+   "ease_rmse": 0.076,
+   "settle_back_pct": 0
+  },
+  {
+   "kind": "zoom",
+   "start": 3.267,
+   "end": 3.833,
+   "frames": 17,
+   "start_frame": 98,
+   "total": 0.5478,
+   "amount": "+72.9%",
+   "peak_rate_at": 0.38,
+   "closest_ease": "power1.out",
+   "ease_rmse": 0.067,
+   "settle_back_pct": 0,
+   "anchor": [
+    0.55,
+    0.67
+   ]
+  },
+  {
+   "kind": "rot",
+   "start": 3.433,
+   "end": 3.6,
+   "frames": 5,
+   "start_frame": 103,
+   "total": -0.936,
+   "amount": "-0.94deg",
+   "peak_rate_at": 0.5,
+   "closest_ease": "power1.inOut / sine.inOut",
+   "ease_rmse": 0.151,
+   "settle_back_pct": 17.4
+  },
+  {
+   "kind": "zoom",
+   "start": 4.367,
+   "end": 4.933,
+   "frames": 17,
+   "start_frame": 131,
+   "total": -0.59378,
+   "amount": "-44.8%",
+   "peak_rate_at": 0.69,
+   "closest_ease": "power1.inOut / sine.inOut",
+   "ease_rmse": 0.077,
+   "settle_back_pct": 48.4,
+   "anchor": [
+    0.61,
+    0.43
+   ]
+  },
+  {
+   "kind": "pan_y",
+   "start": 4.533,
+   "end": 5.333,
+   "frames": 24,
+   "start_frame": 136,
+   "total": -636.77,
+   "amount": "-637px",
+   "peak_rate_at": 0.52,
+   "closest_ease": "power2.inOut",
+   "ease_rmse": 0.044,
+   "settle_back_pct": 0
+  },
+  {
+   "kind": "pan_x",
+   "start": 4.567,
+   "end": 5.3,
+   "frames": 22,
+   "start_frame": 137,
+   "total": 552.65,
+   "amount": "+553px",
+   "peak_rate_at": 0.52,
+   "closest_ease": "power2.inOut",
+   "ease_rmse": 0.052,
+   "settle_back_pct": 0
+  },
+  {
+   "kind": "zoom",
+   "start": 4.933,
+   "end": 5.5,
+   "frames": 17,
+   "start_frame": 148,
+   "total": 0.53561,
+   "amount": "+70.8%",
+   "peak_rate_at": 0.38,
+   "closest_ease": "power1.inOut / sine.inOut",
+   "ease_rmse": 0.091,
+   "settle_back_pct": 0,
+   "anchor": [
+    0.43,
+    0.58
+   ]
+  },
+  {
+   "kind": "zoom",
+   "start": 13.633,
+   "end": 14.233,
+   "frames": 18,
+   "start_frame": 409,
+   "total": -0.58774,
+   "amount": "-44.4%",
+   "peak_rate_at": 0.59,
+   "closest_ease": "power1.inOut / sine.inOut",
+   "ease_rmse": 0.037,
+   "settle_back_pct": 44.1,
+   "anchor": [
+    0.37,
+    0.39
+   ]
+  },
+  {
+   "kind": "pan_x",
+   "start": 13.8,
+   "end": 14.567,
+   "frames": 23,
+   "start_frame": 414,
+   "total": -473.89,
+   "amount": "-474px",
+   "peak_rate_at": 0.5,
+   "closest_ease": "power2.inOut",
+   "ease_rmse": 0.094,
+   "settle_back_pct": 0
+  },
+  {
+   "kind": "pan_y",
+   "start": 13.8,
+   "end": 14.6,
+   "frames": 24,
+   "start_frame": 414,
+   "total": -737.4,
+   "amount": "-737px",
+   "peak_rate_at": 0.52,
+   "closest_ease": "power1.inOut / sine.inOut",
+   "ease_rmse": 0.084,
+   "settle_back_pct": 0
+  },
+  {
+   "kind": "zoom",
+   "start": 14.233,
+   "end": 14.767,
+   "frames": 16,
+   "start_frame": 427,
+   "total": 0.44862,
+   "amount": "+56.6%",
+   "peak_rate_at": 0.27,
+   "closest_ease": "power1.inOut / sine.inOut",
+   "ease_rmse": 0.091,
+   "settle_back_pct": 0,
+   "anchor": [
+    0.52,
+    0.55
+   ]
+  },
+  {
+   "kind": "rot",
+   "start": 14.3,
+   "end": 14.567,
+   "frames": 8,
+   "start_frame": 429,
+   "total": -3.559,
+   "amount": "-3.56deg",
+   "peak_rate_at": 0.29,
+   "closest_ease": "power1.out",
+   "ease_rmse": 0.112,
+   "settle_back_pct": 0
+  },
+  {
+   "kind": "zoom",
+   "start": 15.733,
+   "end": 15.933,
+   "frames": 6,
+   "start_frame": 472,
+   "total": -0.01324,
+   "amount": "-1.3%",
+   "peak_rate_at": 0.4,
+   "closest_ease": "power2.inOut",
+   "ease_rmse": 0.118,
+   "settle_back_pct": 12.1,
+   "anchor": [
+    0.53,
+    0.16
+   ]
+  },
+  {
+   "kind": "rot",
+   "start": 15.733,
+   "end": 15.933,
+   "frames": 6,
+   "start_frame": 472,
+   "total": 0.755,
+   "amount": "+0.76deg",
+   "peak_rate_at": 0.4,
+   "closest_ease": "power1.inOut / sine.inOut",
+   "ease_rmse": 0.118,
+   "settle_back_pct": 9.9
+  },
+  {
+   "kind": "pan_y",
+   "start": 15.767,
+   "end": 15.9,
+   "frames": 4,
+   "start_frame": 473,
+   "total": -9.26,
+   "amount": "-9px",
+   "peak_rate_at": 0.33,
+   "closest_ease": "power1.out",
+   "ease_rmse": 0.044,
+   "settle_back_pct": 13.4
+  }
+ ],
+ "shake": [
+  {
+   "start": 2.9,
+   "end": 3.833,
+   "rms_px": 5.5
+  },
+  {
+   "start": 4.433,
+   "end": 5.233,
+   "rms_px": 6.5
+  },
+  {
+   "start": 13.633,
+   "end": 14.8,
+   "rms_px": 7.0
+  }
+ ],
+ "flashes": [],
+ "own_cut_candidates": [],
+ "notes": "moves = whole-frame motion fitted from tracked features (RANSAC similarity). Animated graphics on a static background show up as HF events, not moves; use `hyperframes measure curve --roi` for those."
+}

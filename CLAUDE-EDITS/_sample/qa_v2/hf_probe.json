@@ -1,0 +1,18 @@
+{
+ "ok": true,
+ "video": "/Users/editor/Movies/CLAUDE-EDITS/_sample/project/renders/sample_v2.mp4",
+ "width": 1080,
+ "height": 1920,
+ "fps": 30,
+ "fps_text": "30",
+ "duration": 14.4,
+ "frames": 432,
+ "picture_duration": 14.4,
+ "audio": true,
+ "vfr": false,
+ "hdr": false,
+ "codec": "h264",
+ "canvas": { "width": 1080, "height": 1920, "fps": "30", "duration": 14.4, "note": "data-width, data-height and data-duration (the picture's length) on the root composition; render with --fps at this rate" },
+ "notes": [],
+ "_meta": { "version": "0.9.79", "latestVersion": "0.9.83", "updateAvailable": true, "checkedAt": "2026-11-23T01:51:38.670Z", "updateNotice": "For the user: HyperFrames CLI 0.9.83 is available (this run is 0.9.79). To update, run: npm install -g hyperframes@0.9.83" }
+}

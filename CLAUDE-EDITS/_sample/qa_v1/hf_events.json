@@ -1,0 +1,141 @@
+{
+ "ok": true,
+ "video": "/Users/editor/Movies/CLAUDE-EDITS/_sample/project/renders/sample_v1.mp4",
+ "grid": "4x4",
+ "start": 0,
+ "end": 17,
+ "fps": 30,
+ "duration": 17,
+ "counts": { "cut": 0, "flash": 0, "appear": 5, "disappear": 4, "change": 28, "hold": 12 },
+ "shots": [
+  { "start": 0, "end": 17 }
+ ],
+ "holds": [
+  { "t": 0.167, "seconds": 2.03 },
+  { "t": 2.2, "seconds": 0.57 },
+  { "t": 5.433, "seconds": 1.23 },
+  { "t": 6.667, "seconds": 1.6 },
+  { "t": 8.267, "seconds": 1.13 },
+  { "t": 9.4, "seconds": 0.97 },
+  { "t": 10.367, "seconds": 2.03 },
+  { "t": 12.767, "seconds": 0.93 },
+  { "t": 14.967, "seconds": 0.77 },
+  { "t": 15.933, "seconds": 0.87 }
+ ],
+ "sound": {
+  "bpm": null,
+  "beats": 0,
+  "onsets": 119,
+  "strong_onsets": [ 4.655, 5.28, 6.2, 8.045, 8.505, 9.315, 9.595, 9.805, 10.71, 10.955, 11.39, 11.61, 11.75 ]
+ },
+ "windows": [
+  {
+   "start": 0,
+   "end": 1.167,
+   "what": [ "change r1c3,r3c1,r3c2", "change r3c1,r3c2", "change r3c1,r3c2", "change r3c2" ],
+   "onsets": [ 0.025, 0.145, 0.19, 0.52, 0.57, 0.715, 0.855, 0.905, 0.94, 1.035, 1.095, 1.14 ],
+   "onset_frames": [ 2, 16, 26, 33 ]
+  },
+  {
+   "start": 1.866,
+   "end": 2.3,
+   "what": [ "change r1c3,r3c1,r3c2", "appear r1c1,r1c2", "change r3c1,r3c2" ],
+   "onsets": [ 1.95, 1.985, 2.075, 2.16 ],
+   "onset_frames": [ 58, 64, 66 ]
+  },
+  {
+   "start": 2.7,
+   "end": 4.034,
+   "what": [ "change r0c0,r0c1,r1c0,r1c1,r1c2,r1c3,r2c1,r2c2,r2c3,r3c1,r3c2", "disappear r1c3", "appear r0c1,r0c2", "change r0c2" ],
+   "onsets": [ 2.895, 2.995, 3.12, 3.575, 3.755, 3.825, 3.945 ],
+   "onset_frames": [ 83, 84, 103, 119 ]
+  },
+  {
+   "start": 4.366,
+   "end": 5.5,
+   "what": [ "change r0c0,r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c0,r2c2,r3c1,r3c2", "disappear r1c0,r2c1", "appear r0c1" ],
+   "onsets": [ 4.595, 4.655, 4.8, 4.855, 5.155, 5.28 ],
+   "onset_frames": [ 133, 134, 153 ]
+  },
+  {
+   "start": 5.9,
+   "end": 6.1,
+   "what": [ "appear r3c1,r3c2" ],
+   "onsets": [ 5.935, 6 ],
+   "onset_frames": [ 179 ]
+  },
+  {
+   "start": 6.6,
+   "end": 6.734,
+   "what": [ "change r3c1,r3c2" ],
+   "onsets": [ 6.66 ],
+   "onset_frames": [ 200 ]
+  },
+  {
+   "start": 7.633,
+   "end": 7.767,
+   "what": [ "change r3c1,r3c2" ],
+   "onsets": [ 7.745 ],
+   "onset_frames": [ 231 ]
+  },
+  {
+   "start": 8.2,
+   "end": 8.334,
+   "what": [ "change r3c1,r3c2" ],
+   "onsets": [ 8.245 ],
+   "onset_frames": [ 248 ]
+  },
+  {
+   "start": 9,
+   "end": 9.667,
+   "what": [ "change r3c1,r3c2", "change r3c1,r3c2", "change r3c1" ],
+   "onsets": [ 9.015, 9.12, 9.205, 9.315, 9.41, 9.595, 9.655 ],
+   "onset_frames": [ 272, 282, 288 ]
+  },
+  {
+   "start": 10.3,
+   "end": 10.667,
+   "what": [ "change r3c1,r3c2", "change r3c2" ],
+   "onsets": [ 10.395 ],
+   "onset_frames": [ 311, 318 ]
+  },
+  {
+   "start": 11.4,
+   "end": 11.834,
+   "what": [ "change r3c1,r3c2", "change r3c2" ],
+   "onsets": [ 11.61, 11.75 ],
+   "onset_frames": [ 344, 353 ]
+  },
+  {
+   "start": 12.333,
+   "end": 13.034,
+   "what": [ "change r3c1,r3c2", "change r1c1,r1c2,r3c1,r3c2", "change r3c2" ],
+   "onsets": [ 12.355, 12.445, 12.495, 12.615, 12.735, 12.835, 12.935, 13.01 ],
+   "onset_frames": [ 372, 381, 389 ]
+  },
+  {
+   "start": 13.633,
+   "end": 15.034,
+   "what": [ "disappear r2c0,r2c1,r2c2,r2c3", "change r0c0,r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c3,r3c1,r3c2,r3c3", "appear r0c2,r1c3", "change r1c1,r3c1,r3c2" ],
+   "onsets": [ 13.845, 13.935, 14.06, 14.37, 14.475, 14.62, 14.67, 14.785, 14.89, 14.94 ],
+   "onset_frames": [ 411, 432, 449 ]
+  },
+  {
+   "start": 15.466,
+   "end": 16.267,
+   "what": [ "change r3c2", "change r2c0,r2c1,r2c2,r3c1,r3c2", "change r3c1,r3c2" ],
+   "onsets": [ 15.52, 15.68, 15.72, 15.975, 16.09 ],
+   "onset_frames": [ 466, 472, 486 ]
+  },
+  {
+   "start": 16.733,
+   "end": 16.867,
+   "what": [ "disappear r3c2", "change r3c1" ],
+   "onset_frames": [ 504 ]
+  }
+ ],
+ "strip": "/Users/editor/Movies/CLAUDE-EDITS/_sample/qa_v1/hf_events/events-0-17s.png",
+ "file": "/Users/editor/Movies/CLAUDE-EDITS/_sample/qa_v1/hf_events/events-0-17s-map.json",
+ "next": "look at each window's frames: npx hyperframes measure frames <video> --events",
+ "_meta": { "version": "0.9.79", "latestVersion": "0.9.83", "updateAvailable": true, "checkedAt": "2026-11-23T01:51:38.670Z" }
+}

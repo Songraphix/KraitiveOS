@@ -1,0 +1,159 @@
+{
+ "note": "sheets: ffmpeg fps=4 on the true 30 fps clock, label = seconds and frame; strips: `hyperframes measure frames --range` per events window",
+ "windows": [
+  {
+   "start": 0,
+   "end": 0.867,
+   "what": [
+    "change r1c3,r3c1,r3c2",
+    "change r3c1,r3c2",
+    "change r3c1,r3c2",
+    "change r3c2"
+   ],
+   "dir": "strips/window-01-0.000s",
+   "ok": true
+  },
+  {
+   "start": 1.366,
+   "end": 2.2,
+   "what": [
+    "change r1c1,r1c2,r1c3,r3c1,r3c2",
+    "disappear r1c3"
+   ],
+   "dir": "strips/window-02-1.366s",
+   "ok": true
+  },
+  {
+   "start": 1.866,
+   "end": 3.167,
+   "what": [
+    "change r0c0,r0c1,r1c0,r1c1,r1c2,r1c3,r2c1,r2c2,r2c3,r3c1,r3c2",
+    "appear r0c1,r0c2",
+    "change r0c2"
+   ],
+   "dir": "strips/window-03-1.866s",
+   "ok": true
+  },
+  {
+   "start": 3.233,
+   "end": 4.2,
+   "what": [
+    "change r3c1,r3c2",
+    "change r1c1,r3c1,r3c2",
+    "change r3c1,r3c2",
+    "change r3c1,r3c2"
+   ],
+   "dir": "strips/window-04-3.233s",
+   "ok": true
+  },
+  {
+   "start": 4.6,
+   "end": 6.1,
+   "what": [
+    "change r0c0,r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c0,r2c2",
+    "disappear r1c0,r2c1",
+    "appear r0c1",
+    "change r3c1,r3c2"
+   ],
+   "dir": "strips/window-05-4.600s",
+   "ok": true
+  },
+  {
+   "start": 6.3,
+   "end": 6.434,
+   "what": [
+    "change r3c1,r3c2"
+   ],
+   "dir": "strips/window-06-6.300s",
+   "ok": true
+  },
+  {
+   "start": 7.133,
+   "end": 7.267,
+   "what": [
+    "change r3c1,r3c2"
+   ],
+   "dir": "strips/window-07-7.133s",
+   "ok": true
+  },
+  {
+   "start": 7.533,
+   "end": 7.667,
+   "what": [
+    "change r3c1,r3c2"
+   ],
+   "dir": "strips/window-08-7.533s",
+   "ok": true
+  },
+  {
+   "start": 8.4,
+   "end": 8.534,
+   "what": [
+    "change r3c1,r3c2"
+   ],
+   "dir": "strips/window-09-8.400s",
+   "ok": true
+  },
+  {
+   "start": 8.866,
+   "end": 9,
+   "what": [
+    "change r3c1,r3c2"
+   ],
+   "dir": "strips/window-10-8.866s",
+   "ok": true
+  },
+  {
+   "start": 10,
+   "end": 10.134,
+   "what": [
+    "change r3c1,r3c2"
+   ],
+   "dir": "strips/window-11-10.000s",
+   "ok": true
+  },
+  {
+   "start": 10.733,
+   "end": 11.334,
+   "what": [
+    "change r3c1,r3c2",
+    "change r3c1,r3c2",
+    "change r1c1,r1c2"
+   ],
+   "dir": "strips/window-12-10.733s",
+   "ok": true
+  },
+  {
+   "start": 11.7,
+   "end": 12.834,
+   "what": [
+    "disappear r0c2",
+    "disappear r2c0",
+    "disappear r2c3",
+    "change r0c0,r0c1,r0c3,r1c0,r1c1,r1c2,r1c3,r2c1,r2c2,r3c1,r3c2,r3c3",
+    "appear r0c2,r1c3"
+   ],
+   "dir": "strips/window-13-11.700s",
+   "ok": true
+  },
+  {
+   "start": 13.266,
+   "end": 13.767,
+   "what": [
+    "change r2c0,r2c1,r2c2",
+    "change r3c1"
+   ],
+   "dir": "strips/window-14-13.266s",
+   "ok": true
+  },
+  {
+   "start": 14.133,
+   "end": 14.267,
+   "what": [
+    "change r3c1,r3c2"
+   ],
+   "dir": "strips/window-15-14.133s",
+   "ok": true
+  }
+ ]
+}

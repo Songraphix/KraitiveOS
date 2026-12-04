@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /*FONTS*/
+      :root { --midnight:#0F111D; --navy:#171C2A; --royal:#0F45DA; --electric:#0176FD; --ember:#ED6C25; --sky:#CDE4FF;
+              --ivory:#F6F2EA; --slate:#627182; --ink800:#262C3D; --slate300:#8D9AAB; --blue400:#4A97FE; --sand:#E9E2D4;
+              --sans:"Alan Sans",sans-serif; --serif:"Instrument Serif",serif; --mono:"JetBrains Mono",monospace; }
+      * { margin:0; padding:0; box-sizing:border-box; }
+      html, body { width:1080px; height:1920px; overflow:hidden; background:var(--midnight); }
+      #root { position:relative; width:1080px; height:1920px; overflow:hidden; background:var(--midnight); font-family:var(--sans); }
+      #bg { position:absolute; inset:0; overflow:hidden; z-index:0; isolation:isolate; }
+      .bgl { position:absolute; inset:0; opacity:0; }
+      .blob { position:absolute; width:1200px; height:1200px; border-radius:50%; }
+      #canvas { position:absolute; left:0; top:0; width:1080px; height:1000px; z-index:1; }
+      .scene { position:absolute; inset:0; }
+      #th { position:absolute; inset:0; z-index:2; overflow:hidden; clip-path: inset(0px 0px 0px 0px round 0px 0px 0px 0px); }
+      #thv { position:absolute; left:0; top:0; width:1080px; height:1920px; transform-origin:540px 400px; }
+      #thv video, #thv img { position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover; }
+      #fx { position:absolute; inset:0; z-index:3; pointer-events:none; }
+      #captions { position:absolute; left:0; width:1080px; height:130px; z-index:4; }
+      .cap { position:absolute; left:0; top:0; width:100%; text-align:center; font-size:70px; font-weight:700; color:#fff;
+             letter-spacing:-0.02em; opacity:0; text-shadow:0 4px 22px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.4); }
+      .cap.accent { font-family:var(--serif); font-style:italic; font-weight:400; font-size:90px; top:-12px; color:#FF8A4C; }
+      .tag { position:absolute; height:64px; padding:0 28px; border-radius:12px; display:flex; align-items:center; gap:16px;
+             font-family:var(--mono); font-size:26px; font-weight:600; letter-spacing:.14em; white-space:nowrap; opacity:0; }
+      .tag i { width:18px; height:18px; border-radius:3px; display:block; }
+      .h1 { position:absolute; width:100%; text-align:center; font-weight:700; letter-spacing:-0.035em; line-height:1; }
+      .h2 { position:absolute; width:100%; text-align:center; font-family:var(--serif); font-style:italic; line-height:1; }
+      .h1 span, .h2 span { display:inline-block; white-space:pre; opacity:0; }
+      .abs { position:absolute; opacity:0; }
+      .chip { position:absolute; height:82px; padding:0 32px; border-radius:41px; display:flex; align-items:center; gap:14px;
+              font-size:36px; font-weight:600; white-space:nowrap; opacity:0; box-shadow:0 14px 34px rgba(10,14,30,.18); }
+      .glass { background:rgba(15,17,29,.55); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+               border:1px solid rgba(246,242,234,.18); color:#F6F2EA; }
+      .xp { position:absolute; font-family:var(--mono); font-size:28px; font-weight:600; color:#FFC94D; opacity:0; white-space:nowrap; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="__DURATION__" data-width="1080" data-height="1920"
+         data-motion-blur="on">
+      <div id="bg" class="clip" data-start="0" data-duration="__DURATION__" data-track-index="0"></div>
+      <div id="canvas" class="clip" data-start="0" data-duration="__DURATION__" data-track-index="1"></div>
+      <div id="th">
+        <div id="thv">
+          <video id="foot" src="assets/footage.mp4" muted data-start="0" data-duration="__FOOT__" data-track-index="3"></video>
+          <img id="last" src="assets/lastframe.jpg" style="opacity:0" />
+        </div>
+      </div>
+      <div id="fx" class="clip" data-start="0" data-duration="__DURATION__" data-track-index="4"></div>
+      <div id="captions" class="clip" data-start="0" data-duration="__DURATION__" data-track-index="5"></div>
+      <audio id="mix" src="assets/mix.wav" data-start="0" data-duration="__DURATION__" data-volume="1"></audio>
+    </div>
+    <script>
+      const P = /*PLAN*/null;
+      const F = 1 / 30, NS = "http://www.w3.org/2000/svg", D = P.duration;
+      const tl = gsap.timeline({ paused: true });
+      const el = (tag, attrs = {}, parent) => {
+        const e = tag.startsWith("svg:") ? document.createElementNS(NS, tag.slice(4)) : document.createElement(tag);
+        for (const [k, v] of Object.entries(attrs)) k === "html" ? (e.innerHTML = v) : e.setAttribute(k, v);
+        if (parent) parent.appendChild(e);
+        return e;
+      };
+      const rnd = (i, k = 1) => { const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
+      const $ = (id) => document.getElementById(id);
+      const blurIn = (t, target, o = {}) => tl.fromTo(target,
+        { opacity: 0, filter: `blur(${o.blur ?? 10}px)`, y: o.y ?? 8, scale: o.scale ?? 1 },
+        { opacity: 1, filter: "blur(0px)", y: 0, scale: 1, duration: (o.f ?? 6) * F, ease: o.ease ?? "sine.out",
+          stagger: (o.stagger ?? 0) * F }, t);
+      const blurOut = (t, target, f = 6) => tl.to(target, { opacity: 0, filter: "blur(12px)", y: -10, duration: f * F, ease: "power1.in" }, t);
+      const scalePop = (t, target, o = {}) => tl.fromTo(target,
+        { opacity: 0, scale: o.from ?? 0.7, filter: "blur(8px)" },
+        { opacity: 1, scale: 1, filter: "blur(0px)", duration: (o.f ?? 8) * F, ease: o.ease ?? "back.out(1.5)",
+          stagger: (o.stagger ?? 0) * F }, t);
+      const chars = (node, text) => [...text].map((c) => el("span", { html: c === " " ? "&nbsp;" : c }, node));
+      const charIn = (t, spans, stagger = 1) => blurIn(t, spans, { blur: 12, y: 4, f: 6, stagger });
+      const tagEl = (parent, th, label, x, y) => {
+        const t = el("div", { class: "tag", style: `left:${x}px;top:${y}px;background:${th.tag_bg};color:${th.tag_fg}` }, parent);
+        el("i", { style: `background:${th.tag_sq}` }, t); el("span", { html: label }, t); return t;
+      };
+      const xpFloat = (t, parent, x, y, text) => {
+        const n = el("div", { class: "xp", style: `left:${x}px;top:${y}px`, html: text }, parent);
+        tl.fromTo(n, { opacity: 0, y: 10 }, { keyframes: [{ opacity: 1, y: -18, duration: 0.18, ease: "back.out(2)" },
+          { opacity: 0, y: -90, duration: 0.7, ease: "power1.in", delay: 0.35 }] }, t);
+      };
+
+      // ------------------------------------------------ living gradients, one layer per split theme (analogous, no glare)
+      const bgLayers = {};
+      Object.entries(P.themes).forEach(([name, th], i) => {
+        const L = el("div", { class: "bgl", style: `background:linear-gradient(165deg, ${th.grad[0]}, ${th.grad[1]});z-index:${i}` }, $("bg"));
+        th.blobs.forEach((c, k) => {
+          const b = el("div", { class: "blob", style: `left:${[-420, 380, 40][k]}px;top:${[-500, 150, -200][k]}px;
+            background:radial-gradient(circle, ${c} 0%, transparent 66%);opacity:${th.blob_a[k]}` }, L);
+          const per = [8.3, 10.9, 13.1][k];
+          tl.to(b, { x: [150, -170, 110][k], y: [120, -90, 140][k], scale: [1.2, 1.12, 1.25][k], duration: per,
+            ease: "sine.inOut", yoyo: true, repeat: Math.ceil(D / per) }, 0);
+        });
+        bgLayers[name] = L;
+      });
+
+      // ------------------------------------------------ talking head: jump cuts hidden by alternating framing
+      const FULL = "inset(0px 0px 0px 0px round 0px 0px 0px 0px)";
+      const SPLIT = "inset(1000px 0px 0px 0px round 56px 56px 0px 0px)";
+      let zoomed = false;
+      P.cut_points.forEach((t) => {
+        zoomed = !zoomed;
+        tl.set("#thv", { scale: zoomed ? 1.09 : 1.0 }, t);
+        tl.fromTo("#foot", { filter: "blur(6px)" }, { filter: "blur(0px)", duration: 3 * F, ease: "power2.out", immediateRender: false }, t);  // 3 f focus-in [06]
+      });
+      tl.set("#last", { opacity: 1 }, P.footage_end - 0.02);
+      // layout: full <-> split (presenter drops into a bottom panel, canvas shows above)
+      const scenes = {};
+      P.split.forEach(([t0, t1, theme], i) => {
+        const prevTheme = i > 0 ? P.split[i - 1][2] : null, contiguous = i > 0 && Math.abs(P.split[i - 1][1] - t0) < 0.05;
+        tl.set(bgLayers[theme], { opacity: 0 }, 0);
+        tl.to(bgLayers[theme], { opacity: 1, duration: 14 * F, ease: "sine.inOut" }, t0);
+        if (!contiguous) {
+          tl.to("#th", { clipPath: SPLIT, duration: 16 * F, ease: "power2.inOut" }, t0);
+          tl.to("#thv", { y: 880, duration: 16 * F, ease: "power2.inOut" }, t0);
+        }
+        const next = P.split[i + 1];
+        if (!(next && Math.abs(next[0] - t1) < 0.05)) {
+          tl.to("#th", { clipPath: FULL, duration: 14 * F, ease: "power2.inOut" }, t1);
+          tl.to("#thv", { y: 0, duration: 14 * F, ease: "power2.inOut" }, t1);
+          tl.to(bgLayers[theme], { opacity: 0, duration: 10 * F }, t1 + 14 * F);
+        } else {
+          tl.to(bgLayers[theme], { opacity: 0, duration: 14 * F, ease: "sine.inOut" }, t1 + 4 * F);
+        }
+        const sc = el("div", { class: "scene" }, $("canvas"));
+        scenes[theme] = sc;
+        tl.set(sc, { opacity: 1 }, 0);
+        blurOut(t1, sc, 8);
+      });
+      const inSplit = (t) => P.split.some(([a, b]) => t >= a + 0.25 && t < b + 0.2);
+      const TH = (n) => P.themes[n];
+
+      // ------------------------------------------------ hook (full frame): brand vs branding
+      {
+        const h = P.hook, fx = $("fx");
+        const tg = el("div", { class: "tag", style: "left:50%;top:130px;transform:translateX(-50%);background:#ED6C25;color:#0F111D" }, fx);
+        el("i", { style: "background:#0F111D" }, tg); el("span", { html: "BRAND vs BRANDING" }, tg);
+        blurIn(h.tag, tg);
+        const p1 = el("div", { class: "chip glass", style: "left:110px;top:1060px;font-size:46px;height:100px;padding:0 44px", html: "Brand" }, fx);
+        const p2 = el("div", { class: "chip glass", style: "left:620px;top:1060px;font-size:46px;height:100px;padding:0 44px", html: "Branding" }, fx);
+        const neq = el("div", { class: "abs", style: "left:470px;top:1030px;font-size:120px;font-weight:700;color:#ED6C25;text-shadow:0 4px 20px rgba(0,0,0,.4)", html: "≠" }, fx);
+        scalePop(h.brand, p1, { from: 0.6 }); scalePop(h.branding, p2, { from: 0.6 }); scalePop(h.diff, neq, { from: 0.3, f: 9 });
+        blurOut(h.out, [tg, p1, p2, neq], 7);
+      }
+
+      // ------------------------------------------------ A: brand is emotional (midnight canvas) + brand meter
+      {
+        const a = P.a, th = TH("midnight"), sc = scenes.midnight;
+        const h1 = el("div", { class: "h1", style: `top:150px;font-size:132px;color:${th.ink}` }, sc);
+        const h2 = el("div", { class: "h2", style: `top:285px;font-size:120px;color:${th.accent}` }, sc);
+        charIn(a.h1, chars(h1, "Brand"), 2);
+        charIn(a.feeling, chars(h2, "is a feeling."), 1);
+        const nt = el("div", { class: "chip", style: `left:300px;top:450px;background:${th.chip_bg};color:#8D9AAB`, html: "a physical thing" }, sc);
+        const strike = el("div", { style: "position:absolute;left:24px;right:24px;top:40px;height:5px;border-radius:3px;background:#ED6C25;transform-origin:0 50%;transform:scaleX(0)" }, nt);
+        scalePop(a.not_, nt, { from: 0.7 });
+        tl.to(strike, { scaleX: 1, duration: 7 * F, ease: "power3.out" }, a.not_ + 0.35);
+        tl.to(nt, { opacity: 0.55, duration: 6 * F }, a.not_ + 0.6);
+        // brand meter: each emotional signal fills it
+        const meter = el("div", { class: "abs", style: "left:140px;top:575px;width:800px;height:84px;border-radius:24px;background:rgba(38,44,61,.85)" }, sc);
+        el("div", { style: "position:absolute;left:28px;top:22px;font-family:var(--mono);font-size:24px;font-weight:600;letter-spacing:.12em;color:#8D9AAB", html: "BRAND METER" }, meter);
+        el("div", { style: "position:absolute;left:250px;top:31px;width:520px;height:22px;border-radius:11px;background:#171C2A" }, meter);
+        const fill = el("div", { style: "position:absolute;left:250px;top:31px;width:520px;height:22px;border-radius:11px;background:linear-gradient(90deg,#0F45DA,#0176FD 60%,#ED6C25);transform-origin:0 50%;transform:scaleX(0)" }, meter);
+        blurIn(a.emotional - 0.25, meter, { f: 6 });
+        const items = [["♥", "emotional", a.emotional], ["✦", "a feeling", a.feeling], ["★", "reputation", a.reputation],
+                       ["◎", "how people feel", a.people], ["☺", "satisfaction", a.satisfaction]];
+        const pos = [[110, 700], [570, 700], [110, 800], [520, 800], [330, 900]];
+        items.forEach(([ic, txt, t], i) => {
+          const c = el("div", { class: "chip", style: `left:${pos[i][0]}px;top:${pos[i][1]}px;background:${th.chip_bg};color:${th.chip_fg}`,
+            html: `<span style="color:#ED6C25">${ic}</span>${txt}` }, sc);
+          scalePop(t, c, { from: 0.6 });
+          tl.to(fill, { scaleX: (i + 1) / items.length, duration: 10 * F, ease: "power2.out" }, t + 0.1);
+          xpFloat(t + 0.12, sc, 860, 560, `+${20}%`);
+        });
+      }
+
+      // ------------------------------------------------ full frame: what they say when you're not there
+      {
+        const f = P.full2, fx = $("fx");
+        const bub = el("div", { class: "abs glass", style: "left:150px;top:1010px;width:780px;padding:34px 40px;border-radius:40px 40px 40px 10px;font-size:44px;font-weight:600;line-height:1.2", html: "“What they say about you<br>when you're not there.”" }, fx);
+        scalePop(f.bubble, bub, { from: 0.75 });
+        const pay = el("div", { class: "abs", style: "left:0;width:1080px;top:1180px;text-align:center;font-family:var(--serif);font-style:italic;font-size:130px;color:#FF8A4C;text-shadow:0 6px 30px rgba(0,0,0,.5)", html: "= your brand." }, fx);
+        blurOut(f.payoff - 0.1, bub, 6);
+        scalePop(f.payoff, pay, { from: 0.8, f: 9 });
+        tl.to("#thv", { scale: "+=0.07", duration: 20 * F, ease: "power1.out" }, f.payoff);   // punch-in on the payoff [02]
+        blurOut(P.split[1][0], pay, 6);
+      }
+
+      // ------------------------------------------------ B: branding is physical (ivory canvas) + checklist
+      {
+        const b = P.b, th = TH("ivory"), sc = scenes.ivory;
+        const h1 = el("div", { class: "h1", style: `top:120px;font-size:124px;color:${th.ink}` }, sc);
+        const h2 = el("div", { class: "h2", style: `top:252px;font-size:112px;color:${th.accent}` }, sc);
+        charIn(b.h1, chars(h1, "Branding"), 1);
+        charIn(b.h1 + 0.45, chars(h2, "is how you show up."), 1);
+        const rows = ["Your appearance", "How you show up", "How people see you", "How they recognise you"];
+        rows.forEach((txt, i) => {
+          const r = el("div", { class: "abs", style: `left:120px;top:${420 + i * 128}px;width:840px;height:108px;border-radius:28px;background:#fff;
+            box-shadow:0 16px 40px rgba(23,28,42,.08);display:flex;align-items:center;padding:0 34px;font-size:40px;font-weight:600;color:#171C2A`, html: txt }, sc);
+          const ck = el("div", { style: "position:absolute;right:24px;top:22px;width:64px;height:64px;border-radius:32px;background:#E9E2D4" }, r);
+          const s = el("svg:svg", { width: 64, height: 64, viewBox: "0 0 64 64" }, ck);
+          const tk = el("svg:path", { d: "M19 33 L28 42 L46 23", stroke: "#fff", "stroke-width": 7, fill: "none", "stroke-linecap": "round",
+            "stroke-linejoin": "round", pathLength: 1, style: "stroke-dasharray:1;stroke-dashoffset:1" }, s);
+          blurIn(b.items[i] - 0.12, r, { f: 7, y: 18 });
+          tl.to(ck, { backgroundColor: "#ED6C25", duration: 4 * F }, b.items[i] + 0.1);
+          tl.to(tk, { strokeDashoffset: 0, duration: 6 * F, ease: "power2.out" }, b.items[i] + 0.12);
+        });
+      }
+
+      // ------------------------------------------------ C: summary (blue canvas)
+      {
+        const c = P.c, th = TH("blue"), sc = scenes.blue;
+        const card = (x, title, icon, word, tIn, tWord, dark) => {
+          const k = el("div", { class: "abs", style: `left:${x}px;top:170px;width:440px;height:640px;border-radius:40px;
+            background:${dark ? "#171C2A" : "#FFFFFF"};box-shadow:0 30px 70px rgba(10,20,60,.30)` }, sc);
+          el("div", { style: `position:absolute;left:40px;top:44px;font-size:64px;font-weight:700;color:${dark ? "#F6F2EA" : "#171C2A"}`, html: title }, k);
+          el("div", { style: "position:absolute;left:40px;top:150px;font-size:150px;line-height:1;color:#ED6C25", html: icon }, k);
+          const w = el("div", { style: `position:absolute;left:40px;top:430px;font-family:var(--serif);font-style:italic;font-size:88px;color:#ED6C25;opacity:0`, html: word }, k);
+          scalePop(tIn, k, { from: 0.85, f: 9 });
+          blurIn(tWord, w, { f: 7, blur: 12 });
+        };
+        card(80, "Brand", "♥", "emotional.", c.brand - 0.1, c.emotional, true);
+        card(560, "Branding", "◉", "physical.", c.branding - 0.1, c.physical, false);
+      }
+
+      // ------------------------------------------------ outro: realistic social profile, Follow -> Following
+      {
+        const o = P.outro, fx = $("fx");
+        const dim = el("div", { class: "abs", style: "left:0;top:0;width:1080px;height:1920px;background:linear-gradient(180deg,rgba(15,17,29,0) 30%,rgba(15,17,29,.75))" }, fx);
+        blurIn(o.card - 0.1, dim, { f: 10, blur: 0, y: 0 });
+        const card = el("div", { class: "abs", style: "left:60px;top:980px;width:960px;height:560px;border-radius:44px;background:#FFFFFF;box-shadow:0 40px 100px rgba(0,0,0,.45);overflow:hidden" }, fx);
+        card.innerHTML = `
+          <div style="position:absolute;left:48px;top:48px;width:180px;height:180px;border-radius:50%;padding:7px;background:conic-gradient(#ED6C25,#0176FD,#0F45DA,#ED6C25)">
+            <div style="width:100%;height:100%;border-radius:50%;border:6px solid #fff;background:url(assets/lastframe.jpg) 50% 14%/230% auto"></div></div>
+          <div id="plus" style="position:absolute;left:176px;top:176px;width:54px;height:54px;border-radius:27px;background:#0176FD;border:5px solid #fff;color:#fff;font-size:40px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1">+</div>
+          <div style="position:absolute;left:270px;top:62px;font-size:46px;font-weight:700;color:#171C2A">kraitiveson <span style="color:#0176FD;font-size:38px">✔</span></div>
+          <div style="position:absolute;left:270px;top:126px;display:flex;gap:44px;color:#171C2A">
+            <div><b style="font-size:38px">248</b><div style="font-size:26px;color:#627182">posts</div></div>
+            <div><b style="font-size:38px">12.4K</b><div style="font-size:26px;color:#627182">followers</div></div>
+            <div><b style="font-size:38px">310</b><div style="font-size:26px;color:#627182">following</div></div></div>
+          <div style="position:absolute;left:48px;top:262px;font-size:36px;font-weight:700;color:#171C2A">Joseph Digba</div>
+          <div style="position:absolute;left:48px;top:310px;font-size:30px;color:#627182">Brand Strategist · KraitiveSon</div>
+          <div style="position:absolute;left:48px;top:356px;font-size:30px;color:#171C2A">Brand strategy in plain English 🇬🇭</div>`;
+        const btn = el("div", { style: "position:absolute;left:48px;top:430px;width:864px;height:86px;border-radius:20px;background:#0176FD;color:#fff;font-size:36px;font-weight:700;display:flex;align-items:center;justify-content:center" }, card);
+        const lab1 = el("span", { html: "Follow" }, btn);
+        const lab2 = el("span", { html: "Following ✓", style: "display:none" }, btn);
+        tl.fromTo(card, { opacity: 0, y: 260, scale: 0.96, filter: "blur(10px)" },
+          { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 14 * F, ease: "power3.out" }, o.card);
+        const ring = el("div", { class: "abs", style: "left:430px;top:1400px;width:160px;height:160px;border-radius:50%;border:6px solid #fff" }, fx);
+        tl.fromTo(ring, { opacity: 0, scale: 0.5 }, { keyframes: [{ opacity: 0.8, scale: 0.8, duration: 3 * F }, { opacity: 0, scale: 1.2, duration: 6 * F }] }, o.tap);
+        tl.to(btn, { scale: 0.95, duration: 3 * F, yoyo: true, repeat: 1, ease: "power1.out" }, o.tap);
+        tl.set(lab1, { display: "none" }, o.following); tl.set(lab2, { display: "inline" }, o.following);
+        tl.to(btn, { backgroundColor: "#E9E2D4", color: "#171C2A", duration: 5 * F }, o.following);
+        const plus = card.querySelector("#plus");
+        tl.set(plus, { textContent: "✓" }, o.following);
+        tl.fromTo(plus, { scale: 0.6 }, { scale: 1, backgroundColor: "#ED6C25", duration: 6 * F, ease: "back.out(2)", immediateRender: false }, o.following);
+      }
+
+      // ------------------------------------------------ captions: one word per state, on footage
+      {
+        const box = $("captions");
+        P.captions.forEach(([t, w], i) => {
+          if (t >= P.outro.card - 0.05) return;  // the profile card carries "follow for more"
+          const next = i + 1 < P.captions.length ? Math.min(P.captions[i + 1][0], P.outro.card) : P.captions_end;
+          const top = inSplit(t) ? 1730 : 1360;
+          const c = el("div", { class: "cap" + (P.accent.includes(w) ? " accent" : ""), style: `top:${top}px`, html: w }, box);
+          tl.fromTo(c, { opacity: 0, filter: "blur(8px)", y: 6 },
+            { opacity: 1, filter: "blur(0px)", y: 0, duration: Math.min(4 * F, (next - t) * 0.8), ease: "sine.out" }, t);
+          tl.set(c, { opacity: 0 }, next);
+        });
+        tl.set(box, { top: 0 }, 0);
+      }
+
+      tl.set({}, {}, D);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

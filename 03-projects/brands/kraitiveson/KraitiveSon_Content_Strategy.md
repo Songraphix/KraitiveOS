@@ -4,6 +4,8 @@
 
 **Working strategy | November 2026**
 
+> **Update 2026-11-21:** rhythm, channels, content mix and the first-12-weeks plan are now set in `content-engine.md` (pillars plus rotating series, starting with the Brand Foundation series on 1 December 2026). Where the two differ, `content-engine.md` wins.
+
 ## 1. The job of the content
 
 KraitiveSon content has two jobs:
@@ -55,7 +57,7 @@ Every piece should help the audience do at least one of these things:
 - Turn their knowledge into a useful offer.
 - Take one small step toward more impact and income.
 
-Do not teach branding as a collection of logos, fonts and colours. Explain that branding is how people understand, remember and trust you. Visual identity is part of it, but not all of it.
+Do not teach branding as a collection of logos, fonts and colours. Use Joseph's definitions: a **brand** is the feeling and reputation people hold about you, what they say about you when you are not around. **Branding** is how you show up and how people recognise you. "Brand is emotional, branding is physical, visual." Strategy comes first; visual identity is part of branding, but not all of it.
 
 ## 5. Content pillars
 

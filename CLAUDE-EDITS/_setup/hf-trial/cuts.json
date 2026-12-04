@@ -1,0 +1,18 @@
+{
+ "ok": true,
+ "video": "../../Rohit_Gupta_Video_Editor_-_Your_next_video_edited_by_me_AI._DM_EDIT____videoeditor_shorts_uJ7yve.mp4",
+ "start": 0,
+ "end": 14.601,
+ "fps": 30,
+ "cuts": [
+  { "t": 6.2, "frame": 186, "change": 17 }
+ ],
+ "not_cuts": [
+  { "t": 10.933, "kind": "flash" }
+ ],
+ "shots": [
+  { "start": 0, "end": 6.2, "seconds": 6.2 },
+  { "start": 6.2, "end": 14.601, "seconds": 8.4 }
+ ],
+ "_meta": { "version": "0.9.79", "latestVersion": "0.9.79", "updateAvailable": false, "checkedAt": "2026-11-22T01:36:39.454Z" }
+}

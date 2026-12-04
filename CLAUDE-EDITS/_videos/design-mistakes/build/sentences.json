@@ -1,0 +1,97 @@
+[
+ {
+  "clip": "s01.wav",
+  "start": 0.0,
+  "end": 3.832
+ },
+ {
+  "clip": "s02.wav",
+  "start": 3.932,
+  "end": 6.732
+ },
+ {
+  "clip": "s03.wav",
+  "start": 6.912,
+  "end": 9.242
+ },
+ {
+  "clip": "s04.wav",
+  "start": 9.342,
+  "end": 12.691
+ },
+ {
+  "clip": "s05.wav",
+  "start": 12.791,
+  "end": 16.32
+ },
+ {
+  "clip": "s06.wav",
+  "start": 16.5,
+  "end": 18.597
+ },
+ {
+  "clip": "s07.wav",
+  "start": 18.697,
+  "end": 21.54
+ },
+ {
+  "clip": "s08.wav",
+  "start": 21.64,
+  "end": 24.014
+ },
+ {
+  "clip": "s09.wav",
+  "start": 24.194,
+  "end": 26.717
+ },
+ {
+  "clip": "s10.wav",
+  "start": 26.817,
+  "end": 28.324
+ },
+ {
+  "clip": "s11.wav",
+  "start": 28.424,
+  "end": 29.791
+ },
+ {
+  "clip": "s12.wav",
+  "start": 29.891,
+  "end": 32.308
+ },
+ {
+  "clip": "s13.wav",
+  "start": 32.488,
+  "end": 33.393
+ },
+ {
+  "clip": "s14.wav",
+  "start": 33.493,
+  "end": 36.946
+ },
+ {
+  "clip": "s15.wav",
+  "start": 37.046,
+  "end": 39.942
+ },
+ {
+  "clip": "s16.wav",
+  "start": 40.122,
+  "end": 44.414
+ },
+ {
+  "clip": "s17.wav",
+  "start": 44.594,
+  "end": 46.629
+ },
+ {
+  "clip": "s18.wav",
+  "start": 46.729,
+  "end": 49.398
+ },
+ {
+  "clip": "s19.wav",
+  "start": 49.498,
+  "end": 50.61
+ }
+]

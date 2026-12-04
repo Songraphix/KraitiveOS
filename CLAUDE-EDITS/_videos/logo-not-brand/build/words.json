@@ -1,0 +1,1038 @@
+{
+ "text": " Your logo is not your brand. Most business owners get a logo in three colors and think they are done. Anyone can get a logo now. A eye can make one in a minute. Picture a Coca-Cola bottle with no label and no red. You still know it's Coca-Cola, the shape tells you. Cover your logo, what still tells people it's you. Follow for more brand strategy in plain English.",
+ "segments": [
+  {
+   "id": 0,
+   "seek": 0,
+   "start": 0.0,
+   "end": 1.74,
+   "text": " Your logo is not your brand.",
+   "tokens": [
+    50365,
+    2260,
+    9699,
+    307,
+    406,
+    428,
+    3360,
+    13,
+    50474
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.10101777031308129,
+   "compression_ratio": 1.5938864628820961,
+   "no_speech_prob": 1.8323426543426224e-12,
+   "words": [
+    {
+     "word": " Your",
+     "start": 0.0,
+     "end": 0.18,
+     "probability": 0.87353515625
+    },
+    {
+     "word": " logo",
+     "start": 0.18,
+     "end": 0.6,
+     "probability": 0.98876953125
+    },
+    {
+     "word": " is",
+     "start": 0.6,
+     "end": 0.92,
+     "probability": 0.9931640625
+    },
+    {
+     "word": " not",
+     "start": 0.92,
+     "end": 1.12,
+     "probability": 0.9873046875
+    },
+    {
+     "word": " your",
+     "start": 1.12,
+     "end": 1.32,
+     "probability": 0.99658203125
+    },
+    {
+     "word": " brand.",
+     "start": 1.32,
+     "end": 1.74,
+     "probability": 0.99462890625
+    }
+   ]
+  },
+  {
+   "id": 1,
+   "seek": 0,
+   "start": 2.0,
+   "end": 4.94,
+   "text": " Most business owners get a logo in three colors",
+   "tokens": [
+    50474,
+    4534,
+    1606,
+    7710,
+    483,
+    257,
+    9699,
+    294,
+    1045,
+    4577,
+    50639
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.10101777031308129,
+   "compression_ratio": 1.5938864628820961,
+   "no_speech_prob": 1.8323426543426224e-12,
+   "words": [
+    {
+     "word": " Most",
+     "start": 2.0,
+     "end": 2.46,
+     "probability": 0.99609375
+    },
+    {
+     "word": " business",
+     "start": 2.46,
+     "end": 2.84,
+     "probability": 0.99560546875
+    },
+    {
+     "word": " owners",
+     "start": 2.84,
+     "end": 3.22,
+     "probability": 0.99365234375
+    },
+    {
+     "word": " get",
+     "start": 3.22,
+     "end": 3.44,
+     "probability": 0.99755859375
+    },
+    {
+     "word": " a",
+     "start": 3.44,
+     "end": 3.56,
+     "probability": 0.99853515625
+    },
+    {
+     "word": " logo",
+     "start": 3.56,
+     "end": 3.96,
+     "probability": 0.99755859375
+    },
+    {
+     "word": " in",
+     "start": 3.96,
+     "end": 4.2,
+     "probability": 0.865234375
+    },
+    {
+     "word": " three",
+     "start": 4.2,
+     "end": 4.44,
+     "probability": 0.8603515625
+    },
+    {
+     "word": " colors",
+     "start": 4.44,
+     "end": 4.94,
+     "probability": 0.986328125
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "seek": 0,
+   "start": 5.48,
+   "end": 6.34,
+   "text": " and think they are done.",
+   "tokens": [
+    50639,
+    293,
+    519,
+    436,
+    366,
+    1096,
+    13,
+    50699
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.10101777031308129,
+   "compression_ratio": 1.5938864628820961,
+   "no_speech_prob": 1.8323426543426224e-12,
+   "words": [
+    {
+     "word": " and",
+     "start": 5.34,
+     "end": 5.6,
+     "probability": 0.88623046875
+    },
+    {
+     "word": " think",
+     "start": 5.6,
+     "end": 5.82,
+     "probability": 0.99755859375
+    },
+    {
+     "word": " they",
+     "start": 5.82,
+     "end": 5.98,
+     "probability": 0.99755859375
+    },
+    {
+     "word": " are",
+     "start": 5.98,
+     "end": 6.1,
+     "probability": 0.81591796875
+    },
+    {
+     "word": " done.",
+     "start": 6.1,
+     "end": 6.34,
+     "probability": 0.99560546875
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "seek": 0,
+   "start": 6.56,
+   "end": 8.2,
+   "text": " Anyone can get a logo now.",
+   "tokens": [
+    50699,
+    14643,
+    393,
+    483,
+    257,
+    9699,
+    586,
+    13,
+    50801
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.10101777031308129,
+   "compression_ratio": 1.5938864628820961,
+   "no_speech_prob": 1.8323426543426224e-12,
+   "words": [
+    {
+     "word": " Anyone",
+     "start": 6.56,
+     "end": 6.94,
+     "probability": 0.9794921875
+    },
+    {
+     "word": " can",
+     "start": 6.94,
+     "end": 7.2,
+     "probability": 0.9990234375
+    },
+    {
+     "word": " get",
+     "start": 7.2,
+     "end": 7.36,
+     "probability": 0.99853515625
+    },
+    {
+     "word": " a",
+     "start": 7.36,
+     "end": 7.48,
+     "probability": 0.998046875
+    },
+    {
+     "word": " logo",
+     "start": 7.48,
+     "end": 7.82,
+     "probability": 0.9990234375
+    },
+    {
+     "word": " now.",
+     "start": 7.82,
+     "end": 8.2,
+     "probability": 0.9931640625
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "seek": 0,
+   "start": 8.68,
+   "end": 10.16,
+   "text": " A eye can make one in a minute.",
+   "tokens": [
+    50801,
+    316,
+    3313,
+    393,
+    652,
+    472,
+    294,
+    257,
+    3456,
+    13,
+    50894
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.10101777031308129,
+   "compression_ratio": 1.5938864628820961,
+   "no_speech_prob": 1.8323426543426224e-12,
+   "words": [
+    {
+     "word": " A",
+     "start": 8.68,
+     "end": 8.82,
+     "probability": 0.47802734375
+    },
+    {
+     "word": " eye",
+     "start": 8.82,
+     "end": 9.0,
+     "probability": 0.61865234375
+    },
+    {
+     "word": " can",
+     "start": 9.0,
+     "end": 9.2,
+     "probability": 0.99853515625
+    },
+    {
+     "word": " make",
+     "start": 9.2,
+     "end": 9.44,
+     "probability": 0.9990234375
+    },
+    {
+     "word": " one",
+     "start": 9.44,
+     "end": 9.72,
+     "probability": 0.990234375
+    },
+    {
+     "word": " in",
+     "start": 9.72,
+     "end": 9.88,
+     "probability": 0.998046875
+    },
+    {
+     "word": " a",
+     "start": 9.88,
+     "end": 9.94,
+     "probability": 0.99853515625
+    },
+    {
+     "word": " minute.",
+     "start": 9.94,
+     "end": 10.16,
+     "probability": 0.99951171875
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "seek": 0,
+   "start": 10.42,
+   "end": 14.06,
+   "text": " Picture a Coca-Cola bottle with no label and no red.",
+   "tokens": [
+    50894,
+    35730,
+    257,
+    32719,
+    12,
+    42441,
+    7817,
+    365,
+    572,
+    7645,
+    293,
+    572,
+    2182,
+    13,
+    51079
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.10101777031308129,
+   "compression_ratio": 1.5938864628820961,
+   "no_speech_prob": 1.8323426543426224e-12,
+   "words": [
+    {
+     "word": " Picture",
+     "start": 10.42,
+     "end": 10.88,
+     "probability": 0.9970703125
+    },
+    {
+     "word": " a",
+     "start": 10.88,
+     "end": 11.12,
+     "probability": 0.9990234375
+    },
+    {
+     "word": " Coca",
+     "start": 11.12,
+     "end": 11.38,
+     "probability": 0.95849609375
+    },
+    {
+     "word": "-Cola",
+     "start": 11.38,
+     "end": 11.78,
+     "probability": 0.96923828125
+    },
+    {
+     "word": " bottle",
+     "start": 11.78,
+     "end": 12.16,
+     "probability": 0.998046875
+    },
+    {
+     "word": " with",
+     "start": 12.16,
+     "end": 12.4,
+     "probability": 0.9970703125
+    },
+    {
+     "word": " no",
+     "start": 12.4,
+     "end": 12.6,
+     "probability": 0.9990234375
+    },
+    {
+     "word": " label",
+     "start": 12.6,
+     "end": 13.02,
+     "probability": 0.99951171875
+    },
+    {
+     "word": " and",
+     "start": 13.02,
+     "end": 13.56,
+     "probability": 0.9697265625
+    },
+    {
+     "word": " no",
+     "start": 13.56,
+     "end": 13.76,
+     "probability": 0.99951171875
+    },
+    {
+     "word": " red.",
+     "start": 13.76,
+     "end": 14.06,
+     "probability": 0.99853515625
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "seek": 0,
+   "start": 14.2,
+   "end": 17.2,
+   "text": " You still know it's Coca-Cola, the shape tells you.",
+   "tokens": [
+    51079,
+    509,
+    920,
+    458,
+    309,
+    311,
+    32719,
+    12,
+    42441,
+    11,
+    264,
+    3909,
+    5112,
+    291,
+    13,
+    51239
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.10101777031308129,
+   "compression_ratio": 1.5938864628820961,
+   "no_speech_prob": 1.8323426543426224e-12,
+   "words": [
+    {
+     "word": " You",
+     "start": 14.2,
+     "end": 14.4,
+     "probability": 0.998046875
+    },
+    {
+     "word": " still",
+     "start": 14.4,
+     "end": 14.62,
+     "probability": 0.99951171875
+    },
+    {
+     "word": " know",
+     "start": 14.62,
+     "end": 14.88,
+     "probability": 0.99951171875
+    },
+    {
+     "word": " it's",
+     "start": 14.88,
+     "end": 15.12,
+     "probability": 0.99267578125
+    },
+    {
+     "word": " Coca",
+     "start": 15.12,
+     "end": 15.42,
+     "probability": 0.99267578125
+    },
+    {
+     "word": "-Cola,",
+     "start": 15.42,
+     "end": 15.86,
+     "probability": 0.99560546875
+    },
+    {
+     "word": " the",
+     "start": 16.04,
+     "end": 16.36,
+     "probability": 0.998046875
+    },
+    {
+     "word": " shape",
+     "start": 16.36,
+     "end": 16.62,
+     "probability": 1.0
+    },
+    {
+     "word": " tells",
+     "start": 16.62,
+     "end": 16.96,
+     "probability": 0.9990234375
+    },
+    {
+     "word": " you.",
+     "start": 16.96,
+     "end": 17.2,
+     "probability": 0.99951171875
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "seek": 0,
+   "start": 17.38,
+   "end": 20.32,
+   "text": " Cover your logo, what still tells people it's you.",
+   "tokens": [
+    51239,
+    19106,
+    428,
+    9699,
+    11,
+    437,
+    920,
+    5112,
+    561,
+    309,
+    311,
+    291,
+    13,
+    51395
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.10101777031308129,
+   "compression_ratio": 1.5938864628820961,
+   "no_speech_prob": 1.8323426543426224e-12,
+   "words": [
+    {
+     "word": " Cover",
+     "start": 17.38,
+     "end": 17.72,
+     "probability": 0.99755859375
+    },
+    {
+     "word": " your",
+     "start": 17.72,
+     "end": 17.9,
+     "probability": 0.99951171875
+    },
+    {
+     "word": " logo,",
+     "start": 17.9,
+     "end": 18.36,
+     "probability": 1.0
+    },
+    {
+     "word": " what",
+     "start": 18.58,
+     "end": 18.94,
+     "probability": 0.9970703125
+    },
+    {
+     "word": " still",
+     "start": 18.94,
+     "end": 19.16,
+     "probability": 0.9990234375
+    },
+    {
+     "word": " tells",
+     "start": 19.16,
+     "end": 19.5,
+     "probability": 0.99658203125
+    },
+    {
+     "word": " people",
+     "start": 19.5,
+     "end": 19.84,
+     "probability": 0.99951171875
+    },
+    {
+     "word": " it's",
+     "start": 19.84,
+     "end": 20.12,
+     "probability": 0.99853515625
+    },
+    {
+     "word": " you.",
+     "start": 20.12,
+     "end": 20.32,
+     "probability": 0.99951171875
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "seek": 0,
+   "start": 20.5,
+   "end": 23.48,
+   "text": " Follow for more brand strategy in plain English.",
+   "tokens": [
+    51395,
+    9876,
+    337,
+    544,
+    3360,
+    5206,
+    294,
+    11121,
+    3669,
+    13,
+    51561
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.10101777031308129,
+   "compression_ratio": 1.5938864628820961,
+   "no_speech_prob": 1.8323426543426224e-12,
+   "words": [
+    {
+     "word": " Follow",
+     "start": 20.5,
+     "end": 20.94,
+     "probability": 0.998046875
+    },
+    {
+     "word": " for",
+     "start": 20.94,
+     "end": 21.12,
+     "probability": 0.99658203125
+    },
+    {
+     "word": " more",
+     "start": 21.12,
+     "end": 21.34,
+     "probability": 0.99560546875
+    },
+    {
+     "word": " brand",
+     "start": 21.34,
+     "end": 21.66,
+     "probability": 0.9912109375
+    },
+    {
+     "word": " strategy",
+     "start": 21.66,
+     "end": 22.24,
+     "probability": 0.99951171875
+    },
+    {
+     "word": " in",
+     "start": 22.24,
+     "end": 22.78,
+     "probability": 0.96435546875
+    },
+    {
+     "word": " plain",
+     "start": 22.78,
+     "end": 23.08,
+     "probability": 0.99267578125
+    },
+    {
+     "word": " English.",
+     "start": 23.08,
+     "end": 23.48,
+     "probability": 0.99853515625
+    }
+   ]
+  }
+ ],
+ "words": [
+  {
+   "word": "Your",
+   "start": 0.0,
+   "end": 0.18
+  },
+  {
+   "word": "logo",
+   "start": 0.18,
+   "end": 0.6
+  },
+  {
+   "word": "is",
+   "start": 0.6,
+   "end": 0.92
+  },
+  {
+   "word": "not",
+   "start": 0.92,
+   "end": 1.12
+  },
+  {
+   "word": "your",
+   "start": 1.12,
+   "end": 1.32
+  },
+  {
+   "word": "brand.",
+   "start": 1.32,
+   "end": 1.74
+  },
+  {
+   "word": "Most",
+   "start": 2.0,
+   "end": 2.46
+  },
+  {
+   "word": "business",
+   "start": 2.46,
+   "end": 2.84
+  },
+  {
+   "word": "owners",
+   "start": 2.84,
+   "end": 3.22
+  },
+  {
+   "word": "get",
+   "start": 3.22,
+   "end": 3.44
+  },
+  {
+   "word": "a",
+   "start": 3.44,
+   "end": 3.56
+  },
+  {
+   "word": "logo",
+   "start": 3.56,
+   "end": 3.96
+  },
+  {
+   "word": "in",
+   "start": 3.96,
+   "end": 4.2
+  },
+  {
+   "word": "three",
+   "start": 4.2,
+   "end": 4.44
+  },
+  {
+   "word": "colors",
+   "start": 4.44,
+   "end": 4.94
+  },
+  {
+   "word": "and",
+   "start": 5.34,
+   "end": 5.6
+  },
+  {
+   "word": "think",
+   "start": 5.6,
+   "end": 5.82
+  },
+  {
+   "word": "they",
+   "start": 5.82,
+   "end": 5.98
+  },
+  {
+   "word": "are",
+   "start": 5.98,
+   "end": 6.1
+  },
+  {
+   "word": "done.",
+   "start": 6.1,
+   "end": 6.34
+  },
+  {
+   "word": "Anyone",
+   "start": 6.56,
+   "end": 6.94
+  },
+  {
+   "word": "can",
+   "start": 6.94,
+   "end": 7.2
+  },
+  {
+   "word": "get",
+   "start": 7.2,
+   "end": 7.36
+  },
+  {
+   "word": "a",
+   "start": 7.36,
+   "end": 7.48
+  },
+  {
+   "word": "logo",
+   "start": 7.48,
+   "end": 7.82
+  },
+  {
+   "word": "now.",
+   "start": 7.82,
+   "end": 8.2
+  },
+  {
+   "word": "A",
+   "start": 8.68,
+   "end": 8.82
+  },
+  {
+   "word": "eye",
+   "start": 8.82,
+   "end": 9.0
+  },
+  {
+   "word": "can",
+   "start": 9.0,
+   "end": 9.2
+  },
+  {
+   "word": "make",
+   "start": 9.2,
+   "end": 9.44
+  },
+  {
+   "word": "one",
+   "start": 9.44,
+   "end": 9.72
+  },
+  {
+   "word": "in",
+   "start": 9.72,
+   "end": 9.88
+  },
+  {
+   "word": "a",
+   "start": 9.88,
+   "end": 9.94
+  },
+  {
+   "word": "minute.",
+   "start": 9.94,
+   "end": 10.16
+  },
+  {
+   "word": "Picture",
+   "start": 10.42,
+   "end": 10.88
+  },
+  {
+   "word": "a",
+   "start": 10.88,
+   "end": 11.12
+  },
+  {
+   "word": "Coca",
+   "start": 11.12,
+   "end": 11.38
+  },
+  {
+   "word": "-Cola",
+   "start": 11.38,
+   "end": 11.78
+  },
+  {
+   "word": "bottle",
+   "start": 11.78,
+   "end": 12.16
+  },
+  {
+   "word": "with",
+   "start": 12.16,
+   "end": 12.4
+  },
+  {
+   "word": "no",
+   "start": 12.4,
+   "end": 12.6
+  },
+  {
+   "word": "label",
+   "start": 12.6,
+   "end": 13.02
+  },
+  {
+   "word": "and",
+   "start": 13.02,
+   "end": 13.56
+  },
+  {
+   "word": "no",
+   "start": 13.56,
+   "end": 13.76
+  },
+  {
+   "word": "red.",
+   "start": 13.76,
+   "end": 14.06
+  },
+  {
+   "word": "You",
+   "start": 14.2,
+   "end": 14.4
+  },
+  {
+   "word": "still",
+   "start": 14.4,
+   "end": 14.62
+  },
+  {
+   "word": "know",
+   "start": 14.62,
+   "end": 14.88
+  },
+  {
+   "word": "it's",
+   "start": 14.88,
+   "end": 15.12
+  },
+  {
+   "word": "Coca",
+   "start": 15.12,
+   "end": 15.42
+  },
+  {
+   "word": "-Cola,",
+   "start": 15.42,
+   "end": 15.86
+  },
+  {
+   "word": "the",
+   "start": 16.04,
+   "end": 16.36
+  },
+  {
+   "word": "shape",
+   "start": 16.36,
+   "end": 16.62
+  },
+  {
+   "word": "tells",
+   "start": 16.62,
+   "end": 16.96
+  },
+  {
+   "word": "you.",
+   "start": 16.96,
+   "end": 17.2
+  },
+  {
+   "word": "Cover",
+   "start": 17.38,
+   "end": 17.72
+  },
+  {
+   "word": "your",
+   "start": 17.72,
+   "end": 17.9
+  },
+  {
+   "word": "logo,",
+   "start": 17.9,
+   "end": 18.36
+  },
+  {
+   "word": "what",
+   "start": 18.58,
+   "end": 18.94
+  },
+  {
+   "word": "still",
+   "start": 18.94,
+   "end": 19.16
+  },
+  {
+   "word": "tells",
+   "start": 19.16,
+   "end": 19.5
+  },
+  {
+   "word": "people",
+   "start": 19.5,
+   "end": 19.84
+  },
+  {
+   "word": "it's",
+   "start": 19.84,
+   "end": 20.12
+  },
+  {
+   "word": "you.",
+   "start": 20.12,
+   "end": 20.32
+  },
+  {
+   "word": "Follow",
+   "start": 20.5,
+   "end": 20.94
+  },
+  {
+   "word": "for",
+   "start": 20.94,
+   "end": 21.12
+  },
+  {
+   "word": "more",
+   "start": 21.12,
+   "end": 21.34
+  },
+  {
+   "word": "brand",
+   "start": 21.34,
+   "end": 21.66
+  },
+  {
+   "word": "strategy",
+   "start": 21.66,
+   "end": 22.24
+  },
+  {
+   "word": "in",
+   "start": 22.24,
+   "end": 22.78
+  },
+  {
+   "word": "plain",
+   "start": 22.78,
+   "end": 23.08
+  },
+  {
+   "word": "English.",
+   "start": 23.08,
+   "end": 23.48
+  }
+ ]
+}

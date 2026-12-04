@@ -41,5 +41,6 @@ KraitiveOS is Joseph Digba's working OS for brand strategy, creative work, clien
 - `03-projects/` contains work tied to a brand, client, venture, or media property.
 - `04-research/` holds time-bound research and search outputs.
 - `05-before-you-build/` holds website build guides and UI visual references. Read its README before any website work.
+- `Brand strategy resources/` is Joseph's drop zone for outside learning material (courses, books, transcripts, articles). Read `notes/index.md` there first. Treat it as third-party reference: check facts, credit ideas, rewrite in Joseph's voice, never copy.
 - `90-archive/` preserves historical imports, original PDFs, installers, and system metadata.
 

@@ -1,0 +1,32 @@
+/* KraitiveSon design system — paste into a composition's <style>. Fonts: assets/fonts/fonts.css */
+:root {
+  /* core palette */
+  --midnight: #0F111D;  /* primary dark background */
+  --navy: #171C2A;      /* headlines on light, buttons on orange */
+  --royal: #0F45DA;     /* buttons on blue, headlines on sky */
+  --electric: #0176FD;  /* brand blue, recognition */
+  --ember: #ED6C25;     /* emphasis and sparks — use sparingly */
+  --sky: #CDE4FF;       /* soft secondary background */
+  --ivory: #F6F2EA;     /* primary light background */
+  --slate: #627182;     /* body and muted text on light */
+  /* supporting tints */
+  --ink800: #262C3D;    /* cards and lines on midnight */
+  --slate700: #4A5666;  /* body text on sky */
+  --slate300: #8D9AAB;  /* body text on midnight */
+  --blue400: #4A97FE;   /* lines and cards on blue */
+  --mist: #E6F1FF;      /* subtle fill on sky */
+  --sand: #E9E2D4;      /* lines and subtle fills on ivory */
+  /* type */
+  --sans: "Alan Sans", sans-serif;              /* headlines + body, 600-700 */
+  --serif: "Instrument Serif", serif;           /* italic emphasis line / accent words */
+  --mono: "JetBrains Mono", monospace;          /* kicker tags, counters */
+  /* sizes at 1080x1920 */
+  --fs-h1: 120px; --fs-accent: 130px; --fs-caption: 70px; --fs-chip: 36px; --fs-tag: 26px;
+  --r-card: 32px; --r-chip: 41px; --r-tag: 12px;
+}
+/* Theme gradients — analogous colours only; no white sheen on dark (user preference) */
+/* midnight: linear(165deg, #1A2034, #0F111D) + blobs #0F45DA@.35 #171C2A@.8 #262C3D@.6                       */
+/* ivory:    linear(165deg, #F8F4EC, #EDE6D8) + blobs #E9E2D4@.9 #F6F2EA@.9 #E6F1FF@.55                      */
+/* blue:     linear(165deg, #0F45DA, #0176FD) + blobs #4A97FE@.55 #0F45DA@.6 #0176FD@.5                      */
+/* sky:      linear(160deg, #E6F1FF, #C2DCFF) + blobs #FFFFFF@.85 #4A97FE@.3 (light theme: white is fine)     */
+/* orange:   linear(160deg, #F27A36, #E1601C) + blobs #FFB27A@.55 #ED6C25@.4 — once per video, large text only */

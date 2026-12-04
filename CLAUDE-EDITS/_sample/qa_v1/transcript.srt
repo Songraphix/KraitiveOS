@@ -1,0 +1,40 @@
+1
+00:00:00,000 --> 00:00:01,620
+then Claude can't edit videos.
+
+2
+00:00:01,960 --> 00:00:02,540
+Watch this.
+
+3
+00:00:02,980 --> 00:00:04,200
+Step 1. Write the script.
+
+4
+00:00:04,620 --> 00:00:05,640
+Step 2. The tools.
+
+5
+00:00:05,920 --> 00:00:07,220
+Hyper frames for motion.
+
+6
+00:00:07,660 --> 00:00:08,780
+FFmpeg for the cuts.
+
+7
+00:00:09,080 --> 00:00:09,980
+Whisper for captions.
+
+8
+00:00:10,420 --> 00:00:12,060
+And YTDLP to download.
+
+9
+00:00:12,380 --> 00:00:13,540
+Claude runs all of them.
+
+10
+00:00:13,880 --> 00:00:16,500
+Step 3. Comment edit and I'll send you the workflow.
+

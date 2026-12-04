@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brand Foundation Workbook</title>
+<!--
+  Source for the free Day 21 workbook. Edit the text here, then make the PDF:
+  python3 03-projects/brands/kraitiveson/tools/build_workbook_pdf.py
+  Draft v1, 4 Dec 2026. Not approved yet.
+  The "Go further" exercises are adapted from Beyond the Paint Job. Joseph's call
+  (4 Dec): don't name the book in the workbook.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alan+Sans:wght@400;600;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --midnight:#0F111D; --navy:#171C2A; --royal:#0F45DA; --electric:#0176FD; --ember:#ED6C25;
+  --sky:#CDE4FF; --ivory:#F6F2EA; --slate:#627182; --slate300:#8D9AAB; --sand:#E9E2D4; --mist:#E6F1FF;
+  --sans:"Alan Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif:"Instrument Serif", Georgia, serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+html { background:#D9D4CA; }
+body { font-family:var(--sans); color:var(--navy); font-size:10.5pt; line-height:1.4; counter-reset:page; }
+@page { size:A4; margin:0; }
+
+.page { width:210mm; height:297mm; margin:12px auto; background:var(--ivory); padding:16mm 16mm 14mm; position:relative; overflow:hidden; display:flex; flex-direction:column; gap:4.5mm; box-shadow:0 2px 14px rgba(0,0,0,.12); counter-increment:page; }
+.page::after { content:"Brand Foundation Workbook  ·  " counter(page); position:absolute; bottom:7mm; left:16mm; font-family:var(--mono); font-size:7pt; color:var(--slate); letter-spacing:.04em; }
+.page.cover::after, .page.dark::after { color:var(--slate300); }
+@media print {
+  html { background:none; }
+  .page { margin:0; box-shadow:none; break-after:page; }
+  * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+}
+@media screen and (max-width:820px) {
+  .page { width:100%; height:auto; min-height:0; padding:24px 16px 40px; margin:0 0 8px; }
+}
+
+.label { font-family:var(--mono); font-size:7.5pt; letter-spacing:.08em; text-transform:uppercase; color:var(--royal); }
+h1 { font-weight:800; font-size:30pt; line-height:1.02; letter-spacing:-.01em; }
+h2 { font-weight:800; font-size:20pt; line-height:1.1; }
+h3 { font-weight:800; font-size:12pt; line-height:1.2; }
+.serif { font-family:var(--serif); font-style:italic; font-weight:400; }
+.lead { font-size:11pt; color:var(--navy); max-width:150mm; }
+.muted { color:var(--slate); }
+
+/* cover */
+.cover { background:var(--midnight); color:var(--ivory); justify-content:space-between; padding:22mm 20mm; }
+.cover .label { color:var(--sky); }
+.cover h1 { font-size:46pt; margin-top:8mm; }
+.cover h1 .serif { color:var(--ember); font-size:52pt; display:block; }
+.cover .sub { font-size:13pt; color:var(--slate300); max-width:130mm; margin-top:6mm; }
+.cover .grid21 { display:grid; grid-template-columns:repeat(7, 1fr); gap:3mm; max-width:120mm; }
+.cover .grid21 span { aspect-ratio:1; border:1.2px solid var(--slate300); border-radius:2mm; font-family:var(--mono); font-size:8pt; color:var(--slate300); display:flex; align-items:center; justify-content:center; }
+.cover .grid21 span.on { background:var(--royal); border-color:var(--royal); color:var(--ivory); }
+.cover .by { font-family:var(--mono); font-size:9pt; color:var(--sky); letter-spacing:.06em; }
+
+/* week header */
+.weekhead { border-bottom:2px solid var(--navy); padding-bottom:3mm; display:flex; justify-content:space-between; align-items:flex-end; gap:6mm; }
+.weekhead > p { font-size:9.5pt; color:var(--slate); max-width:80mm; text-align:right; }
+
+/* day blocks */
+.day { background:#fff; border:1px solid var(--sand); border-left:4px solid var(--royal); border-radius:2.5mm; padding:4mm 5mm; display:flex; flex-direction:column; gap:2mm; }
+.day .top { display:flex; gap:3mm; align-items:baseline; }
+.day .num { font-family:var(--mono); font-size:8pt; color:var(--royal); white-space:nowrap; }
+.day .idea { font-family:var(--serif); font-style:italic; font-size:12.5pt; color:var(--navy); line-height:1.2; }
+.day .ask { font-weight:600; font-size:10pt; }
+.day .hint { font-size:8.8pt; color:var(--slate); }
+.lines { --n:3; height:calc(var(--n) * 7.5mm); background-image:repeating-linear-gradient(to bottom, transparent 0 calc(7.5mm - 1px), #CFC7B8 calc(7.5mm - 1px) 7.5mm); }
+.row { display:flex; gap:4mm; }
+.row > * { flex:1; }
+.field { display:flex; flex-direction:column; gap:1mm; }
+.field b { font-family:var(--mono); font-size:7.5pt; font-weight:500; color:var(--slate); text-transform:uppercase; letter-spacing:.06em; }
+.fill { border-bottom:1px solid #CFC7B8; height:7.5mm; }
+.formula { font-family:var(--mono); font-size:9.5pt; background:var(--mist); border-radius:1.5mm; padding:2mm 3mm; }
+.check { display:flex; gap:6mm; font-size:9.5pt; }
+.check span::before { content:"☐ "; color:var(--royal); }
+
+/* summary */
+.summary .box { background:#fff; border:1px solid var(--sand); border-radius:2.5mm; padding:3.5mm 5mm; display:flex; flex-direction:column; gap:1.5mm; }
+.summary .box .label { color:var(--slate); }
+.summary .from { font-family:var(--mono); font-size:7pt; color:var(--royal); float:right; }
+
+/* exercises */
+.ex { background:#fff; border:1px solid var(--sand); border-top:4px solid var(--ember); border-radius:2.5mm; padding:4.5mm 5.5mm; display:flex; flex-direction:column; gap:2.2mm; }
+.ex ol { padding-left:5mm; display:flex; flex-direction:column; gap:1.5mm; font-size:9.8pt; }
+
+/* dark closing page */
+.dark { background:var(--navy); color:var(--ivory); padding:22mm 20mm; justify-content:center; gap:7mm; }
+.dark .label { color:var(--sky); }
+.dark h2 { font-size:30pt; }
+.dark h2 .serif { color:var(--ember); }
+.dark p { font-size:11.5pt; color:#DCE3EC; max-width:140mm; }
+.dark ul { list-style:none; display:flex; flex-direction:column; gap:3mm; max-width:140mm; }
+.dark li { border-left:3px solid var(--electric); padding-left:4mm; font-size:11pt; }
+.dark li b { color:var(--ivory); }
+</style>
+</head>
+<body>
+
+<!-- 1. COVER -->
+<section class="page cover">
+  <div>
+    <p class="label">Brand Foundation · 21 days</p>
+    <h1>Your Brand Foundation <span class="serif">Workbook</span></h1>
+    <p class="sub">21 small actions to start a personal brand built on what you know. In plain English, one step at a time.</p>
+  </div>
+  <div class="grid21">
+    <span class="on">1</span><span class="on">2</span><span class="on">3</span><span class="on">4</span><span class="on">5</span><span class="on">6</span><span class="on">7</span>
+    <span class="on">8</span><span class="on">9</span><span class="on">10</span><span class="on">11</span><span class="on">12</span><span class="on">13</span><span class="on">14</span>
+    <span class="on">15</span><span class="on">16</span><span class="on">17</span><span class="on">18</span><span class="on">19</span><span class="on">20</span><span class="on">21</span>
+  </div>
+  <p class="by">Joseph Digba · KraitiveSon</p>
+</section>
+
+<!-- 2. HOW TO USE -->
+<section class="page">
+  <p class="label">Start here</p>
+  <h2>How to use this workbook</h2>
+  <p class="lead">For 21 days, every lesson ended with one small action. They're all here, in order, with space to write your answers.</p>
+  <div class="day" style="border-left-color:var(--ember)">
+    <h3>A few things before you begin</h3>
+    <ol style="padding-left:5mm;display:flex;flex-direction:column;gap:2mm;font-size:10pt">
+      <li><b>Print it, or copy the questions into your notes app.</b> Both work. Writing by hand helps you think slower.</li>
+      <li><b>Do one a day, or one week in one sitting.</b> A week takes about 30 minutes.</li>
+      <li><b>Rough answers are fine.</b> A rough answer you can improve beats a blank page.</li>
+      <li><b>Finish with page 9.</b> It pulls your best answers onto one page: your brand foundation.</li>
+      <li><b>Come back every three months.</b> Your answers will change as you grow. That's a good sign.</li>
+    </ol>
+  </div>
+  <div class="row" style="margin-top:2mm">
+    <div class="day"><p class="label">Week 1 · pages 3 to 4</p><h3>Where branding came from</h3><p class="hint">Days 1 to 7. From marks burned on cattle to AI.</p></div>
+    <div class="day"><p class="label">Week 2 · pages 5 to 6</p><h3>What branding is today</h3><p class="hint">Days 8 to 14. Brand vs branding, the house, one clear person.</p></div>
+  </div>
+  <div class="row">
+    <div class="day"><p class="label">Week 3 · pages 7 to 8</p><h3>Your own foundation</h3><p class="hint">Days 15 to 20. Your one thing, your sentence, your pillars.</p></div>
+    <div class="day"><p class="label">Pages 9 to 11</p><h3>Pull it together</h3><p class="hint">Day 21, your foundation on one page, and four exercises to go further.</p></div>
+  </div>
+  <div class="day" style="margin-top:auto;background:var(--mist);border-left-color:var(--royal)">
+    <p class="idea">"People will know you before they know your business."</p>
+    <p class="hint">A friend told me this when I was planning to start an agency. It's why this series exists.</p>
+  </div>
+</section>
+
+<!-- 3. WEEK 1, DAYS 1 TO 4 -->
+<section class="page">
+  <div class="weekhead"><div><p class="label">Week 1</p><h2>Where branding came from</h2></div><p>Every brand today does a job that started thousands of years ago.</p></div>
+
+  <div class="day">
+    <div class="top"><span class="num">DAY 1</span><h3>Welcome</h3></div>
+    <p class="idea">People will know you before they know your business.</p>
+    <p class="ask">Write one sentence: what do you want to be known for?</p>
+    <div class="lines" style="--n:2"></div>
+  </div>
+
+  <div class="day">
+    <div class="top"><span class="num">DAY 2</span><h3>The first brands were burned on</h3></div>
+    <p class="idea">A brand's first job was to say: this one is mine.</p>
+    <p class="ask">Name one thing people already know as yours.</p>
+    <p class="hint">A skill, a phrase, the way you work.</p>
+    <div class="lines" style="--n:2"></div>
+  </div>
+
+  <div class="day">
+    <div class="top"><span class="num">DAY 3</span><h3>When a mark became a promise</h3></div>
+    <p class="idea">A maker's mark told buyers who made it, and what to expect.</p>
+    <p class="ask">What do people expect every time they deal with you?</p>
+    <p class="hint">If you're not sure, ask two people who've worked with you.</p>
+    <div class="lines" style="--n:2"></div>
+  </div>
+
+  <div class="day">
+    <div class="top"><span class="num">DAY 4</span><h3>How strangers learned to trust products</h3></div>
+    <p class="idea">People meet your name before they meet you.</p>
+    <p class="ask">List what a stranger sees of you first.</p>
+    <p class="hint">A referral, your profile, a post someone shared.</p>
+    <div class="lines" style="--n:3"></div>
+  </div>
+</section>
+
+<!-- 4. WEEK 1, DAYS 5 TO 7 -->
+<section class="page">
+  <div class="weekhead"><div><p class="label">Week 1, continued</p><h2>Where branding came from</h2></div><p>From feelings to personal brands to AI.</p></div>
+
+  <div class="day">
+    <div class="top"><span class="num">DAY 5</span><h3>When brands started selling feelings</h3></div>
+    <p class="idea">Your brand is how people feel when they encounter you.</p>
+    <p class="ask">Write the one feeling you want people to leave with after they deal with you.</p>
+    <p class="hint">One word is enough.</p>
+    <div class="lines" style="--n:2"></div>
+  </div>
+
+  <div class="day">
+    <div class="top"><span class="num">DAY 6</span><h3>How personal brands began</h3></div>
+    <p class="idea">You already have a personal brand. You can shape it, or leave it to chance.</p>
+    <p class="ask">Search your full name. Write down what comes up.</p>
+    <div class="lines" style="--n:4"></div>
+    <p class="ask">Is that what you want to be known for?</p>
+    <div class="check"><span>Yes</span><span>Partly</span><span>Not yet</span></div>
+  </div>
+
+  <div class="day">
+    <div class="top"><span class="num">DAY 7</span><h3>AI can make your logo. Where branding goes next</h3></div>
+    <p class="idea">AI can design your logo and pick your colours. It can't tell you who you are.</p>
+    <p class="ask">Ask an AI tool to write a short post about your work. Copy the lines that sound generic or wrong.</p>
+    <div class="lines" style="--n:3"></div>
+    <p class="ask">What would it need to know about you to get it right? Your strategy answers that.</p>
+    <div class="lines" style="--n:3"></div>
+  </div>
+</section>
+
+<!-- 5. WEEK 2, DAYS 8 TO 11 -->
+<section class="page">
+  <div class="weekhead"><div><p class="label">Week 2</p><h2>What branding is today</h2></div><p>What a brand is, what it isn't, and the mistakes we make here.</p></div>
+
+  <div class="day">
+    <div class="top"><span class="num">DAY 8</span><h3>A logo plus 3 colours is not a brand</h3></div>
+    <p class="idea">Take the logo off. A strong brand is still recognisable.</p>
+    <p class="ask">Cover your logo. What still says it's you?</p>
+    <div class="lines" style="--n:2"></div>
+  </div>
+
+  <div class="day">
+    <div class="top"><span class="num">DAY 9</span><h3>Brand vs branding</h3></div>
+    <p class="idea">Brand is emotional. Branding is physical.</p>
+    <p class="ask">Ask 3 customers how they'd describe you to a friend. Write their exact words.</p>
+    <div class="field"><b>Customer 1</b><div class="fill"></div></div>
+    <div class="field"><b>Customer 2</b><div class="fill"></div></div>
+    <div class="field"><b>Customer 3</b><div class="fill"></div></div>
+  </div>
+
+  <div class="day">
+    <div class="top"><span class="num">DAY 10</span><h3>Branding in Ghana: what we get wrong</h3></div>
+    <p class="idea">People want a logo. What they often need first is clarity.</p>
+    <p class="ask">This year, what did you spend on looks? What did you spend on getting clear about who you serve?</p>
+    <div class="row">
+      <div class="field"><b>Looks</b><div class="lines" style="--n:3"></div></div>
+      <div class="field"><b>Clarity</b><div class="lines" style="--n:3"></div></div>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="top"><span class="num">DAY 11</span><h3>Your brand is a house</h3></div>
+    <p class="idea">Strategy is the foundation. Visual identity is the roof. What you sell is in the rooms.</p>
+    <p class="ask">Tick the parts you have. Circle the one that's missing.</p>
+    <div class="check"><span>Foundation: who I serve and why</span><span>Roof: how I look</span><span>Rooms: what I sell</span></div>
+  </div>
+</section>
+
+<!-- 6. WEEK 2, DAYS 12 TO 14 -->
+<section class="page">
+  <div class="weekhead"><div><p class="label">Week 2, continued</p><h2>What branding is today</h2></div><p>Who you serve, what they ask you, and what sets you apart.</p></div>
+
+  <div class="day">
+    <div class="top"><span class="num">DAY 12</span><h3>"18 to 35" is not an audience</h3></div>
+    <p class="idea">Age alone doesn't narrow it. The job, the problem and the want do.</p>
+    <p class="ask">Describe one person you serve in 3 lines.</p>
+    <div class="field"><b>Their job</b><div class="fill"></div></div>
+    <div class="field"><b>Their problem</b><div class="fill"></div></div>
+    <div class="field"><b>What they want</b><div class="fill"></div></div>
+  </div>
+
+  <div class="day">
+    <div class="top"><span class="num">DAY 13</span><h3>What do people already ask you for?</h3></div>
+    <p class="idea">The questions people keep asking you are the topics they want from you.</p>
+    <p class="ask">Write the last 5 questions people asked you. Circle the ones that keep coming back.</p>
+    <div class="field"><b>1</b><div class="fill"></div></div>
+    <div class="field"><b>2</b><div class="fill"></div></div>
+    <div class="field"><b>3</b><div class="fill"></div></div>
+    <div class="field"><b>4</b><div class="fill"></div></div>
+    <div class="field"><b>5</b><div class="fill"></div></div>
+  </div>
+
+  <div class="day">
+    <div class="top"><span class="num">DAY 14</span><h3>What makes you different</h3></div>
+    <p class="idea">A difference people can't see won't help you.</p>
+    <p class="ask">Finish the sentence.</p>
+    <p class="formula">Unlike most ______________, I ____________________________.</p>
+    <p class="ask">Could a stranger see that on your page today?</p>
+    <div class="check"><span>Yes</span><span>Not yet</span></div>
+  </div>
+</section>
+
+<!-- 7. WEEK 3, DAYS 15 TO 17 -->
+<section class="page">
+  <div class="weekhead"><div><p class="label">Week 3</p><h2>Your own foundation</h2></div><p>Now we build yours, one piece at a time.</p></div>
+
+  <div class="day">
+    <div class="top"><span class="num">DAY 15</span><h3>Go deep before you go wide</h3></div>
+    <p class="idea">Get crazily good at one thing. Be known for it. Then widen.</p>
+    <p class="ask">Look at your sentence from Day 1. What's the one thing you'll be known for first?</p>
+    <div class="lines" style="--n:3"></div>
+    <p class="hint">Cross out the rest, for now.</p>
+  </div>
+
+  <div class="day">
+    <div class="top"><span class="num">DAY 16</span><h3>Say what you do in one sentence</h3></div>
+    <p class="idea">A job title says what you are. One sentence says who you help.</p>
+    <p class="formula">I help [who] [do what], so they can [what changes].</p>
+    <p class="ask">Write yours. Say it out loud. If you run out of breath, cut words.</p>
+    <div class="lines" style="--n:4"></div>
+    <p class="hint">Check: a stranger could repeat it after hearing it once, and it names the people you help.</p>
+  </div>
+
+  <div class="day">
+    <div class="top"><span class="num">DAY 17</span><h3>Your profile is your shop front</h3></div>
+    <p class="idea">Strangers decide about you at your profile, before they send a message.</p>
+    <p class="ask">Rewrite your headline using your Day 16 sentence.</p>
+    <div class="field"><b>Old headline</b><div class="fill"></div></div>
+    <div class="field"><b>New headline</b><div class="fill"></div></div>
+    <div class="check" style="flex-wrap:wrap;gap:2mm 6mm"><span>Photo: clear face, good light</span><span>Headline</span><span>About section</span><span>Pinned post</span></div>
+  </div>
+</section>
+
+<!-- 8. WEEK 3, DAYS 18 TO 20 -->
+<section class="page">
+  <div class="weekhead"><div><p class="label">Week 3, continued</p><h2>Your own foundation</h2></div><p>How people feel, what you post, and how it grows into income.</p></div>
+
+  <div class="day">
+    <div class="top"><span class="num">DAY 18</span><h3>Make them leave smiling</h3></div>
+    <p class="idea">After every customer, ask yourself: would they recommend me?</p>
+    <p class="ask">Name one moment where your customers feel ignored. How will you fix it?</p>
+    <div class="row">
+      <div class="field"><b>The moment</b><div class="lines" style="--n:3"></div></div>
+      <div class="field"><b>The fix</b><div class="lines" style="--n:3"></div></div>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="top"><span class="num">DAY 19</span><h3>Choose 3 pillars</h3></div>
+    <p class="idea">Three topics you come back to, again and again. Everything you post fits under one.</p>
+    <p class="ask">Choose your 3. Each should support your one thing from Day 15.</p>
+    <div class="row">
+      <div class="field"><b>Teach</b><div class="lines" style="--n:4"></div></div>
+      <div class="field"><b>Show</b><div class="lines" style="--n:4"></div></div>
+      <div class="field"><b>Story</b><div class="lines" style="--n:4"></div></div>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="top"><span class="num">DAY 20</span><h3>From knowledge to income, over time</h3></div>
+    <p class="idea">Value first, with terms.</p>
+    <p class="ask">List one way people could pay for what you know. Start small.</p>
+    <div class="field"><b>Free: what I'll teach in posts</b><div class="fill"></div></div>
+    <div class="field"><b>Small paid offer: a guide, a workshop, a session</b><div class="fill"></div></div>
+    <div class="field"><b>Later, a bigger offer</b><div class="fill"></div></div>
+  </div>
+</section>
+
+<!-- 9. DAY 21 SUMMARY -->
+<section class="page summary">
+  <div class="weekhead"><div><p class="label">Day 21</p><h2>My brand foundation, on one page</h2></div><p>Copy your best answers here. Keep this page where you'll see it.</p></div>
+
+  <div class="box"><p class="label">What I want to be known for <span class="from">DAY 15</span></p><div class="fill"></div></div>
+  <div class="box"><p class="label">My one sentence <span class="from">DAY 16</span></p><div class="fill"></div><div class="fill"></div></div>
+  <div class="box"><p class="label">The person I serve <span class="from">DAY 12</span></p>
+    <div class="row"><div class="field"><b>Job</b><div class="fill"></div></div><div class="field"><b>Problem</b><div class="fill"></div></div><div class="field"><b>Want</b><div class="fill"></div></div></div>
+  </div>
+  <div class="row">
+    <div class="box"><p class="label">What makes me different <span class="from">DAY 14</span></p><div class="fill"></div><div class="fill"></div></div>
+    <div class="box"><p class="label">How I want people to feel <span class="from">DAY 5</span></p><div class="fill"></div><div class="fill"></div></div>
+  </div>
+  <div class="box"><p class="label">My 3 pillars <span class="from">DAY 19</span></p>
+    <div class="row"><div class="fill"></div><div class="fill"></div><div class="fill"></div></div>
+  </div>
+  <div class="row">
+    <div class="box"><p class="label">My headline <span class="from">DAY 17</span></p><div class="fill"></div><div class="fill"></div></div>
+    <div class="box"><p class="label">My first paid offer <span class="from">DAY 20</span></p><div class="fill"></div><div class="fill"></div></div>
+  </div>
+  <div class="box" style="border-left:4px solid var(--ember)"><p class="label">The one thing I'll fix first <span class="from">DAYS 11 AND 18</span></p><div class="fill"></div></div>
+</section>
+
+<!-- 10. GO FURTHER 1 -->
+<section class="page">
+  <div class="weekhead"><div><p class="label">Go further</p><h2>Four exercises for when you're ready</h2></div><p>Take your time with these. They go deeper than the daily actions.</p></div>
+
+  <div class="ex">
+    <p class="label">Exercise 1</p>
+    <h3>The perception check</h3>
+    <p class="hint">Your looks and the way you deliver should tell the same story.</p>
+    <ol>
+      <li>What first impression do your profile, posts and website give?</li>
+      <li>What do people get when they work with you: your replies, your timing, the way you deliver?</li>
+      <li>Do the two match? Where don't they?</li>
+    </ol>
+    <div class="lines" style="--n:4"></div>
+  </div>
+
+  <div class="ex">
+    <p class="label">Exercise 2</p>
+    <h3>Find your why, and your red lines</h3>
+    <p class="hint">Write what you do. Then ask "so what?" three times. The last answer is closer to your purpose.</p>
+    <div class="field"><b>What I do</b><div class="fill"></div></div>
+    <div class="field"><b>So what?</b><div class="fill"></div></div>
+    <div class="field"><b>So what?</b><div class="fill"></div></div>
+    <div class="field"><b>So what?</b><div class="fill"></div></div>
+    <p class="hint" style="margin-top:2mm">Now think of a time a client, a competitor or a boss frustrated you. What exactly made you angry? That's a line you won't cross. Write two or three. They are your values.</p>
+    <div class="row"><div class="fill"></div><div class="fill"></div><div class="fill"></div></div>
+  </div>
+</section>
+
+<!-- 11. GO FURTHER 2 -->
+<section class="page">
+  <div class="weekhead"><div><p class="label">Go further, continued</p><h2>Keep it running</h2></div><p>A brand on paper does nothing. These two keep it moving.</p></div>
+
+  <div class="ex">
+    <p class="label">Exercise 3</p>
+    <h3>Your weekly rhythm</h3>
+    <p class="hint">Keep it small. One good post a week that you keep up beats five channels you drop in a month. Run it for 30 days before you judge it.</p>
+    <div class="field"><b>The 1 or 2 things I'll post every week</b><div class="fill"></div><div class="fill"></div></div>
+    <div class="row">
+      <div class="field"><b>A rule I'll keep in my posts</b><div class="fill"></div></div>
+      <div class="field"><b>A thing I won't do in my posts</b><div class="fill"></div></div>
+    </div>
+    <div class="field"><b>The one platform I'll focus on</b><div class="fill"></div></div>
+  </div>
+
+  <div class="ex">
+    <p class="label">Exercise 4</p>
+    <h3>The three-month check-up</h3>
+    <p class="hint">Put a date in your calendar three months from today. Then answer these.</p>
+    <ol>
+      <li><b>Same person?</b> Look at your last three posts and your profile. Do they look and sound like the same person?</li>
+      <li><b>What are people saying?</b> Search your name, read your comments and messages. What do people praise or complain about most?</li>
+      <li><b>Promise kept?</b> What does your profile promise? Do you keep that promise every time someone deals with you?</li>
+    </ol>
+    <div class="lines" style="--n:4"></div>
+    <div class="field"><b>My check-up date</b><div class="fill" style="max-width:60mm"></div></div>
+  </div>
+</section>
+
+<!-- 12. CLOSING -->
+<section class="page dark">
+  <p class="label">What's next</p>
+  <h2>You've laid the <span class="serif">foundation.</span></h2>
+  <p>You build a brand by showing up, week after week, with the answers in this workbook. Keep it close and come back to it.</p>
+  <ul>
+    <li><b>In January</b>, I'm posting three times a week: brand strategy in plain English, brand breakdowns, and notes from the ground.</li>
+    <li><b>Share what you wrote.</b> Post your one sentence or your 3 pillars and tag me. I'd like to see them.</li>
+    <li><b>Know someone who needs this?</b> Send them the workbook. It's free.</li>
+  </ul>
+  <p class="by" style="font-family:var(--mono);font-size:9pt;color:var(--sky);letter-spacing:.06em;margin-top:6mm">Joseph Digba · KraitiveSon</p>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /*FONTS*/
+      :root {
+        --midnight: #0F111D; --navy: #171C2A; --royal: #0F45DA; --electric: #0176FD; --ember: #ED6C25;
+        --sky: #CDE4FF; --ivory: #F6F2EA; --slate: #627182; --ink800: #262C3D; --slate300: #8D9AAB;
+        --blue400: #4A97FE; --mist: #E6F1FF; --sand: #E9E2D4;
+        --sans: "Alan Sans", sans-serif; --serif: "Instrument Serif", serif; --mono: "JetBrains Mono", monospace;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--midnight); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--midnight);
+              font-family: var(--sans); }
+      /* living backgrounds: one gradient layer per theme, drifting colour fields, crossfaded on travel */
+      #bg { position: absolute; inset: 0; overflow: hidden; z-index: 0; isolation: isolate; }
+      #zoom { z-index: 1; }
+      #captions { z-index: 2; }
+      .bgl { position: absolute; inset: 0; opacity: 0; }
+      .blob { position: absolute; width: 1100px; height: 1100px; border-radius: 50%; }
+      .sheen { position: absolute; top: -400px; left: -900px; width: 500px; height: 2800px; transform: rotate(18deg);
+               background: linear-gradient(90deg, transparent, rgba(255,255,255,.10), transparent); }
+      #zoom { position: absolute; inset: 0; transform-origin: 540px 960px; }
+      #pan { position: absolute; left: 0; top: 0; width: 1px; height: 1px; }
+      .page { position: absolute; width: 1080px; height: 1920px; }
+
+      .tag { position: absolute; top: 236px; left: 50%; transform: translateX(-50%); height: 66px; padding: 0 30px;
+             border-radius: 12px; display: flex; align-items: center; gap: 16px; font-family: var(--mono);
+             font-size: 27px; font-weight: 600; letter-spacing: 0.14em; white-space: nowrap; opacity: 0; }
+      .tag i { width: 18px; height: 18px; border-radius: 3px; display: block; }
+      .h1 { position: absolute; width: 100%; text-align: center; font-weight: 700; letter-spacing: -0.035em; line-height: 1; }
+      .h2 { position: absolute; width: 100%; text-align: center; font-family: var(--serif); font-style: italic;
+            line-height: 1; letter-spacing: -0.01em; }
+      .h1 span, .h2 span { display: inline-block; white-space: pre; opacity: 0; }
+      .abs { position: absolute; opacity: 0; }
+      .logo { width: 220px; height: 220px; border-radius: 52px; background: var(--ember);
+              box-shadow: 0 30px 70px rgba(237,108,37,.35); }
+      .btnrow { position: absolute; display: flex; gap: 12px; align-items: center; opacity: 0; }
+      .btn { height: 92px; padding: 0 44px; border-radius: 46px; display: flex; align-items: center; font-size: 38px;
+             font-weight: 600; white-space: nowrap; }
+      .circ { width: 92px; height: 92px; border-radius: 46px; position: relative; flex: none; }
+      .chip { position: absolute; height: 78px; padding: 0 34px; border-radius: 39px; display: flex; align-items: center;
+              gap: 14px; font-size: 36px; font-weight: 600; white-space: nowrap; opacity: 0; }
+      .xp { position: absolute; font-family: var(--mono); font-size: 30px; font-weight: 600; color: #FFD23F;
+            text-shadow: 0 3px 10px rgba(0,0,0,.25); opacity: 0; white-space: nowrap; }
+      .conf { position: absolute; width: 16px; height: 26px; border-radius: 4px; opacity: 0; }
+      #captions { position: absolute; left: 0; top: 1478px; width: 1080px; height: 130px; }
+      .cap { position: absolute; left: 0; top: 0; width: 100%; text-align: center; font-size: 66px; font-weight: 600;
+             letter-spacing: -0.02em; opacity: 0; }
+      .cap.accent { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 84px; top: -10px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="__DURATION__" data-width="1080"
+         data-height="1920" data-motion-blur="on">
+      <div id="bg" class="clip" data-start="0" data-duration="__DURATION__" data-track-index="0"></div>
+      <div id="zoom" class="clip" data-start="0" data-duration="__DURATION__" data-track-index="1">
+        <div id="pan"></div>
+      </div>
+      <div id="captions" class="clip" data-start="0" data-duration="__DURATION__" data-track-index="2"></div>
+      <audio id="mix" src="assets/mix.wav" data-start="0" data-duration="__DURATION__" data-volume="1"></audio>
+    </div>
+    <script>
+      const P = /*PLAN*/null;
+      const F = 1 / 30, NS = "http://www.w3.org/2000/svg", D = P.duration;
+      const tl = gsap.timeline({ paused: true });
+      const el = (tag, attrs = {}, parent) => {
+        const e = tag.startsWith("svg:") ? document.createElementNS(NS, tag.slice(4)) : document.createElement(tag);
+        for (const [k, v] of Object.entries(attrs)) k === "html" ? (e.innerHTML = v) : e.setAttribute(k, v);
+        if (parent) parent.appendChild(e);
+        return e;
+      };
+      const TH = (i) => P.themes[P.page_themes[i]];
+      const rnd = (i, k = 1) => { const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
+      const pan = document.getElementById("pan");
+      const pages = P.nodes.map((n) => el("div", { class: "page", style: `left:${n[0] - 540}px;top:${n[1] - 960}px` }, pan));
+
+      // ------------------------------------------------------------------ presets (EDITING_STYLE_GUIDE.md §5)
+      const blurIn = (t, target, o = {}) => tl.fromTo(target,
+        { opacity: 0, filter: `blur(${o.blur ?? 10}px)`, y: o.y ?? 8, scale: o.scale ?? 1 },
+        { opacity: 1, filter: "blur(0px)", y: 0, scale: 1, duration: (o.f ?? 6) * F, ease: o.ease ?? "sine.out",
+          stagger: (o.stagger ?? 0) * F }, t);
+      const blurOut = (t, target, f = 5) => tl.to(target, { opacity: 0, filter: "blur(12px)", y: -10, duration: f * F,
+        ease: "power1.in" }, t);
+      const scalePop = (t, target, o = {}) => tl.fromTo(target,
+        { opacity: 0, scale: o.from ?? 0.7, filter: "blur(8px)", rotation: o.rot0 ?? 0 },
+        { opacity: 1, scale: 1, filter: "blur(0px)", rotation: o.rot ?? 0, duration: (o.f ?? 8) * F,
+          ease: o.ease ?? "back.out(1.5)", stagger: (o.stagger ?? 0) * F }, t);
+      const cardIn = (t, target, y = 30) => tl.fromTo(target, { opacity: 0, scale: 0.94, y, filter: "blur(12px)" },
+        { opacity: 1, scale: 1, y: 0, filter: "blur(0px)", duration: 11 * F, ease: "power2.out" }, t);
+      const chars = (node, text) => [...text].map((c) => el("span", { html: c === " " ? "&nbsp;" : c }, node));
+      const charIn = (t, spans, stagger = 1) => blurIn(t, spans, { blur: 12, y: 4, f: 6, stagger });
+      const travel = (t, to) => {
+        tl.to("#zoom", { scale: 0.55, duration: 15 * F, ease: "sine.inOut" }, t);
+        tl.to("#pan", { x: 540 - to[0], y: 960 - to[1], duration: 24 * F, ease: "power2.inOut" }, t + 3 * F);
+        tl.to("#zoom", { scale: 1, duration: 16 * F, ease: "sine.inOut" }, t + 15 * F);
+      };
+      const headline = (pg, th, l1, l2, o = {}) => {
+        const a = el("div", { class: "h1", style: `color:${o.ink ?? th.ink};top:${o.top1 ?? 338}px;font-size:${o.s1 ?? 120}px` }, pg);
+        const b = el("div", { class: "h2", style: `color:${o.acc ?? th.accent};top:${o.top2 ?? 466}px;font-size:${o.s2 ?? 140}px` }, pg);
+        return { a, b, sa: chars(a, l1), sb: chars(b, l2) };
+      };
+      const tagEl = (pg, th, label) => {
+        const t = el("div", { class: "tag", style: `background:${th.tag_bg};color:${th.tag_fg}` }, pg);
+        el("i", { style: `background:${th.tag_sq}` }, t);
+        el("span", { html: label }, t);
+        return t;
+      };
+      const tagIn = (t, n) => blurIn(t, n, { f: 6 });
+      const arrow = (parent, color) => {
+        const s = el("svg:svg", { width: 92, height: 92, viewBox: "0 0 92 92", style: "position:absolute;inset:0" }, parent);
+        el("svg:path", { d: "M30 46 H62 M48 32 L62 46 L48 60", stroke: color, "stroke-width": 6, fill: "none",
+          "stroke-linecap": "round", "stroke-linejoin": "round" }, s);
+      };
+      const button = (parent, label, x, y, fill, fg) => {
+        const row = el("div", { class: "btnrow", style: `left:${x}px;top:${y}px` }, parent);
+        el("div", { class: "btn", style: `background:${fill};color:${fg}`, html: label }, row);
+        arrow(el("div", { class: "circ", style: `background:${fill}` }, row), fg);
+        return row;
+      };
+      const logoMark = (parent, x, y, size = 220, color = "#ED6C25") => {
+        const l = el("div", { class: "abs logo", style: `left:${x}px;top:${y}px;width:${size}px;height:${size}px;
+          border-radius:${size * 0.24}px;background:${color}` }, parent);
+        const s = el("svg:svg", { width: size, height: size, viewBox: "0 0 100 100", style: "position:absolute;inset:0" }, l);
+        el("svg:circle", { cx: 41, cy: 50, r: 19, fill: "none", stroke: "#fff", "stroke-width": 7 }, s);
+        el("svg:circle", { cx: 59, cy: 50, r: 19, fill: "none", stroke: "#fff", "stroke-width": 7, opacity: 0.6 }, s);
+        return l;
+      };
+      // gamification: confetti burst and floating XP (seek-safe, seeded)
+      const confetti = (t, parent, cx, cy, n = 30, seed = 1) => {
+        const cols = ["#ED6C25", "#0176FD", "#FFD23F", "#F6F2EA", "#4A97FE", "#CDE4FF"];
+        for (let i = 0; i < n; i++) {
+          const c = el("div", { class: "conf", style: `left:${cx}px;top:${cy}px;background:${cols[i % cols.length]}` }, parent);
+          const a = (i / n) * Math.PI * 2 + rnd(i, seed) * 0.6, d = 220 + rnd(i, seed + 1) * 260;
+          const dx = Math.cos(a) * d, dy = Math.sin(a) * d * 0.8 - 160;
+          // from-state is rendered immediately, so pieces must start invisible and switch on at t
+          tl.fromTo(c, { opacity: 0, x: 0, y: 0, rotation: 0, scale: 0.6 + rnd(i, seed + 2) * 0.7 },
+            { keyframes: [{ opacity: 1, duration: 0.01 },
+                          { x: dx, y: dy, rotation: rnd(i, seed + 3) * 540 - 270, duration: 0.45, ease: "power3.out" },
+                          { y: dy + 420, rotation: "+=180", opacity: 0, duration: 0.85, ease: "power1.in" }] }, t);
+        }
+      };
+      const xpFloat = (t, parent, x, y, text) => {
+        const n = el("div", { class: "xp", style: `left:${x}px;top:${y}px`, html: text }, parent);
+        tl.fromTo(n, { opacity: 0, y: 10, scale: 0.7 },
+          { keyframes: [{ opacity: 1, y: -20, scale: 1, duration: 0.18, ease: "back.out(2)" },
+                        { opacity: 0, y: -110, duration: 0.7, ease: "power1.in", delay: 0.25 }] }, t);
+      };
+
+      // ------------------------------------------------------------------ living gradient backgrounds
+      const bg = document.getElementById("bg");
+      const layers = P.page_themes.map((name, i) => {
+        const th = P.themes[name];
+        const L = el("div", { class: "bgl", style: `background:linear-gradient(160deg, ${th.grad[0]}, ${th.grad[1]});
+          z-index:${i}` }, bg);
+        th.blobs.forEach((c, k) => {
+          const b = el("div", { class: "blob", style: `left:${[-380, 420, 60][k]}px;top:${[-300, 980, 520][k]}px;
+            background:radial-gradient(circle, ${c} 0%, transparent 68%);opacity:${th.blob_a[k]}` }, L);
+          const period = [7.3, 9.1, 11.7][k];
+          tl.to(b, { x: [140, -160, 90][k], y: [110, -130, -90][k], scale: [1.18, 1.1, 1.25][k], duration: period,
+            ease: "sine.inOut", yoyo: true, repeat: Math.ceil(D / period) }, 0);
+        });
+        return L;
+      });
+      tl.set(layers[0], { opacity: 1 }, 0);
+
+      // ------------------------------------------------------------------ connectors + travels + bg crossfades
+      const W = el("svg:svg", { width: 2400, height: 8000, style: "position:absolute;left:0;top:0;overflow:visible" }, pan);
+      P.travels.forEach((t, i) => {
+        const a = P.nodes[i], b = P.nodes[i + 1];
+        const x0 = a[0], y0 = a[1] + 560, x1 = b[0], y1 = b[1] - 830;
+        const p = el("svg:path", { d: `M${x0} ${y0} C ${x0} ${y0 + 300}, ${x1} ${y1 - 300}, ${x1} ${y1}`,
+          stroke: "#8D9AAB", "stroke-width": 3, fill: "none", pathLength: 1, "stroke-linecap": "round",
+          style: "opacity:0;stroke-dasharray:1;stroke-dashoffset:1" }, W);
+        tl.set(p, { opacity: 0.7, strokeDashoffset: 1 }, t - 2 * F);
+        tl.to(p, { strokeDashoffset: 0, duration: 12 * F, ease: "power1.inOut" }, t - 2 * F);
+        const dot = el("svg:circle", { cx: x1, cy: y1 + 14, r: 12, fill: "#ED6C25", opacity: 0 }, W);
+        tl.fromTo(dot, { opacity: 0, scale: 0.4, transformOrigin: "50% 50%" },
+          { opacity: 1, scale: 1, duration: 6 * F, ease: "back.out(1.8)" }, t + 10 * F);
+        travel(t, b);
+        tl.to(layers[i + 1], { opacity: 1, duration: 16 * F, ease: "sine.inOut" }, t + 5 * F);
+        tl.set(layers[i], { opacity: 0 }, t + 22 * F);
+      });
+
+      // ------------------------------------------------------------------ 0 hook: your logo is not your brand
+      {
+        const pg = pages[0], th = TH(0), h = P.hook;
+        const lg = logoMark(pg, 430, 560);
+        scalePop(h.logo - 0.08, lg, { from: 0.5, f: 9 });
+        const s = el("svg:svg", { width: 400, height: 400, style: "position:absolute;left:340px;top:470px;overflow:visible" }, pg);
+        const strike = el("svg:path", { d: "M40 360 L360 40", stroke: "#F6F2EA", "stroke-width": 16, "stroke-linecap": "round",
+          pathLength: 1, style: "stroke-dasharray:1;stroke-dashoffset:1;opacity:0" }, s);
+        tl.set(strike, { opacity: 1 }, h.strike);
+        tl.to(strike, { strokeDashoffset: 0, duration: 7 * F, ease: "power3.out" }, h.strike);
+        tl.to(lg, { opacity: 0.35, scale: 0.92, duration: 8 * F, ease: "power2.out" }, h.strike + 0.1);
+        const hl = headline(pg, th, "Your logo", "is not your brand.", { top1: 880, top2: 1010, s1: 130, s2: 130 });
+        charIn(h.l1, hl.sa); charIn(h.l2, hl.sb, 1);
+      }
+
+      // ------------------------------------------------------------------ 1 logo + 3 colours = branded?
+      {
+        const pg = pages[1], th = TH(1), m = P.p1;
+        tagIn(m.tag, tagEl(pg, th, "THE MYTH"));
+        const lg = logoMark(pg, 70, 640, 190);
+        scalePop(m.logo, lg, { from: 0.6 });
+        const plus = el("div", { class: "abs", style: "left:282px;top:660px;font-size:120px;font-weight:700;color:#8D9AAB", html: "+" }, pg);
+        blurIn(m.swatches[0] - 0.1, plus, { f: 5 });
+        ["#0F45DA", "#ED6C25", "#CDE4FF"].forEach((c, i) => {
+          const sw = el("div", { class: "abs", style: `left:${370 + i * 132}px;top:${665 + (i % 2) * 16}px;width:118px;height:150px;
+            border-radius:26px;background:${c};box-shadow:0 18px 40px rgba(23,28,42,.14)` }, pg);
+          scalePop(m.swatches[i], sw, { from: 0.5, rot0: -12, rot: [-4, 3, -2][i] });
+        });
+        const eq = el("div", { class: "abs", style: "left:780px;top:660px;font-size:120px;font-weight:700;color:#8D9AAB", html: "=" }, pg);
+        blurIn(m.eq, eq, { f: 5 });
+        const q = el("div", { class: "abs", style: "left:880px;top:640px;font-family:var(--serif);font-style:italic;font-size:180px;color:#ED6C25", html: "?" }, pg);
+        scalePop(m.eq + 0.1, q, { from: 0.5 });
+        const hl = headline(pg, th, "Branded?", "Not quite.", { top1: 900, top2: 1020, s1: 120, s2: 130 });
+        charIn(m.l1, hl.sa); charIn(m.l2, hl.sb, 2);
+        // gamified progress: brand completion only reaches 15 %
+        const box = el("div", { class: "abs", style: "left:110px;top:1210px;width:860px;height:150px;border-radius:30px;background:#fff;box-shadow:0 20px 50px rgba(23,28,42,.10)" }, pg);
+        el("div", { style: "position:absolute;left:34px;top:26px;font-size:34px;font-weight:600;color:#171C2A", html: "Brand completion" }, box);
+        const lvl = el("div", { style: "position:absolute;right:30px;top:20px;height:48px;padding:0 18px;border-radius:12px;background:#171C2A;color:#F6F2EA;font-family:var(--mono);font-size:24px;font-weight:600;display:flex;align-items:center", html: "LVL 1" }, box);
+        el("div", { style: "position:absolute;left:34px;top:92px;width:792px;height:26px;border-radius:13px;background:#E9E2D4" }, box);
+        const fill = el("div", { style: "position:absolute;left:34px;top:92px;width:792px;height:26px;border-radius:13px;background:#ED6C25;transform-origin:0 50%;transform:scaleX(0)" }, box);
+        const pct = el("div", { style: "position:absolute;right:150px;top:26px;font-family:var(--mono);font-size:34px;font-weight:600;color:#ED6C25" }, box);
+        cardIn(m.bar, box, 40);
+        tl.to(fill, { scaleX: 0.15, duration: 14 * F, ease: "power2.out" }, m.bar + 0.2);
+        [0, 3, 6, 9, 12, 15].forEach((v, i) => tl.set(pct, { textContent: `${v}%` }, m.bar + 0.2 + i * 2.4 * F));
+        scalePop(m.bar + 0.5, lvl, { from: 0.6, f: 6 });
+      }
+
+      // ------------------------------------------------------------------ 2 AI can make a logo in a minute
+      {
+        const pg = pages[2], th = TH(2), m = P.p2;
+        tagIn(m.tag, tagEl(pg, th, "AI · 60 SECONDS"));
+        const bar = el("div", { class: "abs", style: "left:90px;top:340px;width:900px;height:130px;border-radius:65px;background:#fff;box-shadow:0 18px 50px rgba(15,69,218,.15);display:flex;align-items:center;padding:0 40px;font-size:42px;font-weight:600;color:#171C2A" }, pg);
+        const typed = el("span", {}, bar);
+        el("span", { style: "display:inline-block;width:4px;height:48px;background:#0176FD;margin-left:6px" }, bar);
+        cardIn(m.type_start - 0.15, bar, 20);
+        const prompt = "make me a logo for my business";
+        [...prompt].forEach((ch, i) => { const s = el("span", { html: ch === " " ? "&nbsp;" : ch, style: "display:none" }, typed);
+          tl.set(s, { display: "inline" }, m.type_start + i / 34); });
+        const grid = el("div", { class: "abs", style: "left:150px;top:530px;width:780px;height:640px;opacity:1" }, pg);
+        const cols = ["#0F45DA", "#ED6C25", "#171C2A", "#0176FD", "#4A97FE", "#E9E2D4", "#FF4FA3", "#B5E61D", "#6A2BD9"];
+        for (let i = 0; i < 9; i++) {
+          const tile = el("div", { class: "abs", style: `left:${(i % 3) * 270}px;top:${Math.floor(i / 3) * 214}px;width:240px;height:190px;
+            border-radius:30px;background:#fff;box-shadow:0 12px 30px rgba(15,69,218,.12)` }, grid);
+          const sv = el("svg:svg", { width: 240, height: 190, viewBox: "0 0 240 190" }, tile);
+          const shp = i % 3 === 0 ? `<circle cx="120" cy="95" r="52" fill="${cols[i]}"/>` :
+            i % 3 === 1 ? `<rect x="70" y="45" width="100" height="100" rx="26" fill="${cols[i]}" transform="rotate(${i * 9} 120 95)"/>` :
+            `<path d="M120 40 L178 145 H62 Z" fill="${cols[i]}"/>`;
+          sv.innerHTML = shp + `<circle cx="${120 + (i % 2 ? 26 : -26)}" cy="95" r="18" fill="#fff" opacity=".85"/>`;
+          scalePop(m.grid + i * 2 * F, tile, { from: 0.4, f: 7 });
+        }
+        const hl = headline(pg, th, "AI makes one", "in a minute.", { top1: 1220, top2: 1330, s1: 92, s2: 110 });
+        charIn(m.l1, hl.sa); charIn(m.l2, hl.sb, 1);
+        const timer = el("div", { class: "chip", style: "left:380px;top:1110px;background:#171C2A;color:#F6F2EA;font-family:var(--mono)", html: "⏱&nbsp;<span>00:00</span>" }, pg);
+        scalePop(m.grid + 0.1, timer, { from: 0.7, f: 6 });
+        const tv = timer.querySelector("span");
+        for (let k = 1; k <= 12; k++) tl.set(tv, { textContent: `00:${String(k * 5).padStart(2, "0")}` }, m.grid + 0.1 + k * 0.08);
+        tl.to(timer, { backgroundColor: "#ED6C25", duration: 4 * F }, m.timer + 0.25);
+        xpFloat(m.timer + 0.25, pg, 640, 1060, "+9 LOGOS");
+      }
+
+      // ------------------------------------------------------------------ 3 Coca-Cola: the shape tells you
+      {
+        const pg = pages[3], th = TH(3), m = P.p3;
+        tagIn(m.tag, tagEl(pg, th, "RECOGNITION TEST"));
+        const hl = headline(pg, th, "No label.", "No red.", { top1: 336, top2: 452, s1: 112, s2: 128 });
+        charIn(m.l1, hl.sa); charIn(m.l2, hl.sb, 2);
+        const photo = el("div", { class: "abs", style: `left:330px;top:620px;width:420px;height:630px;border-radius:36px;overflow:hidden;
+          background:url(assets/images/bottle_1915_cc0.jpg) center/cover;box-shadow:0 40px 90px rgba(15,17,29,.45)` }, pg);
+        cardIn(m.photo - 0.05, photo, 50);
+        tl.to(photo, { scale: 1.04, duration: 3.5, ease: "sine.inOut" }, m.photo + 0.4);  // slow push while we look
+        const ok = el("div", { class: "chip", style: "left:350px;top:1180px;background:#fff;color:#171C2A",
+          html: '<span style="width:46px;height:46px;border-radius:23px;background:#ED6C25;color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px">✓</span>Recognized' }, pg);
+        scalePop(m.known, ok, { from: 0.5, f: 8 });
+        confetti(m.known + 0.05, pg, 540, 1210, 34, 3);
+        xpFloat(m.known + 0.15, pg, 700, 1110, "+100 XP");
+        blurOut(m.l3 - 0.15, [hl.a, hl.b]);
+        const hl2 = headline(pg, th, "The shape", "tells you.", { top1: 336, top2: 452, s1: 112, s2: 128 });
+        charIn(m.l3, hl2.sa); charIn(m.l4, hl2.sb, 2);
+        tl.to(photo, { x: -190, scale: 0.86, duration: 12 * F, ease: "power2.inOut" }, m.patent - 0.1);
+        tl.to(ok, { x: -190, y: 30, duration: 12 * F, ease: "power2.inOut" }, m.patent - 0.1);
+        const pat = el("div", { class: "abs", style: `left:600px;top:640px;width:380px;height:612px;border-radius:30px;overflow:hidden;
+          background:#fff url(assets/images/bottle_patent_pd.jpg) center/contain no-repeat;box-shadow:0 30px 70px rgba(15,17,29,.35)` }, pg);
+        cardIn(m.patent, pat, 40);
+        const ring = el("svg:svg", { width: 380, height: 612, style: "position:absolute;left:600px;top:640px;overflow:visible" }, pg);
+        const rp = el("svg:ellipse", { cx: 178, cy: 214, rx: 100, ry: 150, fill: "none", stroke: "#ED6C25", "stroke-width": 7,
+          pathLength: 1, style: "stroke-dasharray:1;stroke-dashoffset:1;opacity:0" }, ring);
+        tl.set(rp, { opacity: 1 }, m.patent + 0.3);
+        tl.to(rp, { strokeDashoffset: 0, duration: 12 * F, ease: "power2.out" }, m.patent + 0.3);
+        const cap = el("div", { class: "abs", style: "left:600px;top:1270px;width:380px;text-align:center;font-family:var(--mono);font-size:22px;color:#CDE4FF;letter-spacing:.08em", html: "US PATENT D48,160 · 1915" }, pg);
+        blurIn(m.patent + 0.4, cap, { f: 6 });
+      }
+
+      // ------------------------------------------------------------------ 4 challenge: cover your logo (orange spark)
+      {
+        const pg = pages[4], th = TH(4), m = P.p4;
+        tagIn(m.tag, tagEl(pg, th, "TRY THIS TODAY"));
+        const hl = headline(pg, th, "Cover your logo.", "What still says it's you?", { top1: 336, top2: 452, s1: 100, s2: 92 });
+        charIn(m.l1, hl.sa); charIn(m.l2, hl.sb, 1);
+        const lg = logoMark(pg, 400, 640, 280, "#171C2A");
+        scalePop(m.logo, lg, { from: 0.6 });
+        const note = el("div", { class: "abs", style: `left:370px;top:600px;width:340px;height:340px;background:#F6F2EA;border-radius:10px;
+          box-shadow:0 24px 50px rgba(15,17,29,.30);display:flex;align-items:center;justify-content:center;font-family:var(--serif);
+          font-style:italic;font-size:76px;color:#171C2A`, html: "covered" }, pg);
+        tl.fromTo(note, { opacity: 0, x: 420, y: -260, rotation: 28 },
+          { opacity: 1, x: 0, y: 0, rotation: -5, duration: 9 * F, ease: "power3.out" }, m.cover - 9 * F);
+        const sig = [["Shapes", 120, 1010], ["Voice", 590, 1010], ["Colour use", 120, 1110], ["Photos", 590, 1110]];
+        sig.forEach(([txt, x, y], i) => {
+          const c = el("div", { class: "chip", style: `left:${x}px;top:${y}px;background:#171C2A;color:#F6F2EA`,
+            html: `<span style="color:#FFD23F">★</span>${txt}` }, pg);
+          scalePop(m.chips[i], c, { from: 0.5 });
+          xpFloat(m.chips[i] + 0.05, pg, x + 260, y - 30, "+10 XP");
+        });
+        const badge = el("div", { class: "chip", style: "left:300px;top:1230px;height:96px;border-radius:48px;background:#FFD23F;color:#171C2A;font-size:40px;font-weight:700",
+          html: "🏆&nbsp;+50 XP · Challenge" }, pg);
+        scalePop(m.xp, badge, { from: 0.4, f: 9, ease: "back.out(2)" });
+        confetti(m.xp + 0.05, pg, 540, 1270, 36, 7);
+      }
+
+      // ------------------------------------------------------------------ 5 outro (midnight)
+      {
+        const pg = pages[5], th = TH(5), m = P.p5;
+        const fb = button(pg, "Follow", 330, 236, "#0176FD", "#fff");
+        scalePop(m.follow, fb, { from: 0.8 });
+        tl.to(fb.firstChild, { scale: 0.93, duration: 3 * F, yoyo: true, repeat: 1, ease: "power1.out" }, m.follow + 0.3);
+        const hl = headline(pg, th, "Brand strategy", "in plain English.", { top1: 420, top2: 540, s1: 110, s2: 128 });
+        charIn(m.l1, hl.sa); charIn(m.l2, hl.sb, 1);
+        const card = el("div", { class: "abs", style: "left:110px;top:800px;width:860px;height:240px;border-radius:38px;background:#262C3D;box-shadow:0 30px 80px rgba(0,0,0,.35)" }, pg);
+        el("div", { style: "position:absolute;left:38px;top:40px;width:160px;height:160px;border-radius:50%;background:#ED6C25;color:#0F111D;font-size:70px;font-weight:700;display:flex;align-items:center;justify-content:center", html: "JD" }, card);
+        el("div", { style: "position:absolute;left:236px;top:56px;font-size:62px;font-weight:700;color:#F6F2EA;letter-spacing:-0.02em", html: "Joseph Digba" }, card);
+        el("div", { style: "position:absolute;left:238px;top:136px;font-family:var(--serif);font-style:italic;font-size:58px;color:#ED6C25", html: "KraitiveSon" }, card);
+        cardIn(m.card, card, 40);
+      }
+
+      // ------------------------------------------------------------------ captions: one word per state
+      {
+        const box = document.getElementById("captions");
+        const themeAt = (t) => { let k = 0; P.travels.forEach((tt, i) => { if (t >= tt + 0.3) k = i + 1; }); return TH(k); };
+        P.captions.forEach(([t, w], i) => {
+          const th = themeAt(t), accent = P.accent_captions.includes(w);
+          const c = el("div", { class: "cap" + (accent ? " accent" : ""), style: `color:${accent ? th.accent : th.cap}`, html: w }, box);
+          const next = i + 1 < P.captions.length ? P.captions[i + 1][0] : P.captions_end;
+          tl.fromTo(c, { opacity: 0, filter: "blur(8px)", y: 6 },
+            { opacity: 1, filter: "blur(0px)", y: 0, duration: Math.min(4 * F, (next - t) * 0.8), ease: "sine.out" }, t);
+          tl.set(c, { opacity: 0 }, next);
+        });
+      }
+
+      tl.set({}, {}, D);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

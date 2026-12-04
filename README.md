@@ -13,6 +13,7 @@ An organized local operating system for Claude-assisted brand, creative, busines
 | `03-projects/` | Project-specific work | Client work, owned brands, ventures, media properties, briefs, drafts, deliverables, and project instructions. Create a named project folder before substantial new work. |
 | `04-research/` | Research that may age | Search playbooks, market research, source notes, and dated findings. Include source and date in new files. |
 | `05-before-you-build/` | Website build playbook | Web standards, story and copy guides, design and conversion rules, blog strategy, site inspo links, and UI screenshots in `06-visual-references/`. Read before any website build. |
+| `Brand strategy resources/` | Outside learning material | Courses, books, YouTube transcripts and articles Joseph is learning from. See its README for where each type goes. |
 | `90-archive/` | Preserve, do not operationalize by default | Historical imports, source PDFs, installers, and recovered system metadata. Do not treat archive content as current without checking. |
 
 ## Where new work belongs

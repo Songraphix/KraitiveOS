@@ -1,0 +1,85 @@
+{
+ "ok": true,
+ "video": "../../Rohit_Gupta_Video_Editor_-_Your_next_video_edited_by_me_AI._DM_EDIT____videoeditor_shorts_uJ7yve.mp4",
+ "fps": 30,
+ "windows": [
+  {
+   "start": 0,
+   "end": 1.4,
+   "what": [ "appear r1c1,r1c2", "change r0c0,r0c1,r0c2,r0c3,r1c0,r1c3,r2c0,r2c1,r2c2", "appear r0c3", "change r0c2", "change r2c0,r2c1", "appear r2c2" ],
+   "frames": 15,
+   "thinned": "onsets kept, about every 3th frame between",
+   "strip": "/Users/editor/Movies/CLAUDE-EDITS/_setup/hf-trial/fr_events/window-01-0s.jpg"
+  },
+  {
+   "start": 1.2,
+   "end": 1.534,
+   "what": [ "change r2c1,r2c2" ],
+   "frames": 11,
+   "strip": "/Users/editor/Movies/CLAUDE-EDITS/_setup/hf-trial/fr_events/window-02-1.2s.jpg"
+  },
+  {
+   "start": 3.033,
+   "end": 6.267,
+   "what": [ "change r0c0,r0c1,r0c2,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c1,r3c2", "appear r1c3" ],
+   "frames": 11,
+   "thinned": "onsets kept, about every 10th frame between",
+   "strip": "/Users/editor/Movies/CLAUDE-EDITS/_setup/hf-trial/fr_events/window-03-3.033s.jpg"
+  },
+  {
+   "start": 4.3,
+   "end": 4.7,
+   "what": [ "appear r2c2" ],
+   "frames": 10,
+   "thinned": "onsets kept, about every 2th frame between",
+   "strip": "/Users/editor/Movies/CLAUDE-EDITS/_setup/hf-trial/fr_events/window-04-4.3s.jpg"
+  },
+  {
+   "start": 5.866,
+   "end": 6.733,
+   "what": [ "disappear r1c2,r2c1", "change r1c0,r1c2,r1c3" ],
+   "frames": 12,
+   "thinned": "onsets kept, about every 3th frame between",
+   "strip": "/Users/editor/Movies/CLAUDE-EDITS/_setup/hf-trial/fr_events/window-05-5.866s.jpg"
+  },
+  {
+   "start": 7.433,
+   "end": 8,
+   "what": [ "appear r1c2,r1c3,r2c2,r2c3", "change r1c0" ],
+   "frames": 11,
+   "thinned": "onsets kept, about every 2th frame between",
+   "strip": "/Users/editor/Movies/CLAUDE-EDITS/_setup/hf-trial/fr_events/window-06-7.433s.jpg"
+  },
+  {
+   "start": 8.433,
+   "end": 8.8,
+   "what": [ "change r2c0,r2c2,r2c3" ],
+   "frames": 12,
+   "strip": "/Users/editor/Movies/CLAUDE-EDITS/_setup/hf-trial/fr_events/window-07-8.433s.jpg"
+  },
+  {
+   "start": 10.633,
+   "end": 11.034,
+   "what": [ "change r0c2,r1c0,r1c3", "cut" ],
+   "frames": 10,
+   "thinned": "onsets kept, about every 2th frame between",
+   "strip": "/Users/editor/Movies/CLAUDE-EDITS/_setup/hf-trial/fr_events/window-08-10.633s.jpg"
+  },
+  {
+   "start": 11.366,
+   "end": 12.366,
+   "what": [ "cut", "change r1c3", "change r1c1,r1c2", "change r1c2", "change r2c0,r2c3" ],
+   "frames": 18,
+   "thinned": "onsets kept, about every 2th frame between",
+   "strip": "/Users/editor/Movies/CLAUDE-EDITS/_setup/hf-trial/fr_events/window-09-11.366s.jpg"
+  },
+  {
+   "start": 12.633,
+   "end": 12.767,
+   "what": [ "change r2c1" ],
+   "frames": 5,
+   "strip": null
+  }
+ ],
+ "_meta": { "version": "0.9.79", "latestVersion": "0.9.79", "updateAvailable": false, "checkedAt": "2026-11-22T01:36:39.454Z" }
+}

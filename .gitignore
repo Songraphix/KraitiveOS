@@ -1,1 +1,10 @@
 .DS_Store
+
+# CLAUDE-EDITS: heavy media and caches stay on this Mac only
+CLAUDE-EDITS/.venv/
+CLAUDE-EDITS/_analysis/
+CLAUDE-EDITS/**/*.mp4
+CLAUDE-EDITS/**/*.mov
+CLAUDE-EDITS/**/*.wav
+CLAUDE-EDITS/**/*.mp3
+CLAUDE-EDITS/**/*.m4a

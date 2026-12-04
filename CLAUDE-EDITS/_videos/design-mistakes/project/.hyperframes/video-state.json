@@ -1,0 +1,350 @@
+{
+  "version": 1,
+  "historyId": "5736c598-50c0-487b-97ff-24711d9e3631",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "assets/fonts/AlanSans-500.woff2": {
+      "hash": "e928f269f2eaf13dde2014f7465e6ce4c141958f77b0b19bd691aa8b8b152b34",
+      "content": "/Users/editor/.cache/hyperframes/history/5736c598-50c0-487b-97ff-24711d9e3631/blobs/e9/e928f269f2eaf13dde2014f7465e6ce4c141958f77b0b19bd691aa8b8b152b34"
+    },
+    "assets/fonts/AlanSans-600.woff2": {
+      "hash": "e928f269f2eaf13dde2014f7465e6ce4c141958f77b0b19bd691aa8b8b152b34",
+      "content": "/Users/editor/.cache/hyperframes/history/5736c598-50c0-487b-97ff-24711d9e3631/blobs/e9/e928f269f2eaf13dde2014f7465e6ce4c141958f77b0b19bd691aa8b8b152b34"
+    },
+    "assets/fonts/AlanSans-700.woff2": {
+      "hash": "e928f269f2eaf13dde2014f7465e6ce4c141958f77b0b19bd691aa8b8b152b34",
+      "content": "/Users/editor/.cache/hyperframes/history/5736c598-50c0-487b-97ff-24711d9e3631/blobs/e9/e928f269f2eaf13dde2014f7465e6ce4c141958f77b0b19bd691aa8b8b152b34"
+    },
+    "assets/fonts/InstrumentSerif-400.woff2": {
+      "hash": "60c06664b5a95c7de6cc3e00d1f9034d78bd1e40b564016b241674449a067d4d",
+      "content": "/Users/editor/.cache/hyperframes/history/5736c598-50c0-487b-97ff-24711d9e3631/blobs/60/60c06664b5a95c7de6cc3e00d1f9034d78bd1e40b564016b241674449a067d4d"
+    },
+    "assets/fonts/InstrumentSerif-400i.woff2": {
+      "hash": "6ee678c33f388dd7ba59700ebea635deb98821baafd817b09891f7927177f702",
+      "content": "/Users/editor/.cache/hyperframes/history/5736c598-50c0-487b-97ff-24711d9e3631/blobs/6e/6ee678c33f388dd7ba59700ebea635deb98821baafd817b09891f7927177f702"
+    },
+    "assets/fonts/JetBrainsMono-500.woff2": {
+      "hash": "2c32b9b3ee358c119e210f6f5195f9bd34894d78a785ff2e95d60e718e400af4",
+      "content": "/Users/editor/.cache/hyperframes/history/5736c598-50c0-487b-97ff-24711d9e3631/blobs/2c/2c32b9b3ee358c119e210f6f5195f9bd34894d78a785ff2e95d60e718e400af4"
+    },
+    "assets/fonts/JetBrainsMono-600.woff2": {
+      "hash": "2c32b9b3ee358c119e210f6f5195f9bd34894d78a785ff2e95d60e718e400af4",
+      "content": "/Users/editor/.cache/hyperframes/history/5736c598-50c0-487b-97ff-24711d9e3631/blobs/2c/2c32b9b3ee358c119e210f6f5195f9bd34894d78a785ff2e95d60e718e400af4"
+    },
+    "assets/fonts/fonts.css": {
+      "hash": "6f8799ce40753bda47b33a1336945401678c232c4375dc366d50a186712b24f1",
+      "content": "/Users/editor/.cache/hyperframes/history/5736c598-50c0-487b-97ff-24711d9e3631/blobs/6f/6f8799ce40753bda47b33a1336945401678c232c4375dc366d50a186712b24f1"
+    },
+    "assets/fonts/google.css": {
+      "hash": "036ee3f5accf5d0daadb967f5f932d01cd0d8d770ae3a747a8e6cab2ae19dbe0",
+      "content": "/Users/editor/.cache/hyperframes/history/5736c598-50c0-487b-97ff-24711d9e3631/blobs/03/036ee3f5accf5d0daadb967f5f932d01cd0d8d770ae3a747a8e6cab2ae19dbe0"
+    },
+    "hyperframes.json": {
+      "hash": "53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50",
+      "content": "/Users/editor/.cache/hyperframes/history/5736c598-50c0-487b-97ff-24711d9e3631/blobs/53/53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
+    },
+    "index.html": {
+      "hash": "e61877f865d27da36f64b83ca3157602c194994dc21009f2e88e319249258323",
+      "content": "/Users/editor/.cache/hyperframes/history/5736c598-50c0-487b-97ff-24711d9e3631/blobs/e6/e61877f865d27da36f64b83ca3157602c194994dc21009f2e88e319249258323"
+    },
+    "meta.json": {
+      "hash": "d3427f26c464dc5ddcfd744655cf6258a61814fe01e2aacf63fa38fb8ae889a4",
+      "content": "/Users/editor/.cache/hyperframes/history/5736c598-50c0-487b-97ff-24711d9e3631/blobs/d3/d3427f26c464dc5ddcfd744655cf6258a61814fe01e2aacf63fa38fb8ae889a4"
+    },
+    "plan.json": {
+      "hash": "e112f8cc9c38c22d0d9c2e6b08bc57c345e5e95f80400ca25401915702409c6b",
+      "content": "/Users/editor/.cache/hyperframes/history/5736c598-50c0-487b-97ff-24711d9e3631/blobs/e1/e112f8cc9c38c22d0d9c2e6b08bc57c345e5e95f80400ca25401915702409c6b"
+    },
+    "assets/mix.wav": {
+      "hash": "a96170ffbb57eca4eced04798b2ec05068a4589ebe495d91d3e2b82a28b037e5",
+      "content": "/Users/editor/.cache/hyperframes/history/5736c598-50c0-487b-97ff-24711d9e3631/blobs/a9/a96170ffbb57eca4eced04798b2ec05068a4589ebe495d91d3e2b82a28b037e5"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": {
+      "revision": null,
+      "id": "9246955a-c472-48e3-b447-babcf92a9b23-12"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "9246955a-c472-48e3-b447-babcf92a9b23-0",
+        "image": "/Users/editor/Movies/CLAUDE-EDITS/_videos/design-mistakes/project/.hyperframes/artifacts/snapshots/53ec9064-bad8-4df8-9218-1d32b3ef6753/frame-00-at-1.6s.png",
+        "time": 1.6,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1795402033440,
+        "contentHash": "8d11d1a830e1c010abfa03ba8470623c4b2c5f544ef2d7fbed2acd46ac9cdbfc",
+        "revision": null,
+        "inputFingerprint": "0a42bb7fad3ecd1a9a84ff598db3954c7aa3e8240ad4710f16303087a6bef077",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "9246955a-c472-48e3-b447-babcf92a9b23-1",
+        "image": "/Users/editor/Movies/CLAUDE-EDITS/_videos/design-mistakes/project/.hyperframes/artifacts/snapshots/53ec9064-bad8-4df8-9218-1d32b3ef6753/frame-01-at-5.8s.png",
+        "time": 5.8,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1795402033440,
+        "contentHash": "0e8e6f43ec81bddc24a1145e6ebdcb888d89819c39480746420d9b61bfceaf94",
+        "revision": null,
+        "inputFingerprint": "0a42bb7fad3ecd1a9a84ff598db3954c7aa3e8240ad4710f16303087a6bef077",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "9246955a-c472-48e3-b447-babcf92a9b23-2",
+        "image": "/Users/editor/Movies/CLAUDE-EDITS/_videos/design-mistakes/project/.hyperframes/artifacts/snapshots/53ec9064-bad8-4df8-9218-1d32b3ef6753/frame-02-at-11s.png",
+        "time": 11,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1795402033440,
+        "contentHash": "5aa88e1e4825da7e518288a3b68200b63703438b153cd0d83c0ca38af14a9f5d",
+        "revision": null,
+        "inputFingerprint": "0a42bb7fad3ecd1a9a84ff598db3954c7aa3e8240ad4710f16303087a6bef077",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "9246955a-c472-48e3-b447-babcf92a9b23-3",
+        "image": "/Users/editor/Movies/CLAUDE-EDITS/_videos/design-mistakes/project/.hyperframes/artifacts/snapshots/53ec9064-bad8-4df8-9218-1d32b3ef6753/frame-03-at-15.8s.png",
+        "time": 15.8,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1795402033440,
+        "contentHash": "1abe8d867c19697fdf595760afa8cda1a1a184b154a2ec70ff2d04514b8096b1",
+        "revision": null,
+        "inputFingerprint": "0a42bb7fad3ecd1a9a84ff598db3954c7aa3e8240ad4710f16303087a6bef077",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "9246955a-c472-48e3-b447-babcf92a9b23-4",
+        "image": "/Users/editor/Movies/CLAUDE-EDITS/_videos/design-mistakes/project/.hyperframes/artifacts/snapshots/53ec9064-bad8-4df8-9218-1d32b3ef6753/frame-04-at-20.5s.png",
+        "time": 20.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1795402033440,
+        "contentHash": "d5d2579a1d3e4243d25db9d1e39529899d01ca1833ce7270c2a30517ca26ec5b",
+        "revision": null,
+        "inputFingerprint": "0a42bb7fad3ecd1a9a84ff598db3954c7aa3e8240ad4710f16303087a6bef077",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "9246955a-c472-48e3-b447-babcf92a9b23-5",
+        "image": "/Users/editor/Movies/CLAUDE-EDITS/_videos/design-mistakes/project/.hyperframes/artifacts/snapshots/53ec9064-bad8-4df8-9218-1d32b3ef6753/frame-05-at-23s.png",
+        "time": 23,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1795402033440,
+        "contentHash": "1a31b409be018fcc9ab19850756cdc73e2832ab79bf5a7dfbedff8a6c09856a2",
+        "revision": null,
+        "inputFingerprint": "0a42bb7fad3ecd1a9a84ff598db3954c7aa3e8240ad4710f16303087a6bef077",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "9246955a-c472-48e3-b447-babcf92a9b23-6",
+        "image": "/Users/editor/Movies/CLAUDE-EDITS/_videos/design-mistakes/project/.hyperframes/artifacts/snapshots/53ec9064-bad8-4df8-9218-1d32b3ef6753/frame-06-at-28s.png",
+        "time": 28,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1795402033440,
+        "contentHash": "460d3ef66b58b106164f8be86d8e0b4fc389792115a2b1b79ee0fd254b69506c",
+        "revision": null,
+        "inputFingerprint": "0a42bb7fad3ecd1a9a84ff598db3954c7aa3e8240ad4710f16303087a6bef077",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "9246955a-c472-48e3-b447-babcf92a9b23-7",
+        "image": "/Users/editor/Movies/CLAUDE-EDITS/_videos/design-mistakes/project/.hyperframes/artifacts/snapshots/53ec9064-bad8-4df8-9218-1d32b3ef6753/frame-07-at-32s.png",
+        "time": 32,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1795402033440,
+        "contentHash": "140c20ea08864ede6edef296990eb20b9492e12a223f25dbb03f9ad17bdede35",
+        "revision": null,
+        "inputFingerprint": "0a42bb7fad3ecd1a9a84ff598db3954c7aa3e8240ad4710f16303087a6bef077",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "9246955a-c472-48e3-b447-babcf92a9b23-8",
+        "image": "/Users/editor/Movies/CLAUDE-EDITS/_videos/design-mistakes/project/.hyperframes/artifacts/snapshots/53ec9064-bad8-4df8-9218-1d32b3ef6753/frame-08-at-36s.png",
+        "time": 36,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1795402033440,
+        "contentHash": "0a53a6cae84a903e1a6693471b96b889dd330dd4fe4506f9ed887574aaca252d",
+        "revision": null,
+        "inputFingerprint": "0a42bb7fad3ecd1a9a84ff598db3954c7aa3e8240ad4710f16303087a6bef077",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "9246955a-c472-48e3-b447-babcf92a9b23-9",
+        "image": "/Users/editor/Movies/CLAUDE-EDITS/_videos/design-mistakes/project/.hyperframes/artifacts/snapshots/53ec9064-bad8-4df8-9218-1d32b3ef6753/frame-09-at-39.9s.png",
+        "time": 39.9,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1795402033440,
+        "contentHash": "dd56c240dcf34cb2fc29089f832bbd21f408fb8a012594b7a163ad29ba5bdc6c",
+        "revision": null,
+        "inputFingerprint": "0a42bb7fad3ecd1a9a84ff598db3954c7aa3e8240ad4710f16303087a6bef077",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "9246955a-c472-48e3-b447-babcf92a9b23-10",
+        "image": "/Users/editor/Movies/CLAUDE-EDITS/_videos/design-mistakes/project/.hyperframes/artifacts/snapshots/53ec9064-bad8-4df8-9218-1d32b3ef6753/frame-10-at-44.3s.png",
+        "time": 44.3,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1795402033440,
+        "contentHash": "55aee015a4f29c4c53fb37a80b2e2bdb30e2bbb9779baf6ad694cb202cf8482b",
+        "revision": null,
+        "inputFingerprint": "0a42bb7fad3ecd1a9a84ff598db3954c7aa3e8240ad4710f16303087a6bef077",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "9246955a-c472-48e3-b447-babcf92a9b23-11",
+        "image": "/Users/editor/Movies/CLAUDE-EDITS/_videos/design-mistakes/project/.hyperframes/artifacts/snapshots/53ec9064-bad8-4df8-9218-1d32b3ef6753/frame-11-at-48.9s.png",
+        "time": 48.9,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1795402033440,
+        "contentHash": "df9eac0fbe6c30084ee744c88727f14e42f0cc78c7d0537d100fe45acbba6b3f",
+        "revision": null,
+        "inputFingerprint": "0a42bb7fad3ecd1a9a84ff598db3954c7aa3e8240ad4710f16303087a6bef077",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "9246955a-c472-48e3-b447-babcf92a9b23-12",
+        "image": "/Users/editor/Movies/CLAUDE-EDITS/_videos/design-mistakes/project/.hyperframes/artifacts/snapshots/53ec9064-bad8-4df8-9218-1d32b3ef6753/frame-12-at-50.81s.png",
+        "time": 50.81,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1795402033440,
+        "contentHash": "61f10c60f2528f425cab8a241c191a983bcbed641a7e318f6edba4882b636250",
+        "revision": null,
+        "inputFingerprint": "0a42bb7fad3ecd1a9a84ff598db3954c7aa3e8240ad4710f16303087a6bef077",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "renders": {
+    "latest": {
+      "id": "9657f127-f757-4462-a3f8-f65cd876de9d",
+      "completedAt": 1795402072746,
+      "output": "/Users/editor/Movies/CLAUDE-EDITS/_videos/design-mistakes/project/renders/design-mistakes_v1.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
+}

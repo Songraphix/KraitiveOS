@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "historyId": "30cec21d-f16e-4f95-be2e-1c7c726ac7a8",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "729e31835a21c7b42ee006e2aacc63016abc05d26883f871ad3bf206943f2cfb",
+      "content": "/Users/editor/.cache/hyperframes/history/30cec21d-f16e-4f95-be2e-1c7c726ac7a8/blobs/72/729e31835a21c7b42ee006e2aacc63016abc05d26883f871ad3bf206943f2cfb"
+    },
+    "CLAUDE.md": {
+      "hash": "729e31835a21c7b42ee006e2aacc63016abc05d26883f871ad3bf206943f2cfb",
+      "content": "/Users/editor/.cache/hyperframes/history/30cec21d-f16e-4f95-be2e-1c7c726ac7a8/blobs/72/729e31835a21c7b42ee006e2aacc63016abc05d26883f871ad3bf206943f2cfb"
+    },
+    "hyperframes.json": {
+      "hash": "53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50",
+      "content": "/Users/editor/.cache/hyperframes/history/30cec21d-f16e-4f95-be2e-1c7c726ac7a8/blobs/53/53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
+    },
+    "index.html": {
+      "hash": "1658f34684f1073fdb2c70bb0376bc580b20da58baacb22e79b6d5ad77a92fb9",
+      "content": "/Users/editor/.cache/hyperframes/history/30cec21d-f16e-4f95-be2e-1c7c726ac7a8/blobs/16/1658f34684f1073fdb2c70bb0376bc580b20da58baacb22e79b6d5ad77a92fb9"
+    },
+    "meta.json": {
+      "hash": "d3427f26c464dc5ddcfd744655cf6258a61814fe01e2aacf63fa38fb8ae889a4",
+      "content": "/Users/editor/.cache/hyperframes/history/30cec21d-f16e-4f95-be2e-1c7c726ac7a8/blobs/d3/d3427f26c464dc5ddcfd744655cf6258a61814fe01e2aacf63fa38fb8ae889a4"
+    },
+    "package.json": {
+      "hash": "30f163269f30aa5271d5eeb8058ad46b6617ae2f09db23f5129f687487337071",
+      "content": "/Users/editor/.cache/hyperframes/history/30cec21d-f16e-4f95-be2e-1c7c726ac7a8/blobs/30/30f163269f30aa5271d5eeb8058ad46b6617ae2f09db23f5129f687487337071"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "e990d217-616f-409e-add5-2cd560950acd",
+      "completedAt": 1795311517808,
+      "output": "/Users/editor/Movies/CLAUDE-EDITS/_setup/hf-smoke-test/renders/smoke.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
+}
