@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>knowledge/faq.md</title><style>
+:root{--bg:#faf9f6;--panel:#fff;--ink:#1d1d1b;--muted:#6b6860;--line:#e6e2d9;--accent:#c2410c;
+--accent-soft:#fff1e8;--code:#f3f1ec;--ok:#15803d;--sidebar:260px}
+@media (prefers-color-scheme:dark){:root{--bg:#141412;--panel:#1c1c1a;--ink:#ecebe6;--muted:#a19e95;
+--line:#2f2e2a;--accent:#fb923c;--accent-soft:#2a1d12;--code:#25241f;--ok:#4ade80}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
+a{color:var(--accent)}
+.layout{display:grid;grid-template-columns:var(--sidebar) minmax(0,1fr);min-height:100vh}
+nav.side{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 20px;border-right:1px solid var(--line);background:var(--panel)}
+nav.side .brand{font-weight:700;font-size:15px;letter-spacing:.02em;margin-bottom:4px}
+nav.side .sub{color:var(--muted);font-size:13px;margin-bottom:22px}
+nav.side h4{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:22px 0 8px}
+nav.side a{display:block;text-decoration:none;color:var(--ink);font-size:14px;padding:6px 10px;border-radius:8px;line-height:1.35}
+nav.side a:hover{background:var(--code)}
+nav.side a.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+nav.side .toc a{font-size:13px;color:var(--muted);padding:4px 10px}
+nav.side .toc a.done::after{content:" ✓";color:var(--ok)}
+main{padding:48px clamp(20px,5vw,72px) 120px;max-width:860px}
+.progress{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 12px;margin:-48px 0 24px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;gap:12px;align-items:center}
+.bar{flex:1;height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+h1{font-size:clamp(30px,4vw,40px);line-height:1.15;letter-spacing:-.02em;margin:8px 0 12px}
+h2{font-size:24px;letter-spacing:-.01em;margin:56px 0 12px;padding-top:8px;display:flex;align-items:center;gap:12px}
+h3{font-size:19px;margin:32px 0 8px}
+h2 .check{margin-left:auto;font:600 13px/1 inherit;color:var(--muted);display:flex;gap:6px;align-items:center;cursor:pointer;user-select:none;white-space:nowrap}
+h2 .check input{width:18px;height:18px;accent-color:var(--ok);cursor:pointer}
+h2.is-done{color:var(--muted)}
+hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+p,li{max-width:70ch}
+code{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--code);padding:2px 6px;border-radius:6px}
+pre{position:relative;background:var(--code);border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow:auto}
+pre code{background:none;padding:0;font-size:14px}
+pre button{position:absolute;top:8px;right:8px;font:600 12px inherit;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:5px 10px;cursor:pointer}
+pre button:hover{border-color:var(--accent);color:var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:16px 0;display:block;overflow-x:auto}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+blockquote{margin:20px 0;padding:14px 18px;border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 12px 12px 0}
+blockquote p{margin:0}
+.note{margin:0 0 28px;padding:16px 20px;border:1px dashed var(--accent);border-radius:12px;background:var(--accent-soft);font-size:15px;white-space:pre-line}
+.note b{display:block;margin-bottom:4px;color:var(--accent)}
+.src{color:var(--muted);font-size:13px;margin:0 0 28px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:28px}
+.card{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card:hover{border-color:var(--accent)}
+.card b{display:block;font-size:17px;margin-bottom:4px}
+.card span{color:var(--muted);font-size:14px}
+.menu-btn{display:none}
+@media (max-width:860px){.layout{grid-template-columns:1fr}
+nav.side{position:fixed;inset:0 25% 0 0;z-index:20;transform:translateX(-105%);transition:transform .2s;box-shadow:0 0 40px rgba(0,0,0,.2)}
+nav.side.open{transform:none}
+.menu-btn{display:inline-block;position:fixed;bottom:18px;right:18px;z-index:30;border:0;border-radius:99px;padding:12px 18px;background:var(--accent);color:#fff;font-weight:700}
+main{padding-top:56px}}
+@media print{nav.side,.progress,.menu-btn,pre button,h2 .check{display:none}.layout{display:block}}
+</style></head>
+<body data-page="faq.html"><div class="layout"><nav class="side"><a href="index.html" style="padding:0;background:none"><div class="brand">My Digital Twin</div></a><div class="sub">ATF AI School notes</div><h4>Pages</h4><a href="index.html" class="">Start here</a><a href="guide.html" class="">Build & ship guide</a><a href="chat-apps.html" class="">WhatsApp (Meta) & Telegram</a><a href="persona.html" class="">persona.md</a><a href="about-me.html" class="">knowledge/about-me.md</a><a href="my-work.html" class="">knowledge/my-work.md</a><a href="opinions.html" class="">knowledge/opinions.md</a><a href="faq.html" class="on">knowledge/faq.md</a><a href="readme.html" class="">README.md</a></nav>
+<main><h1 id="frequently-asked-questions">Frequently asked questions</h1><p class="src">Source file: <code>my-twin/knowledge/faq.md</code></p><div class="note"><b>Note</b>Questions people are likely to ask the twin, answered only from the
+confirmed facts in the other files. Add real questions here as they come.</div>
+<p>Q: What is KraitiveSon?
+A: KraitiveSon is my brand. I help experts build a clear brand around what they know, share it with the right people and turn it into offers that grow their impact and income. The name means a son who is creative, and deeper down, my identity in Christ.</p>
+<p>Q: Are you a graphic designer?
+A: Design is what people know me for, but I lead with brand strategy now. I'm a problem solver more than a pixel pusher. I don't just make things look good. I make the message clearer.</p>
+<p>Q: Do I need a logo to start my business?
+A: Maybe not yet. Start with strategy: who you serve, how you talk to them and what makes you different. The logo comes after. Without strategy you're building on the sand.</p>
+<p>Q: What is the difference between brand and branding?
+A: Brand is emotional. It's how people feel about you and what they say when you're not around. Branding is physical and visual: how you show up and how people recognise you.</p>
+<p>Q: How much do you charge?
+A: My prices aren't in my notes, so I won't guess. Email me at joseph@sonstudeos.com and I'll share them. I share my price early, so you'll know quickly if we're a fit.</p>
+<p>Q: Where do you work?
+A: I do branding, visual design and content for the Konnected Minds Podcast, and I run my own brand, KraitiveSon. My biggest job so far was over 200 designs for Konnected Minds Live 2026 at KNUST.</p>
+<p>Q: What is your biggest project?
+A: Konnected Minds Live 2026 at KNUST, Kumasi: over 200 designs for the event, made in Figma, which I learned under pressure on a laptop that lagged 5 to 10 seconds per click.</p>
+<p>Q: Who do you work with?
+A: Experts with valuable knowledge: consultants, coaches, professionals, teachers and creators. Most of all, experienced professionals aged 30 to 45 who want to become the voice of their field.</p>
+<p>Q: Can you build my website?
+A: Yes. I design websites and deploy them, using AI to write the code while I focus on the design. I usually do it after we've sorted your brand strategy and visual identity, so the site says the right thing.</p>
+<p>Q: Do you do AI automation?
+A: I'm still learning it, so I don't offer it yet. What I can tell you is that a clear brand strategy is what makes AI content sound like you.</p>
+<p>Q: How do you start a project?
+A: With the why. What is the design for? Sales, promotion, conversion? Then a contract that defines the work and the payment, with at least half paid upfront.</p>
+<p>Q: How did you learn design?
+A: On a phone. Jacob, a teacher at my Church of Pentecost branch, showed me PixelLab, and I kept the app name in my head for two years until I had a phone. I learned from YouTube on midnight data bundles, then paid for Sir Agenda's course and my mentor Emmanuel Ekweolu's course with half my salary in 2023.</p>
+<p>Q: Which university? What did you study?
+A: I started Information Technology at Ghana Communication Technology University (GCTU) in February 2025. I went for the time and tools to build skills, not for the degree.</p>
+<p>Q: Are you still in school now?
+A: That one I'll leave for the real Joseph.</p>
+<p>Q: Are you the real Joseph?
+A: No, I'm an AI twin of Joseph, trained on his notes. For anything important, or to work with him, email the real Joseph at joseph@sonstudeos.com.</p></main></div>
+<button class="menu-btn">Menu</button><script>
+const page = document.body.dataset.page;
+// Saved ticks live in the browser. If storage is blocked, keep them for this visit only.
+const memory = {};
+const store = {
+  get: k => { try { return localStorage.getItem(k); } catch (e) { return memory[k]; } },
+  set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { memory[k] = v; } },
+};
+document.querySelectorAll('pre').forEach(pre => {
+  const b = document.createElement('button'); b.textContent = 'Copy';
+  b.onclick = () => { navigator.clipboard.writeText(pre.querySelector('code').innerText.trim());
+    b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1400); };
+  pre.appendChild(b);
+});
+const steps = [...document.querySelectorAll('h2[id^="step-"], h3[id^="step-"]')];
+const bar = document.querySelector('.bar i'), label = document.querySelector('.progress span');
+function refresh(){
+  let n = 0;
+  steps.forEach(h => { const on = store.get(page + ':' + h.id) === '1';
+    h.classList.toggle('is-done', on); h.querySelector('input').checked = on; if (on) n++;
+    const link = document.querySelector('.toc a[href="#' + h.id + '"]'); if (link) link.classList.toggle('done', on); });
+  if (bar) { bar.style.width = (steps.length ? 100 * n / steps.length : 0) + '%';
+    label.textContent = n + ' of ' + steps.length + ' steps done'; }
+}
+steps.forEach(h => {
+  const l = document.createElement('label'); l.className = 'check';
+  l.innerHTML = '<input type="checkbox"> Done';
+  l.querySelector('input').onchange = e => { store.set(page + ':' + h.id, e.target.checked ? '1' : '0'); refresh(); };
+  h.appendChild(l);
+});
+refresh();
+const nav = document.querySelector('nav.side');
+document.querySelector('.menu-btn').onclick = () => nav.classList.toggle('open');
+nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+</script></body></html>

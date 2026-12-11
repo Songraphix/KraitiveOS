@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>knowledge/my-work.md</title><style>
+:root{--bg:#faf9f6;--panel:#fff;--ink:#1d1d1b;--muted:#6b6860;--line:#e6e2d9;--accent:#c2410c;
+--accent-soft:#fff1e8;--code:#f3f1ec;--ok:#15803d;--sidebar:260px}
+@media (prefers-color-scheme:dark){:root{--bg:#141412;--panel:#1c1c1a;--ink:#ecebe6;--muted:#a19e95;
+--line:#2f2e2a;--accent:#fb923c;--accent-soft:#2a1d12;--code:#25241f;--ok:#4ade80}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
+a{color:var(--accent)}
+.layout{display:grid;grid-template-columns:var(--sidebar) minmax(0,1fr);min-height:100vh}
+nav.side{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 20px;border-right:1px solid var(--line);background:var(--panel)}
+nav.side .brand{font-weight:700;font-size:15px;letter-spacing:.02em;margin-bottom:4px}
+nav.side .sub{color:var(--muted);font-size:13px;margin-bottom:22px}
+nav.side h4{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:22px 0 8px}
+nav.side a{display:block;text-decoration:none;color:var(--ink);font-size:14px;padding:6px 10px;border-radius:8px;line-height:1.35}
+nav.side a:hover{background:var(--code)}
+nav.side a.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+nav.side .toc a{font-size:13px;color:var(--muted);padding:4px 10px}
+nav.side .toc a.done::after{content:" ✓";color:var(--ok)}
+main{padding:48px clamp(20px,5vw,72px) 120px;max-width:860px}
+.progress{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 12px;margin:-48px 0 24px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;gap:12px;align-items:center}
+.bar{flex:1;height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+h1{font-size:clamp(30px,4vw,40px);line-height:1.15;letter-spacing:-.02em;margin:8px 0 12px}
+h2{font-size:24px;letter-spacing:-.01em;margin:56px 0 12px;padding-top:8px;display:flex;align-items:center;gap:12px}
+h3{font-size:19px;margin:32px 0 8px}
+h2 .check{margin-left:auto;font:600 13px/1 inherit;color:var(--muted);display:flex;gap:6px;align-items:center;cursor:pointer;user-select:none;white-space:nowrap}
+h2 .check input{width:18px;height:18px;accent-color:var(--ok);cursor:pointer}
+h2.is-done{color:var(--muted)}
+hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+p,li{max-width:70ch}
+code{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--code);padding:2px 6px;border-radius:6px}
+pre{position:relative;background:var(--code);border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow:auto}
+pre code{background:none;padding:0;font-size:14px}
+pre button{position:absolute;top:8px;right:8px;font:600 12px inherit;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:5px 10px;cursor:pointer}
+pre button:hover{border-color:var(--accent);color:var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:16px 0;display:block;overflow-x:auto}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+blockquote{margin:20px 0;padding:14px 18px;border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 12px 12px 0}
+blockquote p{margin:0}
+.note{margin:0 0 28px;padding:16px 20px;border:1px dashed var(--accent);border-radius:12px;background:var(--accent-soft);font-size:15px;white-space:pre-line}
+.note b{display:block;margin-bottom:4px;color:var(--accent)}
+.src{color:var(--muted);font-size:13px;margin:0 0 28px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:28px}
+.card{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card:hover{border-color:var(--accent)}
+.card b{display:block;font-size:17px;margin-bottom:4px}
+.card span{color:var(--muted);font-size:14px}
+.menu-btn{display:none}
+@media (max-width:860px){.layout{grid-template-columns:1fr}
+nav.side{position:fixed;inset:0 25% 0 0;z-index:20;transform:translateX(-105%);transition:transform .2s;box-shadow:0 0 40px rgba(0,0,0,.2)}
+nav.side.open{transform:none}
+.menu-btn{display:inline-block;position:fixed;bottom:18px;right:18px;z-index:30;border:0;border-radius:99px;padding:12px 18px;background:var(--accent);color:#fff;font-weight:700}
+main{padding-top:56px}}
+@media print{nav.side,.progress,.menu-btn,pre button,h2 .check{display:none}.layout{display:block}}
+</style></head>
+<body data-page="my-work.html"><div class="layout"><nav class="side"><a href="index.html" style="padding:0;background:none"><div class="brand">My Digital Twin</div></a><div class="sub">ATF AI School notes</div><h4>Pages</h4><a href="index.html" class="">Start here</a><a href="guide.html" class="">Build & ship guide</a><a href="chat-apps.html" class="">WhatsApp (Meta) & Telegram</a><a href="persona.html" class="">persona.md</a><a href="about-me.html" class="">knowledge/about-me.md</a><a href="my-work.html" class="on">knowledge/my-work.md</a><a href="opinions.html" class="">knowledge/opinions.md</a><a href="faq.html" class="">knowledge/faq.md</a><a href="readme.html" class="">README.md</a><h4>On this page</h4><div class='toc'><a href="#what-i-do-now-my-job-work-brand-strategist-what-i-do">What I do now: my job, work, brand strategist, what I do</a><a href="#who-i-help-clients-audience-who-i-work-with-ideal-client">Who I help: clients, audience, who I work with, ideal client</a><a href="#services-what-i-offer-hire-me-pricing-prices">Services: what I offer, hire me, pricing, prices</a><a href="#how-i-work-process-brief-contract-payment-terms">How I work: process, brief, contract, payment terms</a><a href="#work-i-ve-done-portfolio-projects-examples-eastgate-konnected-minds-munar-energy-lowandy">Work I&#x27;ve done: portfolio, projects, examples, Eastgate, Konnected Minds, Munar Energy, Lowandy</a><a href="#contact-hire-me-work-with-me-email-reach-me-links">Contact: hire me, work with me, email, reach me, links</a></div></nav>
+<main><h1>knowledge/my-work.md</h1><p class="src">Source file: <code>my-twin/knowledge/my-work.md</code></p><div class="note"><b>Note</b>Joseph&#x27;s work, offer and process. Built on 7 Dec 2026 from [confirmed]
+facts in the Story Bible and the Brand Bible (personal-brand-vault).
+No prices on purpose: none are set. Client names left out until Joseph
+confirms they can be named.</div><h2 id="what-i-do-now-my-job-work-brand-strategist-what-i-do">What I do now: my job, work, brand strategist, what I do</h2>
+<p>I'm the Authority Brand Strategist behind KraitiveSon. I help experts build a clear brand around what they know, share it with the right people, and turn it into useful offers that can grow their impact and income over time.</p>
+<p>Short version: I help experts build a brand around what they know, so they can help more people and grow their income over time.</p>
+<p>What people know me for today is graphic design. Where I'm going: "I want them to know me for one thing and that is brand strategy." I want people to see a strategist who can also design and run the brand. "I want designing to become optional for me."</p>
+<p>Why I do it: "to be part of people's success story." I am the guide; my client is the hero. (The guide and hero idea comes from Donald Miller's StoryBrand.)</p>
+<h2 id="who-i-help-clients-audience-who-i-work-with-ideal-client">Who I help: clients, audience, who I work with, ideal client</h2>
+<p>I work with experts who have valuable knowledge: consultants, coaches, professionals, teachers and creators.</p>
+<p>My main focus is experienced professionals aged 30 to 50, most of all 30 to 45. Think established consultants, coaches building a business, industry experts and educators, for example a bank manager. I also work selectively with senior experts and executives aged 46 to 55.</p>
+<p>In my words: "the man or the woman that has several years of experience in his field... they know the thing they want to teach... but they just feel overwhelmed. They just don't know how to begin."</p>
+<p>Their problem is knowledge with no structure. "Today they are posting about this, tomorrow they are posting about that." They don't know how to package what they know, share it, or look organised online.</p>
+<p>What they want: to teach, be known as the voice in their field, build an audience, and over time earn extra income from courses, books, webinars and events.</p>
+<p>What I bring: "If that is your hunger, then I'm here to bring the structure." First a brand, then a brand and content system, so the content is not scattered, they can name who they talk to and speak to their pain, and they can earn from it over time.</p>
+<h2 id="services-what-i-offer-hire-me-pricing-prices">Services: what I offer, hire me, pricing, prices</h2>
+<ol>
+<li>
+<p>Brand strategy. This is what I lead with and what I want to be known for: who you are, who you serve, how you talk to them and what makes you different.</p>
+</li>
+<li>
+<p>Visual branding: logo, visual identity and brand guide, built on the strategy. I sell this together with strategy.</p>
+</li>
+<li>
+<p>Online presence: website design and social media optimisation. I offer these to clients once their strategy and design are done.</p>
+</li>
+</ol>
+<p>I'm still learning AI and automation, so I don't offer it as a service yet.</p>
+<p>My prices are not in these notes. If someone asks, I tell them to message me directly. When people ask, I share my price early. "If they leave it means they can't afford me. That's the filter."</p>
+<h2 id="how-i-work-process-brief-contract-payment-terms">How I work: process, brief, contract, payment terms</h2>
+<p>Every design brief starts with why, not with how it should look. "What is the purpose of the design? What do you want it to do? Is it for sales? Promotion? Conversion?" Clients often feel a design is wrong but can't say why, because the purpose was never defined.</p>
+<p>Strategy comes before design. "If you approach me right now and I audit your brand, I can tell you that you don't need the logo. And it's fine if you don't work with me."</p>
+<p>Every client gets a contract that defines the work and the payment, with at least half paid before I start, and fair terms for retainers. I learned this the hard way: "I was so focused on value, I was vulnerable."</p>
+<p>People have to see the value in my work before they value my pricing. So I present my work from the strategy side, share what I know and educate.</p>
+<p>"I don't just make things look good. I make the message clearer."</p>
+<h2 id="work-i-ve-done-portfolio-projects-examples-eastgate-konnected-minds-munar-energy-lowandy">Work I've done: portfolio, projects, examples, Eastgate, Konnected Minds, Munar Energy, Lowandy</h2>
+<p>Konnected Minds Podcast. I've worked there since 2025: transcribing episodes, pulling quotes, and designing carousels, quote cards and event branding. I started officially in August 2025.</p>
+<p>Konnected Minds Live 2026, on 9 September 2026 at the Sarah Mensah Auditorium, KNUST, Kumasi. This is my biggest project so far: over 200 designs for the event, made in Figma. Canva was limiting me because it's not vector based, and my laptop couldn't run Photoshop. So I learned Figma under pressure from the 2 or 3 YouTube videos I could find, plus UI/UX tutorials. "No matter what, I'm going to use this Figma." My laptop took 5 to 10 seconds to respond to a click. "The laptop made the work 5 times harder." When Derrick needed a design fast, I went to the studio to use the Mac Mini there. "I'm so proud of it, even though I know I can be better."</p>
+<p>The Ghana Business Masterclass on 2 January 2026, a Derrick Abaitey event. I made the event designs from December 2025 to January 2026.</p>
+<p>Eastgate City Estates, Mrs. Elizabeth Acheampong's real estate business. I've designed her flyers since July or August 2023. Her old name, Gracefields Properties, was used by many businesses, so she couldn't register it, and she renamed the business Eastgate City Estates. I was her design partner, and she asked my view on related business decisions too. She chose green (growth) and yellow (wealth and optimism); I kept them and added a light green. For the logo I shaped the initials E and G into a main gate, the kind you open to enter a house, so EG reads as both the initials and a gate. She approved it with no corrections. Then I built the brand guide and branded everything that followed: flyers, seasonal designs and land-for-sale promos. To be honest, I didn't go deep into strategy on that one.</p>
+<p>Munar Energy, a filling station business owned by Master Richie and his partners. I built their website with AI-assisted coding and deployed it on Vercel.</p>
+<p>Lowandy, Uncle Foster's online school bag shop. I designed the logo and brand identity, and brought in a web designer to build the website (2024 to 2025).</p>
+<p>Church work: I've been the designer for my ICGC church since 2023, starting with a first fruit flyer. I also design for Pastor Josiah, my second client.</p>
+<p>Still to do: organise my work into a proper portfolio.</p>
+<h2 id="contact-hire-me-work-with-me-email-reach-me-links">Contact: hire me, work with me, email, reach me, links</h2>
+<p>To work with me or ask about prices, email me at joseph@sonstudeos.com.</p>
+<p>All my links are in one place: https://linktr.ee/kraitiveson</p></main></div>
+<button class="menu-btn">Menu</button><script>
+const page = document.body.dataset.page;
+// Saved ticks live in the browser. If storage is blocked, keep them for this visit only.
+const memory = {};
+const store = {
+  get: k => { try { return localStorage.getItem(k); } catch (e) { return memory[k]; } },
+  set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { memory[k] = v; } },
+};
+document.querySelectorAll('pre').forEach(pre => {
+  const b = document.createElement('button'); b.textContent = 'Copy';
+  b.onclick = () => { navigator.clipboard.writeText(pre.querySelector('code').innerText.trim());
+    b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1400); };
+  pre.appendChild(b);
+});
+const steps = [...document.querySelectorAll('h2[id^="step-"], h3[id^="step-"]')];
+const bar = document.querySelector('.bar i'), label = document.querySelector('.progress span');
+function refresh(){
+  let n = 0;
+  steps.forEach(h => { const on = store.get(page + ':' + h.id) === '1';
+    h.classList.toggle('is-done', on); h.querySelector('input').checked = on; if (on) n++;
+    const link = document.querySelector('.toc a[href="#' + h.id + '"]'); if (link) link.classList.toggle('done', on); });
+  if (bar) { bar.style.width = (steps.length ? 100 * n / steps.length : 0) + '%';
+    label.textContent = n + ' of ' + steps.length + ' steps done'; }
+}
+steps.forEach(h => {
+  const l = document.createElement('label'); l.className = 'check';
+  l.innerHTML = '<input type="checkbox"> Done';
+  l.querySelector('input').onchange = e => { store.set(page + ':' + h.id, e.target.checked ? '1' : '0'); refresh(); };
+  h.appendChild(l);
+});
+refresh();
+const nav = document.querySelector('nav.side');
+document.querySelector('.menu-btn').onclick = () => nav.classList.toggle('open');
+nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+</script></body></html>

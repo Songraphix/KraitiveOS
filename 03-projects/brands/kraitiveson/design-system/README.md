@@ -16,7 +16,7 @@ Status: **v1. Colours and fonts confirmed final by Joseph, 19 Nov 2026.**
 | 03 Carousel | Example 7-slide carousel, 1080 × 1350: "Your brand is not your logo" |
 | 04 Quote Cards | 5 portrait cards (1080 × 1350) and 2 square cards (1080 × 1080) |
 | 05 Social Kit | Instagram story, LinkedIn banner, square tip post, 4 highlight covers |
-| 06 Flyers | Visual identity packages flyer, 1440 × 2560 (Essential, Complete, Signature). Built 19 Nov 2026 |
+| 06 Flyers | Visual identity packages flyer, 1440 × 2560 (Essential, Complete, Signature). Built 19 Nov 2026. Plus "Flyer / Knowledge to Offer (sample)", 1080 × 1350, an event flyer built 4 Dec 2026 from the DesignSpiration study (details are placeholders) |
 | 99 Draft (original) | Joseph's original draft, untouched apart from the page name |
 
 ## How the system works

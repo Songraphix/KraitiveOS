@@ -8,3 +8,6 @@ CLAUDE-EDITS/**/*.mov
 CLAUDE-EDITS/**/*.wav
 CLAUDE-EDITS/**/*.mp3
 CLAUDE-EDITS/**/*.m4a
+
+# Digital twin app has its own repo (Songraphix/my-twin)
+Digital_Twin/my-twin/

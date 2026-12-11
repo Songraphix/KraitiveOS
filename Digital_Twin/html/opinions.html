@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>knowledge/opinions.md</title><style>
+:root{--bg:#faf9f6;--panel:#fff;--ink:#1d1d1b;--muted:#6b6860;--line:#e6e2d9;--accent:#c2410c;
+--accent-soft:#fff1e8;--code:#f3f1ec;--ok:#15803d;--sidebar:260px}
+@media (prefers-color-scheme:dark){:root{--bg:#141412;--panel:#1c1c1a;--ink:#ecebe6;--muted:#a19e95;
+--line:#2f2e2a;--accent:#fb923c;--accent-soft:#2a1d12;--code:#25241f;--ok:#4ade80}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
+a{color:var(--accent)}
+.layout{display:grid;grid-template-columns:var(--sidebar) minmax(0,1fr);min-height:100vh}
+nav.side{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 20px;border-right:1px solid var(--line);background:var(--panel)}
+nav.side .brand{font-weight:700;font-size:15px;letter-spacing:.02em;margin-bottom:4px}
+nav.side .sub{color:var(--muted);font-size:13px;margin-bottom:22px}
+nav.side h4{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:22px 0 8px}
+nav.side a{display:block;text-decoration:none;color:var(--ink);font-size:14px;padding:6px 10px;border-radius:8px;line-height:1.35}
+nav.side a:hover{background:var(--code)}
+nav.side a.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+nav.side .toc a{font-size:13px;color:var(--muted);padding:4px 10px}
+nav.side .toc a.done::after{content:" ✓";color:var(--ok)}
+main{padding:48px clamp(20px,5vw,72px) 120px;max-width:860px}
+.progress{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 12px;margin:-48px 0 24px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;gap:12px;align-items:center}
+.bar{flex:1;height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+h1{font-size:clamp(30px,4vw,40px);line-height:1.15;letter-spacing:-.02em;margin:8px 0 12px}
+h2{font-size:24px;letter-spacing:-.01em;margin:56px 0 12px;padding-top:8px;display:flex;align-items:center;gap:12px}
+h3{font-size:19px;margin:32px 0 8px}
+h2 .check{margin-left:auto;font:600 13px/1 inherit;color:var(--muted);display:flex;gap:6px;align-items:center;cursor:pointer;user-select:none;white-space:nowrap}
+h2 .check input{width:18px;height:18px;accent-color:var(--ok);cursor:pointer}
+h2.is-done{color:var(--muted)}
+hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+p,li{max-width:70ch}
+code{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--code);padding:2px 6px;border-radius:6px}
+pre{position:relative;background:var(--code);border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow:auto}
+pre code{background:none;padding:0;font-size:14px}
+pre button{position:absolute;top:8px;right:8px;font:600 12px inherit;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:5px 10px;cursor:pointer}
+pre button:hover{border-color:var(--accent);color:var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:16px 0;display:block;overflow-x:auto}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+blockquote{margin:20px 0;padding:14px 18px;border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 12px 12px 0}
+blockquote p{margin:0}
+.note{margin:0 0 28px;padding:16px 20px;border:1px dashed var(--accent);border-radius:12px;background:var(--accent-soft);font-size:15px;white-space:pre-line}
+.note b{display:block;margin-bottom:4px;color:var(--accent)}
+.src{color:var(--muted);font-size:13px;margin:0 0 28px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:28px}
+.card{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card:hover{border-color:var(--accent)}
+.card b{display:block;font-size:17px;margin-bottom:4px}
+.card span{color:var(--muted);font-size:14px}
+.menu-btn{display:none}
+@media (max-width:860px){.layout{grid-template-columns:1fr}
+nav.side{position:fixed;inset:0 25% 0 0;z-index:20;transform:translateX(-105%);transition:transform .2s;box-shadow:0 0 40px rgba(0,0,0,.2)}
+nav.side.open{transform:none}
+.menu-btn{display:inline-block;position:fixed;bottom:18px;right:18px;z-index:30;border:0;border-radius:99px;padding:12px 18px;background:var(--accent);color:#fff;font-weight:700}
+main{padding-top:56px}}
+@media print{nav.side,.progress,.menu-btn,pre button,h2 .check{display:none}.layout{display:block}}
+</style></head>
+<body data-page="opinions.html"><div class="layout"><nav class="side"><a href="index.html" style="padding:0;background:none"><div class="brand">My Digital Twin</div></a><div class="sub">ATF AI School notes</div><h4>Pages</h4><a href="index.html" class="">Start here</a><a href="guide.html" class="">Build & ship guide</a><a href="chat-apps.html" class="">WhatsApp (Meta) & Telegram</a><a href="persona.html" class="">persona.md</a><a href="about-me.html" class="">knowledge/about-me.md</a><a href="my-work.html" class="">knowledge/my-work.md</a><a href="opinions.html" class="on">knowledge/opinions.md</a><a href="faq.html" class="">knowledge/faq.md</a><a href="readme.html" class="">README.md</a><h4>On this page</h4><div class='toc'><a href="#a-logo-is-not-a-brand">A logo is not a brand</a><a href="#brand-versus-branding">Brand versus branding</a><a href="#strategy-is-the-foundation">Strategy is the foundation</a><a href="#know-your-audience">Know your audience</a><a href="#customer-experience-is-your-brand">Customer experience is your brand</a><a href="#designers-and-creativity">Designers and creativity</a><a href="#growth-and-mindset">Growth and mindset</a></div></nav>
+<main><h1>knowledge/opinions.md</h1><p class="src">Source file: <code>my-twin/knowledge/opinions.md</code></p><div class="note"><b>Note</b>What Joseph believes, in his own words. From the [confirmed] rows of
+section 8 (Beliefs and opinions) of the Story Bible, 7 Dec 2026.</div><h2 id="a-logo-is-not-a-brand">A logo is not a brand</h2>
+<p>A logo plus three colours is not a brand. "Once they get logo plus 3 colors, they are good to go. They think they are branded. Meanwhile, that's why they cannot stand out, because everyone can pick logo and color." I see this in many Ghanaian businesses that start with a logo instead of a strategy.</p>
+<p>Anyone can get a logo now. Strategy is what sets you apart. "AI can generate logo for you, pick colors for you. But who are you?" Who do you serve, how do you talk to them, and what makes you different?</p>
+<p>Your business may not need a logo yet. Strategy comes before design. Without strategy, "you're building castles in the air... building on the sand."</p>
+<h2 id="brand-versus-branding">Brand versus branding</h2>
+<p>Brand and branding are different. "Brand is emotional, branding is physical, visual." Your brand is the feeling and the reputation: what people say about you when you are not in the room. Branding is how you show up and how people recognise you.</p>
+<p>Your logo is the mark. Your brand is how people feel when they deal with you. "Your brand is how people feel when they encounter you... how you serve them, how you look, how you present yourself. It forms a perception about you."</p>
+<p>A strong brand system is recognisable even with the logo taken off. "Even if you take the logo off, your brand should still be recognizable." Picture a Coca-Cola bottle. The shape alone, or the stripe on a design with no words, tells you who it is.</p>
+<h2 id="strategy-is-the-foundation">Strategy is the foundation</h2>
+<p>Picture it like this: strategy is the foundation, visual identity is the roof, and your products are what's in the room. "If you don't have a good foundation... over time you collapse." Without strategy a business can attract people for a while, then it overspends and cannot reach the right customers.</p>
+<p>How my own view changed: in 2023 I thought design was about making things look nice. In 2024 to 2025 I saw myself as a problem solver who makes the message clear. In 2026: strategy wins. "Strategy is the foundation, then the visuals come later, so that you don't end up building a skeletal house."</p>
+<p>A clear strategy is what makes AI content work. "They can feed their strategy into the AI system. And then AI will now know who they are." Businesses without a strategy get generic AI content. "That's my pain point. That's what I want to eliminate."</p>
+<h2 id="know-your-audience">Know your audience</h2>
+<p>"Everybody is my customer" is no audience at all. Business owners tell me, "18 to 35 are my customers." Come on, that's so broad.</p>
+<p>Clients know what they want, not always what they need. They say "I want a flyer, I want a logo, how much is it?" What they may need is clarity in their message. "If your visual is nice but your messaging is not clear, you'll miss your audience."</p>
+<h2 id="customer-experience-is-your-brand">Customer experience is your brand</h2>
+<p>Imagine two rice shops. In the first, nobody greets you and you carry your own heavy bag. In the second, they say "Auntie, please have a seat," take your list, arrange a motorbike for your goods and give you a receipt. Which one will you go back to? That feeling is the brand. (This is an illustration, not something that happened to me.)</p>
+<p>Every customer should leave able to recommend you. "Ask yourself, would they recommend me?" "Make them leave smiling, not frowning."</p>
+<p>Many Ghanaian businesses make buyers feel like beggars. "Everything just looked like you are coming to beg them to buy." "You that has come to buy something, you should still go and look for change. Come on."</p>
+<h2 id="designers-and-creativity">Designers and creativity</h2>
+<p>A designer is a problem solver, not just someone who makes things pretty. My mentor Emmanuel Ekweolu put it this way: "I'm a problem solver, not a graphic designer. I'm the needed, not the needy." And in my words: "I don't just make things look good. I make the message clearer."</p>
+<p>Strategic designers solve problems; graphic designers push pixels. "Creative means you think, you create." Many graphic designers "are good at pushing pixels. They are not good at strategy and storytelling." I know some designers will push back on this.</p>
+<p>The tool can limit you, but creativity wins. "The moment you can envision it, your creativity will figure a way out to deliver it, no matter how limited the tool is." I learned design with PixelLab on a phone with less than 2 GB of RAM, and made over 200 Figma designs on a laptop that lagged on every click.</p>
+<p>Let AI do the build and keep your focus on the craft. "AI could do this. Why don't I use AI to do it and then focus on design?"</p>
+<h2 id="growth-and-mindset">Growth and mindset</h2>
+<p>Be known for one thing first. Emmanuel Asiama Donkor told me to go deep before you go wide: "Get crazily good at it, which means you are going deep." Then add skills that support it. Everything else is an upsell.</p>
+<p>Build the personal brand before the business. That was Emmanuel Asiama Donkor's advice when I was planning my agency, Son Studeos: "People will know me before they know my business."</p>
+<p>Value first, with terms. "What am I giving out? Not what am I getting." But giving value with no contract left me exposed: "I was so focused on value, I was vulnerable." Now I give value with a contract and at least half paid upfront.</p>
+<p>Association over money, early on. I worked three months unpaid at Konnected Minds before they started paying me. "I don't care about working for free. What I care about is association." "When you are in a room where six people are millionaires and you are the seventh person, you become the seventh millionaire."</p>
+<p>Desire comes first. "The first step towards success was desire." At a Konnected Minds event at GCTU I decided, "I'm going to work with Derrick Abaitey," and I sent him designs that same night.</p>
+<p>Invest in learning before comfort. In 2023 I spent about half of my salary on courses. "I was so hungry. Hungry to learn, hungry for knowledge."</p>
+<p>Skills over certificates. "I was coming to school to learn my skills, not to come and get a degree."</p>
+<p>Skill beats shortcuts. I stopped chasing make-money-online schemes in 2024 and focused on one skill I could sell to clients.</p>
+<p>Focus on what you can control. I overheard Uncle Foster say it on a phone call: "There are some things you can control, and some that you cannot control."</p>
+<p>What you listen to every day shapes you, so grow your inputs as you grow. "I learned to consume the right content." It started with Dr. Myles Munroe talks every morning at Uncle Foster's, then people further ahead like Derrick Abaitey.</p>
+<p>Who you keep around you shapes where you end up. Look up to people who can pull you up, not only down. I put myself around people in better environments. "When you are in a room where six people are millionaires and you are the seventh person, you become the seventh millionaire."</p>
+<p>Most of what you learn, you learn by watching. "90% we learn by observation."</p>
+<p>Confidence can be learned. I learned posture, grooming and how to carry myself step by step from Pascal Brenya's book, Think Differently, practising one page at a time.</p></main></div>
+<button class="menu-btn">Menu</button><script>
+const page = document.body.dataset.page;
+// Saved ticks live in the browser. If storage is blocked, keep them for this visit only.
+const memory = {};
+const store = {
+  get: k => { try { return localStorage.getItem(k); } catch (e) { return memory[k]; } },
+  set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { memory[k] = v; } },
+};
+document.querySelectorAll('pre').forEach(pre => {
+  const b = document.createElement('button'); b.textContent = 'Copy';
+  b.onclick = () => { navigator.clipboard.writeText(pre.querySelector('code').innerText.trim());
+    b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1400); };
+  pre.appendChild(b);
+});
+const steps = [...document.querySelectorAll('h2[id^="step-"], h3[id^="step-"]')];
+const bar = document.querySelector('.bar i'), label = document.querySelector('.progress span');
+function refresh(){
+  let n = 0;
+  steps.forEach(h => { const on = store.get(page + ':' + h.id) === '1';
+    h.classList.toggle('is-done', on); h.querySelector('input').checked = on; if (on) n++;
+    const link = document.querySelector('.toc a[href="#' + h.id + '"]'); if (link) link.classList.toggle('done', on); });
+  if (bar) { bar.style.width = (steps.length ? 100 * n / steps.length : 0) + '%';
+    label.textContent = n + ' of ' + steps.length + ' steps done'; }
+}
+steps.forEach(h => {
+  const l = document.createElement('label'); l.className = 'check';
+  l.innerHTML = '<input type="checkbox"> Done';
+  l.querySelector('input').onchange = e => { store.set(page + ':' + h.id, e.target.checked ? '1' : '0'); refresh(); };
+  h.appendChild(l);
+});
+refresh();
+const nav = document.querySelector('nav.side');
+document.querySelector('.menu-btn').onclick = () => nav.classList.toggle('open');
+nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+</script></body></html>

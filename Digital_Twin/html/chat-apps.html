@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WhatsApp (Meta) &amp; Telegram</title><style>
+:root{--bg:#faf9f6;--panel:#fff;--ink:#1d1d1b;--muted:#6b6860;--line:#e6e2d9;--accent:#c2410c;
+--accent-soft:#fff1e8;--code:#f3f1ec;--ok:#15803d;--sidebar:260px}
+@media (prefers-color-scheme:dark){:root{--bg:#141412;--panel:#1c1c1a;--ink:#ecebe6;--muted:#a19e95;
+--line:#2f2e2a;--accent:#fb923c;--accent-soft:#2a1d12;--code:#25241f;--ok:#4ade80}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
+a{color:var(--accent)}
+.layout{display:grid;grid-template-columns:var(--sidebar) minmax(0,1fr);min-height:100vh}
+nav.side{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 20px;border-right:1px solid var(--line);background:var(--panel)}
+nav.side .brand{font-weight:700;font-size:15px;letter-spacing:.02em;margin-bottom:4px}
+nav.side .sub{color:var(--muted);font-size:13px;margin-bottom:22px}
+nav.side h4{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:22px 0 8px}
+nav.side a{display:block;text-decoration:none;color:var(--ink);font-size:14px;padding:6px 10px;border-radius:8px;line-height:1.35}
+nav.side a:hover{background:var(--code)}
+nav.side a.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+nav.side .toc a{font-size:13px;color:var(--muted);padding:4px 10px}
+nav.side .toc a.done::after{content:" ✓";color:var(--ok)}
+main{padding:48px clamp(20px,5vw,72px) 120px;max-width:860px}
+.progress{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 12px;margin:-48px 0 24px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;gap:12px;align-items:center}
+.bar{flex:1;height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+h1{font-size:clamp(30px,4vw,40px);line-height:1.15;letter-spacing:-.02em;margin:8px 0 12px}
+h2{font-size:24px;letter-spacing:-.01em;margin:56px 0 12px;padding-top:8px;display:flex;align-items:center;gap:12px}
+h3{font-size:19px;margin:32px 0 8px}
+h2 .check{margin-left:auto;font:600 13px/1 inherit;color:var(--muted);display:flex;gap:6px;align-items:center;cursor:pointer;user-select:none;white-space:nowrap}
+h2 .check input{width:18px;height:18px;accent-color:var(--ok);cursor:pointer}
+h2.is-done{color:var(--muted)}
+hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+p,li{max-width:70ch}
+code{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--code);padding:2px 6px;border-radius:6px}
+pre{position:relative;background:var(--code);border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow:auto}
+pre code{background:none;padding:0;font-size:14px}
+pre button{position:absolute;top:8px;right:8px;font:600 12px inherit;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:5px 10px;cursor:pointer}
+pre button:hover{border-color:var(--accent);color:var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:16px 0;display:block;overflow-x:auto}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+blockquote{margin:20px 0;padding:14px 18px;border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 12px 12px 0}
+blockquote p{margin:0}
+.note{margin:0 0 28px;padding:16px 20px;border:1px dashed var(--accent);border-radius:12px;background:var(--accent-soft);font-size:15px;white-space:pre-line}
+.note b{display:block;margin-bottom:4px;color:var(--accent)}
+.src{color:var(--muted);font-size:13px;margin:0 0 28px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:28px}
+.card{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card:hover{border-color:var(--accent)}
+.card b{display:block;font-size:17px;margin-bottom:4px}
+.card span{color:var(--muted);font-size:14px}
+.menu-btn{display:none}
+@media (max-width:860px){.layout{grid-template-columns:1fr}
+nav.side{position:fixed;inset:0 25% 0 0;z-index:20;transform:translateX(-105%);transition:transform .2s;box-shadow:0 0 40px rgba(0,0,0,.2)}
+nav.side.open{transform:none}
+.menu-btn{display:inline-block;position:fixed;bottom:18px;right:18px;z-index:30;border:0;border-radius:99px;padding:12px 18px;background:var(--accent);color:#fff;font-weight:700}
+main{padding-top:56px}}
+@media print{nav.side,.progress,.menu-btn,pre button,h2 .check{display:none}.layout{display:block}}
+</style></head>
+<body data-page="chat-apps.html"><div class="layout"><nav class="side"><a href="index.html" style="padding:0;background:none"><div class="brand">My Digital Twin</div></a><div class="sub">ATF AI School notes</div><h4>Pages</h4><a href="index.html" class="">Start here</a><a href="guide.html" class="">Build & ship guide</a><a href="chat-apps.html" class="on">WhatsApp (Meta) & Telegram</a><a href="persona.html" class="">persona.md</a><a href="about-me.html" class="">knowledge/about-me.md</a><a href="my-work.html" class="">knowledge/my-work.md</a><a href="opinions.html" class="">knowledge/opinions.md</a><a href="faq.html" class="">knowledge/faq.md</a><a href="readme.html" class="">README.md</a><h4>On this page</h4><div class='toc'><a href="#connect-your-twin-to-whatsapp-meta-cloud-api-and-telegram">Connect your twin to WhatsApp (Meta Cloud API) and Telegram</a><a href="#part-a-whatsapp-through-meta-s-cloud-api">Part A: WhatsApp through Meta&#x27;s Cloud API</a><a href="#part-b-telegram">Part B: Telegram</a></div></nav>
+<main><h1>WhatsApp (Meta) &amp; Telegram</h1><p class="src">Source file: <code>CHAT-APPS.md</code></p><h2 id="connect-your-twin-to-whatsapp-meta-cloud-api-and-telegram">Connect your twin to WhatsApp (Meta Cloud API) and Telegram</h2>
+<p>This replaces Twilio. Your twin talks to WhatsApp through Meta's own API, and to Telegram through a bot. The code is already in <code>my-twin/webhook.py</code>, so this guide is all setup.</p>
+<p>Your bot server on Render (<code>my-twin-bot</code>, set up in GUIDE.md Step 6) has three doors. You can use any of them, or all three at once:</p>
+<table>
+<thead>
+<tr>
+<th>Door</th>
+<th>Address on your server</th>
+<th>What it needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WhatsApp through Meta</td>
+<td><code>/whatsapp</code></td>
+<td>A Meta developer app (Steps 1 to 8)</td>
+</tr>
+<tr>
+<td>Telegram</td>
+<td><code>/telegram</code></td>
+<td>A bot from @BotFather (Steps 9 to 12)</td>
+</tr>
+<tr>
+<td>WhatsApp through Twilio</td>
+<td><code>/webhook</code></td>
+<td>The course's way, in GUIDE.md's paid route section. Not reliable on Render's free plan, because Twilio gives up before a sleeping server wakes</td>
+</tr>
+</tbody>
+</table>
+<p>All three share the same brain, notes, guardrails and memory.</p>
+<h3 id="before-you-start">Before you start</h3>
+<ol>
+<li>Do Steps 1 to 6 of <code>GUIDE.md</code>, so your bot server is running on Render.</li>
+<li>Copy its address from the top of the Render page, for example <code>https://my-twin-bot.onrender.com</code>. Below, this is called <strong>YOUR-SERVER-URL</strong>.</li>
+<li>You'll need two random secret words. Make each one with this command, and run it twice:</li>
+</ol>
+<p><code>bash
+   python3 -c "import secrets; print(secrets.token_urlsafe(24))"</code></p>
+<p><strong>Where secrets go:</strong> in Render, open <code>my-twin-bot</code> → <strong>Environment</strong>, edit or add the value, then <strong>Save changes</strong>. Render restarts the service with it. Never paste a token or secret into a chat, including this one.</p>
+<hr />
+<h2 id="part-a-whatsapp-through-meta-s-cloud-api">Part A: WhatsApp through Meta's Cloud API</h2>
+<h3 id="step-1-get-a-meta-developer-account">Step 1. Get a Meta developer account</h3>
+<ol>
+<li>Go to developers.facebook.com and log in with your Facebook account.</li>
+<li>Click <strong>Get started</strong> and follow the prompts to register as a developer. It asks you to verify your phone number and email.</li>
+</ol>
+<h3 id="step-2-create-the-app">Step 2. Create the app</h3>
+<ol>
+<li>On developers.facebook.com, open <strong>My Apps</strong> → <strong>Create app</strong>.</li>
+<li>App name: for example <code>KraitiveSon Twin</code>. Add your contact email.</li>
+<li>Use case: choose the WhatsApp one (it's called something like <strong>Connect with customers through WhatsApp</strong>).</li>
+<li>Business portfolio: pick yours, or create one named KraitiveSon.</li>
+<li>Click <strong>Create app</strong>.</li>
+</ol>
+<p>Meta automatically gives you a <strong>test business phone number</strong> and a test WhatsApp Business Account. You can use them for free.</p>
+<p>Meta changes these screens often. If a name is different, look for the WhatsApp option. The flow stays the same.</p>
+<h3 id="step-3-send-yourself-a-test-message-from-the-dashboard">Step 3. Send yourself a test message from the dashboard</h3>
+<ol>
+<li>In your app, open <strong>WhatsApp</strong> → <strong>API Setup</strong> (in some dashboards: <strong>Use cases → Customize → API Setup</strong>).</li>
+<li>Click <strong>Generate access token</strong>. This is a <strong>temporary</strong> token that dies in under 24 hours. That's fine for testing; you'll replace it in Step 7.</li>
+<li><strong>From</strong>: the test number.</li>
+<li><strong>To</strong>: click <strong>Manage phone number list</strong> and add your own WhatsApp number (with +233). Meta sends a code to confirm it. You can add up to 5 numbers in test mode.</li>
+<li>Click <strong>Send message</strong>. You should get a "hello world" message on WhatsApp from the test number.</li>
+<li>On the same page, copy the <strong>Phone number ID</strong>. It's a long number. It is not the phone number itself.</li>
+</ol>
+<h3 id="step-4-add-the-secrets-to-render">Step 4. Add the secrets to Render</h3>
+<p>In Render, open <code>my-twin-bot</code> → <strong>Environment</strong> and fill in:</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>WHATSAPP_TOKEN</code></td>
+<td>The access token from Step 3</td>
+</tr>
+<tr>
+<td><code>WHATSAPP_PHONE_NUMBER_ID</code></td>
+<td>The Phone number ID from Step 3</td>
+</tr>
+<tr>
+<td><code>WHATSAPP_VERIFY_TOKEN</code></td>
+<td>Your first random word</td>
+</tr>
+<tr>
+<td><code>META_APP_SECRET</code></td>
+<td>In your Meta app: <strong>App settings → Basic → App secret → Show</strong></td>
+</tr>
+</tbody>
+</table>
+<p><code>META_APP_SECRET</code> lets the twin check that every message really comes from Meta, so nobody can post fake messages to it.</p>
+<p>Render restarts. Open <strong>YOUR-SERVER-URL</strong>. The page should say <code>Meta WhatsApp: /whatsapp</code>.</p>
+<h3 id="step-5-connect-the-webhook">Step 5. Connect the webhook</h3>
+<ol>
+<li>In your Meta app, open <strong>WhatsApp</strong> → <strong>Configuration</strong>.</li>
+<li><strong>Callback URL</strong>: <code>YOUR-SERVER-URL/whatsapp</code>, for example <code>https://my-twin-bot.onrender.com/whatsapp</code></li>
+<li><strong>Verify token</strong>: your first random word, the same as <code>WHATSAPP_VERIFY_TOKEN</code>.</li>
+<li>Click <strong>Verify and save</strong>. Meta calls your server once to check the word. If it fails, see Troubleshooting below.</li>
+<li>Under <strong>Webhook fields</strong>, click <strong>Manage</strong> and <strong>Subscribe</strong> to <code>messages</code>.</li>
+</ol>
+<h3 id="step-6-chat-with-your-twin">Step 6. Chat with your twin</h3>
+<ol>
+<li>From your phone (a number you added in Step 3), send any message to the test number. For example: "Where are you from?"</li>
+<li>Your twin answers in a few seconds.</li>
+<li>Send <code>reset</code> to start a fresh conversation.</li>
+</ol>
+<p>If nothing comes back, open the <strong>Logs</strong> of <code>my-twin-bot</code> in Render. Failed sends are printed there with the reason.</p>
+<h3 id="step-7-make-the-token-permanent">Step 7. Make the token permanent</h3>
+<p>The token from Step 3 dies within a day. Replace it with one that doesn't expire:</p>
+<ol>
+<li>Go to business.facebook.com → <strong>Settings</strong> → <strong>Users</strong> → <strong>System users</strong> → <strong>Add</strong>.</li>
+<li>Name it <code>twin-bot</code>, role <strong>Admin</strong>, and create it.</li>
+<li>Click <strong>Assign assets</strong>. Select your app and give it full control. Do the same for your WhatsApp account.</li>
+<li>Click <strong>Generate token</strong>:
+   - App: your twin app.
+   - Expiry: <strong>Never</strong>.
+   - Permissions: <code>whatsapp_business_messaging</code> and <code>whatsapp_business_management</code>.</li>
+<li>Copy the token now, because Meta shows it only once. In Render, replace the <code>WHATSAPP_TOKEN</code> value with it.</li>
+</ol>
+<h3 id="step-8-open-it-to-everyone-when-you-re-ready">Step 8. Open it to everyone (when you're ready)</h3>
+<p>In test mode, only the 5 numbers you added can chat with the twin. To make it public:</p>
+<ol>
+<li><strong>Get a real number.</strong> In <strong>WhatsApp → API Setup</strong>, click <strong>Add phone number</strong>. Use a SIM that is <strong>not</strong> on WhatsApp or WhatsApp Business. Meta won't take a number that's in use there, so use a spare line or delete that WhatsApp account first.</li>
+<li>Set the display name (for example KraitiveSon). Meta reviews it. Verify the number with the code Meta sends by SMS or call.</li>
+<li>The new number has its <strong>own Phone number ID</strong>. Put it in the <code>WHATSAPP_PHONE_NUMBER_ID</code> value in Render.</li>
+<li><strong>Publish the app.</strong> In App settings, add a <strong>Privacy policy URL</strong> (a simple page on your website is enough), then switch the app to <strong>Live</strong>. Meta may also ask you to verify your business before it raises your limits.</li>
+<li><strong>Cost.</strong> Meta's pricing page lists 1,000 free service messages a month per business number. A service message is a reply to someone who wrote to you first, which is what your twin does. Beyond that, Meta charges per message, and you add a payment method in WhatsApp Manager. Check Meta's pricing page for Ghana before going big.</li>
+</ol>
+<p>Keep the twin about you and your work. Meta has banned general-purpose AI assistants ("ask me anything" bots) from WhatsApp since January 2026. Business bots that answer about one business are allowed.</p>
+<hr />
+<h2 id="part-b-telegram">Part B: Telegram</h2>
+<h3 id="step-9-create-the-bot">Step 9. Create the bot</h3>
+<ol>
+<li>In Telegram, open <strong>@BotFather</strong> and send <code>/newbot</code>.</li>
+<li>Give it a name (for example <code>KraitiveSon Twin</code>) and a username that ends in <code>bot</code> (for example <code>kraitiveson_twin_bot</code>).</li>
+<li>BotFather sends you a <strong>token</strong> like <code>123456789:AA...</code>. Keep it safe.</li>
+<li>Optional polish:
+   - <code>/setdescription</code> sets what people see before they press Start.
+   - <code>/setuserpic</code> sets the bot's photo.
+   - <code>/setcommands</code>, then send <code>reset - Start a fresh chat</code>.</li>
+</ol>
+<h3 id="step-10-add-the-secrets-to-render">Step 10. Add the secrets to Render</h3>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TELEGRAM_BOT_TOKEN</code></td>
+<td>The token from BotFather</td>
+</tr>
+<tr>
+<td><code>TELEGRAM_SECRET</code></td>
+<td>Your second random word</td>
+</tr>
+</tbody>
+</table>
+<p>Render restarts. <strong>YOUR-SERVER-URL</strong> should now also say <code>Telegram: /telegram</code>.</p>
+<h3 id="step-11-point-telegram-at-your-server">Step 11. Point Telegram at your server</h3>
+<p><strong>Done for @sontwinbot (8 Dec 2026).</strong> To do it again, for example after changing the secret:</p>
+<ol>
+<li>Put the same two values that are in Render into <code>my-twin/.env</code>:</li>
+</ol>
+<p><code>TELEGRAM_BOT_TOKEN=your-full-token-from-BotFather
+   TELEGRAM_SECRET=your-secret-word</code></p>
+<p>The secret must be exactly the same in both places, and use only letters, numbers, <code>_</code> and <code>-</code>. Render's own "Generate" button can make values Telegram refuses, so make it with the <code>python3 -c "import secrets..."</code> command above instead.</p>
+<ol start="2">
+<li>Run:</li>
+</ol>
+<p><code>bash
+   cd /Users/editor/Documents/KraitiveOS/Digital_Twin/my-twin &amp;&amp; .venv/bin/python set_telegram.py</code></p>
+<p>It checks your token, sets the webhook to <code>https://my-twin-bot.onrender.com/telegram</code>, and shows any error Telegram got from your server. It never prints your token.</p>
+<p>You should see <code>setWebhook: OK</code>. If it shows <code>Last error: ... 403 Forbidden</code>, the secret in Render doesn't match <code>.env</code>. Fix it in Render, wait until the deploy says <strong>Live</strong>, and run the script again.</p>
+<h3 id="step-12-chat-with-your-twin">Step 12. Chat with your twin</h3>
+<ol>
+<li>Open <code>t.me/YOUR_BOT_USERNAME</code> and press <strong>Start</strong>. The twin says hello.</li>
+<li>Ask it anything about your work. Send <code>/reset</code> for a fresh chat.</li>
+</ol>
+<p>Telegram has no test mode and no message limit for bots, so anyone with the link can chat with it straight away.</p>
+<hr />
+<h3 id="test-on-your-mac-first-optional">Test on your Mac first (optional)</h3>
+<p>Both doors work with ngrok, like the course's Twilio demo:</p>
+<ol>
+<li>Put the same secrets in <code>my-twin/.env</code>.</li>
+<li>Start the webhook, then ngrok in a second Terminal tab:</li>
+</ol>
+<p><code>bash
+   cd /Users/editor/Documents/KraitiveOS/Digital_Twin/my-twin &amp;&amp; .venv/bin/python webhook.py</code></p>
+<p><code>bash
+   ngrok http 5000</code></p>
+<ol start="3">
+<li>Use the ngrok <code>https://...</code> address as <strong>YOUR-SERVER-URL</strong> in Step 5 and Step 11.</li>
+<li>When you're done, point both back at your Render address.</li>
+</ol>
+<h3 id="troubleshooting">Troubleshooting</h3>
+<table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>Why</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Meta won't verify the callback URL</td>
+<td>Server asleep or still building, wrong word, or URL missing <code>/whatsapp</code></td>
+<td>Open YOUR-SERVER-URL first and wait until it loads, then try again. Check the word matches <code>WHATSAPP_VERIFY_TOKEN</code> exactly</td>
+</tr>
+<tr>
+<td>No WhatsApp reply; Logs say <code>401</code></td>
+<td>The token expired</td>
+<td>Do Step 7</td>
+</tr>
+<tr>
+<td>Logs say <code>131030</code></td>
+<td>That number isn't in your test list</td>
+<td>Add it in Step 3, or go public with Step 8</td>
+</tr>
+<tr>
+<td>No reply at all and nothing in the Logs</td>
+<td>Not subscribed to <code>messages</code>, or <code>META_APP_SECRET</code> is wrong (the server rejects Meta's messages)</td>
+<td>Redo Step 5.5, and copy the App secret again</td>
+</tr>
+<tr>
+<td>Telegram: no reply</td>
+<td>The secret in Render doesn't match <code>.env</code>, or Render is still deploying</td>
+<td>Run <code>set_telegram.py</code> and read <code>Last error</code>. A 403 means the secrets differ. Wait for <strong>Live</strong> in Render, then run it again</td>
+</tr>
+<tr>
+<td>First reply after a quiet spell takes about a minute</td>
+<td>Render's free plan sleeps after 15 minutes without messages</td>
+<td>Normal on the free plan. Meta and Telegram resend, so the reply still arrives</td>
+</tr>
+<tr>
+<td>"Too many messages at once"</td>
+<td>Groq's free limit</td>
+<td>Wait a minute. The twin already retries once on a smaller model</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sources-checked-7-dec-2026">Sources checked (7 Dec 2026)</h3>
+<ul>
+<li>Meta, WhatsApp Cloud API Get Started: developers.facebook.com/documentation/business-messaging/whatsapp/get-started</li>
+<li>Meta, Pricing on the WhatsApp Business Platform: developers.facebook.com/documentation/business-messaging/whatsapp/pricing</li>
+<li>Meta, Graph API changelog (v26.0 is the version the code uses; change it with the <code>GRAPH_API_VERSION</code> secret): developers.facebook.com/docs/graph-api/changelog</li>
+<li>TechCrunch, WhatsApp bars general-purpose chatbots (Oct 2025): techcrunch.com/2025/10/18/whatssapp-changes-its-terms-to-bar-general-purpose-chatbots-from-its-platform</li>
+<li>Telegram Bot API, setWebhook and secret_token: core.telegram.org/bots/api#setwebhook</li>
+</ul></main></div>
+<button class="menu-btn">Menu</button><script>
+const page = document.body.dataset.page;
+// Saved ticks live in the browser. If storage is blocked, keep them for this visit only.
+const memory = {};
+const store = {
+  get: k => { try { return localStorage.getItem(k); } catch (e) { return memory[k]; } },
+  set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { memory[k] = v; } },
+};
+document.querySelectorAll('pre').forEach(pre => {
+  const b = document.createElement('button'); b.textContent = 'Copy';
+  b.onclick = () => { navigator.clipboard.writeText(pre.querySelector('code').innerText.trim());
+    b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1400); };
+  pre.appendChild(b);
+});
+const steps = [...document.querySelectorAll('h2[id^="step-"], h3[id^="step-"]')];
+const bar = document.querySelector('.bar i'), label = document.querySelector('.progress span');
+function refresh(){
+  let n = 0;
+  steps.forEach(h => { const on = store.get(page + ':' + h.id) === '1';
+    h.classList.toggle('is-done', on); h.querySelector('input').checked = on; if (on) n++;
+    const link = document.querySelector('.toc a[href="#' + h.id + '"]'); if (link) link.classList.toggle('done', on); });
+  if (bar) { bar.style.width = (steps.length ? 100 * n / steps.length : 0) + '%';
+    label.textContent = n + ' of ' + steps.length + ' steps done'; }
+}
+steps.forEach(h => {
+  const l = document.createElement('label'); l.className = 'check';
+  l.innerHTML = '<input type="checkbox"> Done';
+  l.querySelector('input').onchange = e => { store.set(page + ':' + h.id, e.target.checked ? '1' : '0'); refresh(); };
+  h.appendChild(l);
+});
+refresh();
+const nav = document.querySelector('nav.side');
+document.querySelector('.menu-btn').onclick = () => nav.classList.toggle('open');
+nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+</script></body></html>

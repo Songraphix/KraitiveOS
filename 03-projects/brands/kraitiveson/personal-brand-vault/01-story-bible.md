@@ -140,7 +140,7 @@ Learning for real (2023)
 - By the end of 2023: "I knew I had grown a lot." [confirmed]
 
 First paid work
-- First paid design: a flyer for Eminent (real name Dewu Apenteng Edwin), a friend from SHS who ran a food order and delivery business. He charged 50 cedis and got paid. "I never charged below that." [confirmed]
+- First paid design: a flyer for Eminent (real name Dewu Apenteng Edwin), a friend from SHS who ran a preorder and delivery business, selling anything people could buy, from clothing to gadgets. He charged 50 cedis and got paid. "I never charged below that." [confirmed; business type corrected by Joseph in chat, 7 Dec 2026]
 - His rate rose over time: 80, 100, 120, then 200 cedis per design as he got better. [confirmed; past rates, not current pricing]
 - July or August 2023: he posted a flyer introducing himself as a graphic designer in New Breed, the youth group at his ICGC church. Madam Elizabeth (Mrs. Elizabeth Acheampong) reached out to design for her real estate business. "I was so joyous. I couldn't hide my joy." [confirmed]
 - He became the designer for the church too; his first church job was a first fruit flyer. [confirmed]
@@ -286,7 +286,7 @@ Only list work Joseph can show or name. Mark what needs client permission.
 | 360 Classy Look Hair Salon | Website project [from notes] | [to collect] | [to collect] |
 | Menorah Corp | Gave a presentation: "Graphic Design: The Mindset Behind the Visuals" [from notes] | [to collect] | [to collect] |
 | Mrs. Elizabeth Acheampong | Ongoing client who became a mentor [from notes]; one of his two longest clients [confirmed] | Her acceptance of his early work kept him from giving up [confirmed] | [to collect] |
-| Eminent (Dewu Apenteng Edwin), SHS friend's food delivery business | First paid design: a flyer for 50 cedis, then more work [confirmed] | [to collect] | [to collect] |
+| Eminent (Dewu Apenteng Edwin), SHS friend's preorder and delivery business (clothing, gadgets, anything) | First paid design: a flyer for 50 cedis, then more work [confirmed] | [to collect] | [to collect] |
 | ICGC church (New Breed youth group) | Church designer from 2023, starting with a first fruit flyer [confirmed] | [to collect] | [to collect] |
 | Pastor Josiah | Second client and one of his two longest [confirmed] | "Powerful. You've done well." [confirmed] |
 | Munar Energy | Built the website for Master Richie and partners' filling station business, using AI-assisted coding, deployed on Vercel [confirmed] | [to collect] | [to collect] | [to collect] |
